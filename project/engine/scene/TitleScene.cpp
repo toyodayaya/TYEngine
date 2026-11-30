@@ -104,7 +104,7 @@ void TitleScene::Update()
 	pressSpace_->Update();
 
 
-	if (Input::GetInstance()->TriggerKey(DIK_SPACE))
+	if (Input::GetInstance()->TriggerKey(DIK_SPACE) || Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_B))
 	{
 		// フェードアウトフラグ
 		RenderTexture::GetInstance()->SetIsFadeIn(false);
@@ -117,6 +117,15 @@ void TitleScene::Draw()
 	stageData_->Draw();
 
 	// スプライトを描画
-	titleLogo_->Draw();
-	pressSpace_->Draw();
+	if (Input::GetInstance()->GetConnectController())
+	{
+		// ゲームパッド用の画像を表示
+
+	}
+	else
+	{
+		// キーボード用の画像を表示
+		titleLogo_->Draw();
+		pressSpace_->Draw();
+	}
 }

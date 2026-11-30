@@ -328,7 +328,7 @@ void NormalPlayer::Action()
 	else
 	{
 		// キー入力で回避
-		if (Input::GetInstance()->PushKey(DIK_Q))
+		if (Input::GetInstance()->PushKey(DIK_Q) || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_LEFT_SHOULDER))
 		{
 			// 回避速度を設定
 			avoidSpeed_ = -0.2f;
@@ -337,7 +337,7 @@ void NormalPlayer::Action()
 			// 回避フラグを設定
 			isAvoid_ = true;
 		}
-		else if (Input::GetInstance()->PushKey(DIK_E))
+		else if (Input::GetInstance()->PushKey(DIK_E) || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_RIGHT_SHOULDER))
 		{
 			// 回避速度を設定
 			avoidSpeed_ = 0.2f;
@@ -385,46 +385,40 @@ void NormalPlayer::Move()
 	// プレイヤー傾きをリセット
 	rotate_ = { 0.0f,0.0f,0.0f,1.0f };
 
-	// 入力の最初と最後に数値をリセット
-	if (Input::GetInstance()->TriggerKey(DIK_A) || Input::GetInstance()->TriggerKey(DIK_D) ||
-		Input::GetInstance()->TriggerKey(DIK_W) || Input::GetInstance()->TriggerKey(DIK_S) ||
-		Input::GetInstance()->ReleaseKey(DIK_A) || Input::GetInstance()->ReleaseKey(DIK_D) ||
-		Input::GetInstance()->ReleaseKey(DIK_W) || Input::GetInstance()->ReleaseKey(DIK_S))
-	{
-		rotateT_ = 0.0f;
-		initRotate_ = transform_.rotate;
-	}
-
 	// キー入力でプレイヤーを移動させる
-	if (Input::GetInstance()->PushKey(DIK_A))
+	if (Input::GetInstance()->PushKey(DIK_A) || 
+		Input::GetInstance()->GetStickLeft() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_LEFT))
 	{
 		// 左に移動
 		transform_.translate.x -= 0.1f;
 		// 左に傾ける
-		rotate_.z = 0.1f;
+		rotate_.z = 0.2f;
 
 	}
-	else if (Input::GetInstance()->PushKey(DIK_D))
+	else if (Input::GetInstance()->PushKey(DIK_D) ||
+		Input::GetInstance()->GetStickRight() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_RIGHT))
 	{
 		// 右に移動
 		transform_.translate.x += 0.1f;
 		// 右に傾ける
-		rotate_.z = -0.1f;
+		rotate_.z = -0.2f;
 	}
 
-	if (Input::GetInstance()->PushKey(DIK_S))
+	if (Input::GetInstance()->PushKey(DIK_S) ||
+		Input::GetInstance()->GetStickDown() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_DOWN))
 	{
 		// 下に移動
 		transform_.translate.y -= 0.1f;
 		// 下に傾ける
-		rotate_.x = 0.1f;
+		rotate_.x = 0.2f;
 	}
-	else if (Input::GetInstance()->PushKey(DIK_W))
+	else if (Input::GetInstance()->PushKey(DIK_W) ||
+		Input::GetInstance()->GetStickUp() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_UP))
 	{
 		// 上に移動
 		transform_.translate.y += 0.1f;
 		// 上に傾ける
-		rotate_.x = -0.1f;
+		rotate_.x = -0.2f;
 	}
 
 	// 範囲を超えない処理
@@ -463,11 +457,11 @@ void NormalPlayer::Attack()
 	else
 	{
 		// キー入力で弾を生成
-		if (Input::GetInstance()->TriggerKey(DIK_SPACE))
+		if (Input::GetInstance()->TriggerKey(DIK_SPACE) || Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_B))
 		{
 			CreateBullet();
 		}
-		else if (Input::GetInstance()->PushKey(DIK_SPACE))
+		else if (Input::GetInstance()->PushKey(DIK_SPACE) || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_B))
 		{
 			if (bulletIntervalTimer_ <= 0)
 			{
@@ -481,7 +475,7 @@ void NormalPlayer::Attack()
 			}
 
 		}
-		else if (Input::GetInstance()->TriggerKey(DIK_RETURN))
+		else if (Input::GetInstance()->TriggerKey(DIK_RETURN) || Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_A))
 		{
 			// ポイントが貯まっていたら
 			if (currentBeamPoint_ >= kCanFireBeamPoint)

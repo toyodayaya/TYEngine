@@ -34,7 +34,8 @@ void SelectScenePlayer::Update()
 	case kFront:
 
 		// キー入力があったら
-		if (Input::GetInstance()->PushKey(DIK_D))
+		if (Input::GetInstance()->PushKey(DIK_D) || 
+			Input::GetInstance()->GetStickRight() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_RIGHT))
 		{
 			// 目標角度を右に設定
 			startAngle_ = transform_.rotate;
@@ -45,7 +46,8 @@ void SelectScenePlayer::Update()
 			// 状態を回転中に設定
 			direction_ = kTurn;
 		}
-		else if (Input::GetInstance()->PushKey(DIK_A))
+		else if (Input::GetInstance()->PushKey(DIK_A) || 
+			Input::GetInstance()->GetStickLeft() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_LEFT))
 		{
 			// 目標角度を左に設定
 			startAngle_ = transform_.rotate;

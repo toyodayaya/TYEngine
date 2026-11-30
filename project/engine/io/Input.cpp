@@ -43,6 +43,12 @@ void Input::Update()
 {
 	// 前回のキー入力を保存
 	memcpy(preKey, key, sizeof(key));
+	// 前回のゲームパッド入力を保存
+	preState = state;
+	// 今回のゲームパッド入力を取得する
+	ZeroMemory(&state, sizeof(XINPUT_STATE));
+	// ０番目のコントローラーの接続状況を取得
+	dwResult = XInputGetState(0, &state);
 
 	// キーボード情報の取得開始
 	keyboard->Acquire();
@@ -89,10 +95,7 @@ bool Input::ReleaseKey(BYTE keyNumber)
 
 bool Input::GetConnectController()
 {
-	DWORD dwResult;
-
 	// コントローラーの状態を取得
-	XINPUT_STATE state;
 	ZeroMemory(&state, sizeof(XINPUT_STATE));
 
 	// ０番目のコントローラーの接続状況を取得
@@ -115,12 +118,6 @@ bool Input::GetConnectController()
 
 Vector2 Input::GetLStickValue()
 {
-	XINPUT_STATE state;
-	ZeroMemory(&state, sizeof(XINPUT_STATE));
-
-	// ０番目のコントローラーの接続状況を取得
-	DWORD dwResult = XInputGetState(0, &state);
-
 	// コントローラーが接続されていない場合は入力なしとする
 	if (dwResult != ERROR_SUCCESS)
 	{
@@ -183,8 +180,8 @@ bool Input::GetLStickRight()
 	}
 	else
 	{
-		// 入力値が0以上の場合は右入力あり
-		if (lStick > 0.0f)
+		// 入力値が一定値以上の場合は右入力あり
+		if (lStick > 0.5f)
 		{
 			return true;
 		}
@@ -205,8 +202,8 @@ bool Input::GetLStickLeft()
 	}
 	else
 	{
-		// 入力値が0以下の場合は左入力あり
-		if (lStick < 0.0f)
+		// 入力値が一定値以下の場合は左入力あり
+		if (lStick < -0.5f)
 		{
 			return true;
 		}
@@ -227,8 +224,8 @@ bool Input::GetLStickUp()
 	}
 	else
 	{
-		// 入力値が0以上の場合は上入力あり
-		if (lStick > 0.0f)
+		// 入力値が一定値以上の場合は上入力あり
+		if (lStick > 0.5f)
 		{
 			return true;
 		}
@@ -249,8 +246,8 @@ bool Input::GetLStickDown()
 	}
 	else
 	{
-		// 入力値が0以下の場合は下入力あり
-		if (lStick < 0.0f)
+		// 入力値が一定値以下の場合は下入力あり
+		if (lStick < -0.5f)
 		{
 			return true;
 		}
@@ -261,12 +258,6 @@ bool Input::GetLStickDown()
 
 Vector2 Input::GetRStickValue()
 {
-	XINPUT_STATE state;
-	ZeroMemory(&state, sizeof(XINPUT_STATE));
-
-	// ０番目のコントローラーの接続状況を取得
-	DWORD dwResult = XInputGetState(0, &state);
-
 	// コントローラーが接続されていない場合は入力なしとする
 	if (dwResult != ERROR_SUCCESS)
 	{
@@ -453,104 +444,44 @@ bool Input::GetStickDown()
 	return false;
 }
 
-bool Input::GetDpadUp()
+bool Input::PushGamePadButton(WORD button)
 {
-	XINPUT_STATE state;
-	XInputGetState(0, &state);
-
-	// 十字キーの上入力があるか
-	if (state.Gamepad.wButtons && XINPUT_GAMEPAD_DPAD_UP)
+	// 指定ボタンを押していたらtrueを返す
+	if (state.Gamepad.wButtons & button)
 	{
 		return true;
 	}
 
+	// そうでなければfalseを返す
 	return false;
-
 }
 
-bool Input::GetDpadDown()
+bool Input::TriggerGamePadButton(WORD button)
 {
-	XINPUT_STATE state;
-	XInputGetState(0, &state);
-
-	// 十字キーの下入力があるか
-	if (state.Gamepad.wButtons && XINPUT_GAMEPAD_DPAD_DOWN)
+	// 指定ボタンをトリガーしていたらtrueを返す
+	if (!(preState.Gamepad.wButtons & button) &&
+		(state.Gamepad.wButtons & button))
 	{
 		return true;
 	}
 
+	// そうでなければfalseを返す
 	return false;
 }
 
-bool Input::GetDpadRight()
+bool Input::ReleaseGamePadButton(WORD button)
 {
-	XINPUT_STATE state;
-	XInputGetState(0, &state);
-
-	// 十字キーの右入力があるか
-	if (state.Gamepad.wButtons && XINPUT_GAMEPAD_DPAD_RIGHT)
+	// 指定ボタンをリリースしていたらtrueを返す
+	if ((preState.Gamepad.wButtons & button) &&
+		!(state.Gamepad.wButtons & button))
 	{
 		return true;
 	}
 
+	// そうでなければfalseを返す
 	return false;
 }
 
-bool Input::GetDpadLeft()
-{
-	XINPUT_STATE state;
-	XInputGetState(0, &state);
-
-	// 十字キーの左入力があるか
-	if (state.Gamepad.wButtons && XINPUT_GAMEPAD_DPAD_LEFT)
-	{
-		return true;
-	}
-
-	return false;
-}
-
-bool Input::GetLbButton()
-{
-	XINPUT_STATE state;
-	XInputGetState(0, &state);
-
-	// LBボタンの入力があるか
-	if (state.Gamepad.wButtons && XINPUT_GAMEPAD_LEFT_SHOULDER)
-	{
-		return true;
-	}
-
-	return false;
-}
-
-bool Input::GetRbButton()
-{
-	XINPUT_STATE state;
-	XInputGetState(0, &state);
-
-	// RBボタンの入力があるか
-	if (state.Gamepad.wButtons && XINPUT_GAMEPAD_RIGHT_SHOULDER)
-	{
-		return true;
-	}
-
-	return false;
-}
-
-bool Input::GetBButton()
-{
-	XINPUT_STATE state;
-	XInputGetState(0, &state);
-
-	// Bボタンの入力があるか
-	if (state.Gamepad.wButtons && XINPUT_GAMEPAD_B)
-	{
-		return true;
-	}
-
-	return false;
-}
 
 void Input::Finalize()
 {

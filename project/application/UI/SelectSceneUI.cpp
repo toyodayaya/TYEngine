@@ -84,7 +84,8 @@ void SelectSceneUI::Draw()
 
 void SelectSceneUI::MoveCursor()
 {
-	if (Input::GetInstance()->TriggerKey(DIK_W) || Input::GetInstance()->TriggerKey(DIK_UPARROW))
+	if (Input::GetInstance()->TriggerKey(DIK_W) || Input::GetInstance()->TriggerKey(DIK_UPARROW) ||
+		Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_DPAD_UP))
 	{
 		cursorNum_--;
 
@@ -101,7 +102,8 @@ void SelectSceneUI::MoveCursor()
 			}
 		}
 	}
-	else if (Input::GetInstance()->TriggerKey(DIK_S) || Input::GetInstance()->TriggerKey(DIK_DOWNARROW))
+	else if (Input::GetInstance()->TriggerKey(DIK_S) || Input::GetInstance()->TriggerKey(DIK_DOWNARROW) ||
+		Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_DPAD_DOWN))
 	{
 		cursorNum_++;
 
@@ -170,7 +172,7 @@ void SelectSceneUI::SceneChange()
 		}
 	}
 
-	if (Input::GetInstance()->TriggerKey(DIK_SPACE))
+	if (Input::GetInstance()->TriggerKey(DIK_SPACE) || Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_B))
 	{
 		// フェードアウトフラグを立てる
 		RenderTexture::GetInstance()->SetIsFadeIn(false);

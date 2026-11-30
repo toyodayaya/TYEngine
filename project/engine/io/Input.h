@@ -86,22 +86,12 @@ public:
 	// 両スティックの下入力を取得
 	bool GetStickDown();
 
-	// 十字キーの上入力を取得
-	bool GetDpadUp();
-	// 十字キーの下入力を取得
-	bool GetDpadDown();
-	// 十字キーの右入力を取得
-	bool GetDpadRight();
-	// 十字キーの左入力を取得
-	bool GetDpadLeft();
-
-	// LBボタンの入力を取得
-	bool GetLbButton();
-	// RBボタンの入力を取得
-	bool GetRbButton();
-
-	// Bボタンの入力を取得
-	bool GetBButton();
+	// ゲームパッドのボタンのプッシュ判定を取得
+	bool PushGamePadButton(WORD button);
+	// ゲームパッドのボタンのトリガー判定を取得
+	bool TriggerGamePadButton(WORD button);
+	// ゲームパッドのボタンのリリース判定を取得
+	bool ReleaseGamePadButton(WORD button);
 
 	// インスタンス
 	static Input* GetInstance();
@@ -118,6 +108,12 @@ private:
 	BYTE key[256] = {};
 	// 全キーの前回の入力状態を取得する
 	BYTE preKey[256] = {};
+	// ゲームパッドの入力状態を取得する
+	XINPUT_STATE state;
+	// 入力状態の保存用変数
+	DWORD dwResult;
+	// ゲームパッドの前回の入力状態を取得する
+	XINPUT_STATE preState;
 	// WindowsAPI
 	WinAPIManager* winApiManager_ = nullptr;
 };

@@ -149,7 +149,8 @@ void RailCameraController::ManualMove()
 	else
 	{
 		// キー入力があったら
-		if (Input::GetInstance()->PushKey(DIK_D))
+		if (Input::GetInstance()->PushKey(DIK_D) || 
+			Input::GetInstance()->GetStickRight() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_RIGHT))
 		{
 			if (currentRailPointNum_ >= railPoints_.size() - 1)
 			{
@@ -168,7 +169,8 @@ void RailCameraController::ManualMove()
 			nowPoint_ = transform_.translate;
 			nextPoint_ = railPoints_[currentRailPointNum_];
 		}
-		else if (Input::GetInstance()->PushKey(DIK_A))
+		else if (Input::GetInstance()->PushKey(DIK_A) || 
+			Input::GetInstance()->GetStickLeft() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_LEFT))
 		{
 			if (currentRailPointNum_ <= 0)
 			{

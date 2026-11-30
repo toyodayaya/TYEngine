@@ -59,7 +59,7 @@ void SelectSceneEvent::Update()
 	if (isHit_)
 	{
 		// 接触中にキー入力があったら
-		if (Input::GetInstance()->TriggerKey(DIK_SPACE))
+		if (Input::GetInstance()->TriggerKey(DIK_SPACE) || Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_B))
 		{
 			// 次のステージ名を設定しロード
 			StageManager::GetInstance()->SetStageName(stageName_);
