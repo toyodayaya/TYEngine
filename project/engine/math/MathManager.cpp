@@ -613,5 +613,9 @@ namespace MathManager
 		return ret;
 	}
 
+	// 乱数生成器
+	std::random_device seedGenerator;
+	// 乱数生成器の初期化
+	std::mt19937 randomEngine(seedGenerator());
 
 }

@@ -67,10 +67,6 @@ void TitleCameraEvent::Move()
 	{
 		// 線形補間用の変数をリセット
 		t_ = 0.0f;
-
-		// 乱数生成器の初期化
-		std::mt19937 randomEngine(seedGenerator());
-
 		// ランダムの範囲
 		std::uniform_real_distribution<float> distribution(0.0f, 0.1f);
 		std::uniform_real_distribution<float> distributionY(-1.0f, 1.0f);

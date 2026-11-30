@@ -132,6 +132,12 @@ void Player::LinearInterpolation(QuaternionTransform& transform, Vector3& startP
 
 void Player::SetHP(float hp)
 {
+	// 死亡していたらスキップ
+	if (isDead_)
+	{
+		return;
+	}
+
 	// HPとUIを変更
 	hp_ = hp;
 
@@ -141,7 +147,12 @@ void Player::SetHP(float hp)
 		// ステートを変更する
 		PlayerManager::GetInstance()->ChangePlayerState("DeadPlayer");
 		hp_ = 0.0f;
+		// 死亡フラグを立てる
+		isDead_ = true;
 	}
+
+	// ヒットフラグを立てる
+	isHit_ = true;
 
 	inGameUI_->SetHpSize(hp_);
 }

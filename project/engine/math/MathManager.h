@@ -1,6 +1,7 @@
 #pragma once
 #include <assimp/scene.h>
 #include <vector>
+#include <random>
 
 // 構造体の宣言
 struct Vector2
@@ -162,4 +163,6 @@ namespace MathManager
 
 	const float kDeltaTime = 1.0f / 60.0f;
 
+	// 乱数生成器の初期化
+	extern std::mt19937 randomEngine;
 }

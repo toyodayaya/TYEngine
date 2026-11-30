@@ -55,8 +55,7 @@ private:
 	float cameraShakeTime_ = 0.0f;
 	// カメラ
 	Camera* camera_ = nullptr;
-	// 乱数生成器
-	std::random_device seedGenerator;
+
 	// 現在のフェーズ
 	Phase phase_ = kCameraShake;
 };

@@ -262,10 +262,6 @@ private:
 	// パーティクル最大数
 	const uint32_t kMaxInstanceCount = 1024;
 
-	// 乱数生成器
-	std::random_device seedGenerator;
-	std::mt19937 randomEngine;
-
 	// ビルボードのフラグ
 	bool isBillboard = true;
 	// ブレンドモード

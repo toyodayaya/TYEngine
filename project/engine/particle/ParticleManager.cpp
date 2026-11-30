@@ -34,11 +34,6 @@ void ParticleManager::Initialize(DirectXBasis* dxBasis, SrvManager* srvManager, 
 	this->srvManager_ = srvManager;
 	this->camera = camera;
 
-	// ランダムエンジンの初期化
-	std::random_device seedGenerator;
-	std::mt19937 randomEngine(seedGenerator());
-
-
 	// グラフィックスパイプラインの生成
 	GenerateGraphicsPipeline();
 

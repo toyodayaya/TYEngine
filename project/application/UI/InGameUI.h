@@ -14,6 +14,9 @@ public:
 	// 更新
 	void Update();
 
+	// ビームUIの処理
+	void BeamUI();
+
 	// 描画
 	void Draw();
 
@@ -22,13 +25,14 @@ public:
 	void SetMaxBeamPoint(int maxPoint) { maxBeamPoint = maxPoint; }
 	void SetCurrentBeamPoint(int beamPoint) { currentBeamPoint_ = beamPoint; }
 	void SetHpSize(float hp);
-	void SetMaxBeamPointSize(int maxPoint);
-	void SetBeamPointSize(int beamPoint);
 
 private:
 	// UI
 	std::unique_ptr<Sprite> moveSprite_;
 	std::vector<std::unique_ptr<Sprite>> hpSprite_;
+	std::unique_ptr<Sprite> beamKey_;
+	std::unique_ptr<Sprite> beamPad_;
+	std::unique_ptr<Sprite> beamBar_;
 	std::vector<std::unique_ptr<Sprite>> beamSprite_;
 
 	// ビーム発射可能ポイント
@@ -43,5 +47,11 @@ private:
 
 	// プレイヤーのポインタ
 	Player* player_;
+
+	// スプライトサイズ
+	Vector2 size;
+
+	// スプライトを点滅させるタイマー
+	int flashTimer_ = 60;
 };
 

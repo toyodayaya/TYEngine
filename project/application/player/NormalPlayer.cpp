@@ -45,9 +45,7 @@ void NormalPlayer::Initialize(Player* player)
 	inGameUI_ = player_->GetInGameUI();
 	inGameUI_->SetCanFireBeamPoint(kCanFireBeamPoint);
 	inGameUI_->SetMaxBeamPoint(kMaxBeamPoint);
-	inGameUI_->SetMaxBeamPointSize(kMaxBeamPoint);
 	inGameUI_->SetCurrentBeamPoint(currentBeamPoint_);
-	inGameUI_->SetBeamPointSize(currentBeamPoint_);
 
 	// パーティクル初期値を初期化
 	emitterSphere.velocity = { 0.0f,0.0f,0.0f };
@@ -193,10 +191,9 @@ void NormalPlayer::OnCollision(const std::string& hitObjectType)
 	else if (hitObjectType == "EnemySpawn")
 	{
 		// HPを減らす
+		hp_ = player_->GetHP();
 		hp_ -= 1.0f;
 		player_->SetHP(hp_);
-		// ヒットフラグを立てる
-		isHit_ = true;
 	}
 	else if (hitObjectType == "EnemyBulletSpawn")
 	{
@@ -471,10 +468,15 @@ void NormalPlayer::Attack()
 			{
 				// ビーム発射可能フラグを立てる
 				canFireBeam_ = true;
-				// ビームポイントをリセット
-				currentBeamPoint_ = 0;
+				// ビームポイントを減らす
+				currentBeamPoint_ -= 5;
+
+				if (currentBeamPoint_ <= 0)
+				{
+					currentBeamPoint_ = 0;
+				}
+
 				inGameUI_->SetCurrentBeamPoint(currentBeamPoint_);
-				inGameUI_->SetBeamPointSize(currentBeamPoint_);
 			}
 		}
 	}
@@ -548,5 +550,4 @@ void NormalPlayer::SetBeamPoint(int point)
 	}
 
 	inGameUI_->SetCurrentBeamPoint(currentBeamPoint_);
-	inGameUI_->SetBeamPointSize(currentBeamPoint_);
 }
