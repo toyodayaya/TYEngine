@@ -80,10 +80,6 @@ void Laser::Draw()
 
 void Laser::OnCollision(const std::string& hitObjectType)
 {
-	if (isHit_)
-	{
-		return;
-	}
 
 	if (objectName_ == "PlayerBulletSpawn")
 	{
@@ -106,7 +102,7 @@ void Laser::OnCollision(const std::string& hitObjectType)
 		if (hitObjectType == "PlayerSpawn")
 		{
 			// ダメージを付与する
-			PlayerManager::GetInstance()->SetPlayerHP(1);
+			PlayerManager::GetInstance()->SetPlayerHP(1.0f);
 			PlayerManager::GetInstance()->SetIsHit(true);
 			isHit_ = true;
 		}

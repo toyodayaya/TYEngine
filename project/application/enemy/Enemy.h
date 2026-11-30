@@ -25,7 +25,9 @@ public:
 	void DamageEffectDraw();
 	// 回転処理
 	void Rotate();
-
+	
+	// setter
+	void SetWorldMatrix(const Matrix4x4& matrix) { worldMatrix = matrix; }
 	// getter
 	Vector3 GetTranslate() { return transform_.translate; }
 

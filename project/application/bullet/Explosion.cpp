@@ -126,11 +126,6 @@ void Explosion::Draw()
 
 void Explosion::OnCollision(const std::string& hitObjectType)
 {
-	if (isHit_)
-	{
-		return;
-	}
-
 	if (objectName_ == "PlayerBulletSpawn")
 	{
 		// 当たったオブジェクトのタイプで分岐
@@ -153,9 +148,8 @@ void Explosion::OnCollision(const std::string& hitObjectType)
 		{
 			if (isExplosion_)
 			{
-
 				// プレイヤーのHPを減らす
-				PlayerManager::GetInstance()->SetPlayerHP(1);
+				PlayerManager::GetInstance()->SetPlayerHP(1.0f);
 				PlayerManager::GetInstance()->SetIsHit(true);
 				isHit_ = true;
 

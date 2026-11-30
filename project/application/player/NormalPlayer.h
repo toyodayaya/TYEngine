@@ -124,7 +124,7 @@ private:
 	Camera* camera_ = nullptr;
 
 	// HP
-	int hp_ = 2;
+	float hp_ = 0.0f;
 
 	// 3dオブジェクト
 	Object3d* object3d_;

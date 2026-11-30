@@ -5,7 +5,7 @@
 #include "ImGuiManager.h"
 #include "ScoreManager.h"
 #include "ParticleManager.h"
-
+#include "PlayerManager.h"
 #ifdef _DEBUG
 #include "DebugDraw.h"
 #include "DebugDrawCommon.h"
@@ -115,6 +115,9 @@ void Bullet::OnCollision(const std::string& hitObjectType)
 		// 当たったオブジェクトのタイプで分岐
 		if (hitObjectType == "PlayerSpawn")
 		{
+			// プレイヤーのHPを減らす
+			PlayerManager::GetInstance()->SetPlayerHP(1.0f);
+			PlayerManager::GetInstance()->SetIsHit(true);
 			// 弾の死亡フラグを立てる
 			isDead_ = true;
 			// 対応するエフェクトに死亡を通知

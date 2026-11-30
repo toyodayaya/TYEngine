@@ -95,8 +95,8 @@ void StageData::CheckAllCollision()
 	{
 		auto& colliders = colliders_[i];
 
-		// デスフラグが立っていたらスキップ
-		if (colliders.parent->IsDead())
+		// デスフラグかヒットフラグが立っていたらスキップ
+		if (colliders.parent->IsDead() || colliders.parent->IsHit())
 		{
 			continue;
 		}
@@ -116,8 +116,9 @@ void StageData::CheckAllCollision()
 				continue;
 			}
 
-			// デスフラグか立っていたらスキップ
-			if (colliders.parent->IsDead() || collidersHit.parent->IsDead())
+			// デスフラグかヒットフラグが立っていたらスキップ
+			if (colliders.parent->IsDead() || collidersHit.parent->IsDead() ||
+				colliders.parent->IsHit() || collidersHit.parent->IsHit())
 			{
 				continue;
 			}

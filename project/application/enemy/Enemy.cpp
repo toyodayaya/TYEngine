@@ -57,6 +57,7 @@ void Enemy::Update()
 	state_->Update();
 
 #ifdef _DEBUG
+	debugDraw->SetWorldMatrix(worldMatrix);
 	debugDraw->UpdateBox();
 #endif // _DEBUG
 

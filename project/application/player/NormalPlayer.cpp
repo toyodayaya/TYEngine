@@ -23,7 +23,6 @@ void NormalPlayer::Initialize(Player* player)
 	player_ = player;
 	camera_ = player_->GetCamera();
 	hp_ = player_->GetHP();
-	//emitter_ = player_->GetEmitter();
 
 	// オブジェクトの初期化
 	object3d_ = player_->GetObject3d();
@@ -179,7 +178,7 @@ void NormalPlayer::Finalize()
 
 void NormalPlayer::OnCollision(const std::string& hitObjectType)
 {
-	if (isHit_ || isAvoid_)
+	if (isAvoid_)
 	{
 		// 既に当たっていたら処理しない
 		return;
@@ -194,17 +193,7 @@ void NormalPlayer::OnCollision(const std::string& hitObjectType)
 	else if (hitObjectType == "EnemySpawn")
 	{
 		// HPを減らす
-		hp_--;
-
-		// HPが0になったら
-		if (hp_ <= 0)
-		{
-			// ステートを変更する
-			PlayerManager::GetInstance()->ChangePlayerState("DeadPlayer");
-			hp_ = 0;
-		}
-
-		inGameUI_->SetHpSize(hp_);
+		hp_ -= 1.0f;
 		player_->SetHP(hp_);
 		// ヒットフラグを立てる
 		isHit_ = true;

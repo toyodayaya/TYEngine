@@ -35,9 +35,9 @@ void PlayerManager::SetParticlePoint(const Vector3& pos)
 	}
 }
 
-void PlayerManager::SetPlayerHP(int damage)
+void PlayerManager::SetPlayerHP(float damage)
 {
-	int HP = player_->GetHP();
+	float HP = player_->GetHP();
 	HP -= damage;
 	player_->SetHP(HP);
 }

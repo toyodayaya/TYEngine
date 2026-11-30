@@ -104,8 +104,9 @@ void Gas::OnCollision(const std::string& hitObjectType)
 		// 当たったオブジェクトのタイプで分岐
 		if (hitObjectType == "PlayerSpawn")
 		{
-			// スリップダメージを付与する
-			//PlayerManager::GetInstance()->SetPlayerHP(1);
+			// ダメージを付与する
+			PlayerManager::GetInstance()->SetPlayerHP(1.0f);
+			PlayerManager::GetInstance()->SetIsHit(true);
 		}
 	}
 

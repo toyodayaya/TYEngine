@@ -37,14 +37,8 @@ void InGameUI::Initialize(Player* player)
 	hpSprite_[0]->SetPosition(Vector2{ 1000.0f,550.0f });
 	hpSprite_[1]->Initialize("resources/UI/hpbar.png");
 	hpSprite_[1]->SetPosition(Vector2{ 1000.0f,600.0f });
-	Vector2 scale = hpSprite_[1]->GetSize();
-	scale.x = static_cast<float>(maxHp_ * 120);
-	hpSprite_[1]->SetSize(scale);
 	hpSprite_[2]->Initialize("resources/UI/nakami.png");
 	hpSprite_[2]->SetPosition(Vector2{ 1020.0f,610.0f });
-	Vector2 size = hpSprite_[2]->GetSize();
-	size.x = static_cast<float>(hp_ * 100);
-	hpSprite_[2]->SetSize(size);
 
 	beamSprite_[0]->Initialize("resources/UI/enter.png");
 	beamSprite_[0]->SetPosition(Vector2{ 0.0f,0.0f });
@@ -109,10 +103,14 @@ void InGameUI::Draw()
 	}
 }
 
-void InGameUI::SetHpSize(int hp)
+void InGameUI::SetHpSize(float hp)
 {
+	// HP上限に対する現在のHPの割合を算出
+	float ratio = hp / maxHp_;
+
+	// HPバーに対する中身の比率を変更
 	Vector2 size = hpSprite_[2]->GetSize();
-	size.x = static_cast<float>(hp * 100);
+	size.x *= ratio;
 	hpSprite_[2]->SetSize(size);
 }
 

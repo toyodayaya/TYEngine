@@ -129,3 +129,19 @@ void Player::LinearInterpolation(QuaternionTransform& transform, Vector3& startP
 		PlayerManager::GetInstance()->ChangePlayerState(stateName);
 	}
 }
+
+void Player::SetHP(float hp)
+{
+	// HPとUIを変更
+	hp_ = hp;
+
+	// HPが0になったら
+	if (hp_ <= 0.0f)
+	{
+		// ステートを変更する
+		PlayerManager::GetInstance()->ChangePlayerState("DeadPlayer");
+		hp_ = 0.0f;
+	}
+
+	inGameUI_->SetHpSize(hp_);
+}

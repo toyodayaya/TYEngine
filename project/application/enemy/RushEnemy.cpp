@@ -58,6 +58,12 @@ void RushEnemy::Update()
 		break;
 	}
 
+	// プレイヤーのローカル行列を作成
+	worldMatrix = MakeAffineMatrixQuat(transform_.scale, transform_.rotate, transform_.translate);
+	// プレイヤーのワールド座標をセット
+	object3d_->SetWorldMatrix(worldMatrix);
+	enemy_->SetWorldMatrix(worldMatrix);
+
 	// オブジェクトを更新
 	object3d_->Update();
 }
@@ -72,16 +78,14 @@ void RushEnemy::Finalize()
 
 void RushEnemy::OnCollision(const std::string& hitObjectType)
 {
-	if (enemy_->IsHit())
-	{
-		// 既に当たっていたら処理しない
-		return;
-	}
-
 	// 当たったオブジェクトのタイプで分岐
 	if (hitObjectType == "PlayerSpawn")
 	{
-
+		// プレイヤーのHPを減らす
+		PlayerManager::GetInstance()->SetPlayerHP(1.0f);
+		PlayerManager::GetInstance()->SetIsHit(true);
+		// 親オブジェクトに死亡を通知する
+		enemy_->SetIsDead(true);
 	}
 	else if (hitObjectType == "PlayerBulletSpawn")
 	{

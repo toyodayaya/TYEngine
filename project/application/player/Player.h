@@ -41,7 +41,7 @@ public:
 	// setter
 	void SetCamera(Camera* camera) { this->camera_ = camera; }
 	void SetWorldMatrix(const Matrix4x4& matrix) { worldMatrix = matrix; }
-	void SetHP(int hp) { hp_ = hp; }
+	void SetHP(float hp);
 	void SetIsHit(bool isHit) { isHit_ = isHit; }
 
 	// getter
@@ -51,8 +51,8 @@ public:
 	BasePlayerState* GetPlayerState() { return state_.get(); }
 	InGameUI* GetInGameUI() { return inGameUI_.get(); }
 	LockOn* GetLockOn() { return lockOn_.get(); }
-	const int GetMaxHP() const { return kMaxHp; }
-	int GetHP() { return hp_; }
+	const float GetMaxHP() const { return kMaxHp; }
+	float GetHP() { return hp_; }
 
 private:
 
@@ -60,8 +60,8 @@ private:
 	std::string filePath_ = "cube.obj";
 
 	// HP
-	const int kMaxHp = 2;
-	int hp_ = 2;
+	const float kMaxHp = 10.0f;
+	float hp_ = 10.0f;
 
 	// カメラ
 	Camera* camera_ = nullptr;

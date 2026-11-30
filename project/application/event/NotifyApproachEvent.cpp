@@ -47,12 +47,6 @@ void NotifyApproachEvent::Draw()
 
 void NotifyApproachEvent::OnCollision(const std::string& hitObjectType)
 {
-	// 接触していたら処理しない
-	if (isHit_)
-	{
-		return;
-	}
-
 	// 接触したのがプレイヤーだったら
 	if (hitObjectType == "PlayerSpawn")
 	{

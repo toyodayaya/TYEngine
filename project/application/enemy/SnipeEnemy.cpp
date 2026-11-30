@@ -64,12 +64,6 @@ void SnipeEnemy::Finalize()
 
 void SnipeEnemy::OnCollision(const std::string& hitObjectType)
 {
-	if (enemy_->IsHit())
-	{
-		// 既に当たっていたら処理しない
-		return;
-	}
-
 	// 当たったオブジェクトのタイプで分岐
 	if (hitObjectType == "PlayerSpawn")
 	{

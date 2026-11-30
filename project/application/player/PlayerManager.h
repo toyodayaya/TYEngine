@@ -55,10 +55,11 @@ public:
 	const std::unique_ptr<Player>& GetPlayer()  { return player_; }
 	const std::string& GetPlayerState() { return playerStateName_; }
 	Vector3 GetPlayerTranslate() { return player_->GetWorldTranslate(); }
+	bool IsHit() { return player_->IsHit(); }
 	// setter
 	void SetBeamPoint(int point);
 	void SetParticlePoint(const Vector3& pos);
-	void SetPlayerHP(int damage);
+	void SetPlayerHP(float damage);
 	void SetIsHit(bool isHit) { player_->SetIsHit(isHit); }
 
 private:
