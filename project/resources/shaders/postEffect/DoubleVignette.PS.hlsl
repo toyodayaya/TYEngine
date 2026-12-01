@@ -73,7 +73,6 @@ PixelShaderOutput main(VertexShaderOutput input)
     weight = saturate(weight);
     
     output.color.rgb = (1.0f - weight) * gTexture.Sample(gSampler, input.texcoord).rgb;
-    output.color.a = 1.0f;
     
     float32_t2 uvLeft = input.texcoord - float32_t2(0.3f, 0.5f);
     float32_t2 uvRight = input.texcoord - float32_t2(0.7f, 0.5f);

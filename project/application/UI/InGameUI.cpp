@@ -2,6 +2,7 @@
 #include "Player.h"
 #include "Input.h"
 #include "TextureManager.h"
+#include "CollisionManager.h"
 #include "MathManager.h"
 using namespace MathManager;
 
@@ -15,6 +16,16 @@ void InGameUI::Initialize(Player* player)
 
 	// テクスチャデータを読み込む
 	TextureManager::GetInstance()->LoadTexture("resources/UI/move.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/w.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/a.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/s.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/d.png");
+
+	TextureManager::GetInstance()->LoadTexture("resources/UI/q.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/e.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/rolling.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/space.png");
+
 	TextureManager::GetInstance()->LoadTexture("resources/UI/hp.png");
 	TextureManager::GetInstance()->LoadTexture("resources/UI/hpbar.png");
 	TextureManager::GetInstance()->LoadTexture("resources/UI/beamBar.png");
@@ -23,9 +34,31 @@ void InGameUI::Initialize(Player* player)
 	TextureManager::GetInstance()->LoadTexture("resources/UI/aButton.png");
 
 	// UIスプライトの初期化
-	moveSprite_ = std::make_unique<Sprite>();
-	moveSprite_->Initialize("resources/UI/move.png");
-	moveSprite_->SetPosition(Vector2{ 30.0f,520.0f });
+	for (size_t i = 0; i < 5; i++)
+	{
+		auto moveSprite = std::make_unique<Sprite>();
+		moveSprite->SetPosition(Vector2{ -30.0f,470.0f });
+		moveSprite_.push_back(std::move(moveSprite));
+	}
+
+	moveSprite_[0]->Initialize("resources/UI/w.png");
+	moveSprite_[1]->Initialize("resources/UI/a.png");
+	moveSprite_[2]->Initialize("resources/UI/s.png");
+	moveSprite_[3]->Initialize("resources/UI/d.png");
+	moveSprite_[4]->Initialize("resources/UI/move.png");
+
+	for (size_t i = 0; i < 4; i++)
+	{
+		auto rollingSprite = std::make_unique<Sprite>();
+		rollingSprite->SetPosition(Vector2{ 250.0f,620.0f });
+		rollingSprite_.push_back(std::move(rollingSprite));
+	}
+
+	rollingSprite_[0]->Initialize("resources/UI/q.png");
+	rollingSprite_[1]->Initialize("resources/UI/e.png");
+	rollingSprite_[2]->Initialize("resources/UI/rolling.png");
+	rollingSprite_[3]->Initialize("resources/UI/space.png");
+
 
 	for (size_t i = 0; i < 3; i++)
 	{
@@ -40,11 +73,11 @@ void InGameUI::Initialize(Player* player)
 	}
 
 	hpSprite_[0]->Initialize("resources/UI/hp.png");
-	hpSprite_[0]->SetPosition(Vector2{ 920.0f,580.0f });
+	hpSprite_[0]->SetPosition(Vector2{ 950.0f,580.0f });
 	hpSprite_[1]->Initialize("resources/UI/hpbar.png");
-	hpSprite_[1]->SetPosition(Vector2{ 920.0f,630.0f });
+	hpSprite_[1]->SetPosition(Vector2{ 950.0f,630.0f });
 	hpSprite_[2]->Initialize("resources/UI/nakami.png");
-	hpSprite_[2]->SetPosition(Vector2{ 930.0f,630.0f });
+	hpSprite_[2]->SetPosition(Vector2{ 960.0f,630.0f });
 	hpSprite_[2]->SetAnchorPoint(Vector2{ 0.0f,0.0f });
 	size = hpSprite_[2]->GetSize();
 
@@ -60,7 +93,20 @@ void InGameUI::Initialize(Player* player)
 void InGameUI::Update()
 {
 	// 操作UIの更新
-	moveSprite_->Update();
+	OperationUI();
+
+	// 重なっているUIの不透明度を下げる
+	OverlapUITransparent();
+
+	for (const auto& moveSprite : moveSprite_)
+	{
+		moveSprite->Update();
+	}
+
+	for (const auto& rollingSprite : rollingSprite_)
+	{
+		rollingSprite->Update();
+	}
 
 	// HPUIの更新
 	for (const auto& hpSprite : hpSprite_)
@@ -120,12 +166,154 @@ void InGameUI::BeamUI()
 	beamSprite_[(currentBeamPoint_ / 5) - 1]->Update();
 }
 
+void InGameUI::OperationUI()
+{
+	// キーが離されたらリセット
+	if (Input::GetInstance()->ReleaseKey(DIK_W))
+	{
+		moveSprite_[0]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
+	}
+	
+	if (Input::GetInstance()->ReleaseKey(DIK_S))
+	{
+		moveSprite_[2]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
+	}
+
+	if (Input::GetInstance()->ReleaseKey(DIK_A))
+	{
+		moveSprite_[1]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
+	}
+	
+	if (Input::GetInstance()->ReleaseKey(DIK_D))
+	{
+		moveSprite_[3]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
+	}
+
+	if (Input::GetInstance()->ReleaseKey(DIK_Q))
+	{
+		rollingSprite_[0]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
+	}
+
+	if (Input::GetInstance()->ReleaseKey(DIK_E))
+	{
+		rollingSprite_[1]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
+	}
+
+	if (Input::GetInstance()->ReleaseKey(DIK_SPACE))
+	{
+		rollingSprite_[3]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
+	}
+
+	// キー入力があったスプライトの色を変更
+	if (Input::GetInstance()->TriggerKey(DIK_W))
+	{
+		moveSprite_[0]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
+	}
+	else if (Input::GetInstance()->TriggerKey(DIK_S))
+	{
+		moveSprite_[2]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
+	}
+
+	if (Input::GetInstance()->TriggerKey(DIK_A))
+	{
+		moveSprite_[1]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
+	}
+	else if (Input::GetInstance()->TriggerKey(DIK_D))
+	{
+		moveSprite_[3]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
+	}
+
+	if (Input::GetInstance()->TriggerKey(DIK_Q))
+	{
+		rollingSprite_[0]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
+	}
+	else if (Input::GetInstance()->TriggerKey(DIK_E))
+	{
+		rollingSprite_[1]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
+	}
+
+	if (Input::GetInstance()->TriggerKey(DIK_SPACE))
+	{
+		rollingSprite_[3]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
+	}
+}
+
+void InGameUI::OverlapUITransparent()
+{
+	// プレイヤーの位置を算出
+	Vector3 playerpos = Project(Vector3{ 0.0f,0.0f,0.0f }, 0.0f, 0.0f, 1280.0f, 720.0f, object3d_->GetWorldViewProjection());
+	Vector2 pos = { playerpos.x,playerpos.y };
+	Vector2 playerSize = { player_->GetTransform().scale.x,player_->GetTransform().scale.y };
+	AABB playerAABB = CollisionManager::GetInstance()->MakeAABB2D(pos, playerSize);
+
+	// UIとの当たり判定を取得
+	for (const auto& moveSprite : moveSprite_)
+	{
+		AABB spriteAABB = CollisionManager::GetInstance()->MakeAABB2D(moveSprite->GetPosition(), moveSprite->GetSize());
+
+		// プレイヤーとUIが重なっていたら
+		if (CollisionManager::GetInstance()->IsCollision2D(playerAABB, spriteAABB))
+		{
+			// UIの不透明度を下げる
+			moveSprite->SetAlpha(0.2f);
+		}
+		else
+		{
+			// 不透明度を戻す
+			moveSprite->SetAlpha(1.0f);
+		}
+	}
+
+	for (const auto& rollingSprite : rollingSprite_)
+	{
+		AABB spriteAABB = CollisionManager::GetInstance()->MakeAABB2D(rollingSprite->GetPosition(), rollingSprite->GetSize());
+
+		// プレイヤーとUIが重なっていたら
+		if (CollisionManager::GetInstance()->IsCollision2D(playerAABB, spriteAABB))
+		{
+			// UIの不透明度を下げる
+			rollingSprite->SetAlpha(0.2f);
+		}
+		else
+		{
+			// 不透明度を戻す
+			rollingSprite->SetAlpha(1.0f);
+		}
+	}
+
+	// HPUIの更新
+	for (const auto& hpSprite : hpSprite_)
+	{
+		AABB spriteAABB = CollisionManager::GetInstance()->MakeAABB2D(hpSprite->GetPosition(), hpSprite->GetSize());
+
+		// プレイヤーとUIが重なっていたら
+		if (CollisionManager::GetInstance()->IsCollision2D(playerAABB, spriteAABB))
+		{
+			// UIの不透明度を下げる
+			hpSprite->SetAlpha(0.2f);
+		}
+		else
+		{
+			// 不透明度を戻す
+			hpSprite->SetAlpha(1.0f);
+		}
+	}
+}
+
 
 
 void InGameUI::Draw()
 {
 	// 操作UIの描画
-	moveSprite_->Draw();
+	for (const auto& moveSprite : moveSprite_)
+	{
+		moveSprite->Draw();
+	}
+
+	for (const auto& rollingSprite : rollingSprite_)
+	{
+		rollingSprite->Draw();
+	}
 
 	// HPUIの描画
 	for (const auto& hpSprite : hpSprite_)

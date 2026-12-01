@@ -37,8 +37,11 @@ private:
 public:
 	// 当たり判定の関数
 	bool IsCollision(const AABB& aabb, const AABB& aabbHit);
+	// 矩形の当たり判定の関数
+	bool IsCollision2D(const AABB& aabb, const AABB& aabbHit);
 	// getter
 	AABB MakeAABB(const Vector3& translate,const Vector3& size);
+	AABB MakeAABB2D(const Vector2& translate, const Vector2& size);
 	const std::vector<StageData::ColliderSpawnData>& GetColliders() const { return colliders_; }
 	// setter
 	void SetColliders(const StageData::ColliderSpawnData& collider) { colliders_.push_back(collider); }

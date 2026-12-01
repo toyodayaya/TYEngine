@@ -42,12 +42,32 @@ bool CollisionManager::IsCollision(const AABB& aabb, const AABB& aabbHit)
 	return false;
 }
 
+bool CollisionManager::IsCollision2D(const AABB& aabb, const AABB& aabbHit)
+{
+	if (aabb.min.x <= aabbHit.max.x && aabb.max.x >= aabbHit.min.x &&
+		aabb.min.y <= aabbHit.max.y && aabb.max.y >= aabbHit.min.y ) {
+		return true;
+	}
+
+	return false;
+}
+
 AABB CollisionManager::MakeAABB(const Vector3& translate, const Vector3& size)
 {
 	AABB aabb;
 
 	aabb.min = { translate.x - size.x, translate.y - size.y, translate.z - size.z };
 	aabb.max = { translate.x + size.x, translate.y + size.y, translate.z + size.z };
+
+	return aabb;
+}
+
+AABB CollisionManager::MakeAABB2D(const Vector2& translate, const Vector2& size)
+{
+	AABB aabb;
+
+	aabb.min = { translate.x - size.x, translate.y - size.y, 0.0f };
+	aabb.max = { translate.x + size.x, translate.y + size.y, 0.0f };
 
 	return aabb;
 }

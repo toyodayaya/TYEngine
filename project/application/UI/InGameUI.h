@@ -16,6 +16,10 @@ public:
 
 	// ビームUIの処理
 	void BeamUI();
+	// 操作UIの処理
+	void OperationUI();
+	// 重なっているUIを透過する処理
+	void OverlapUITransparent();
 
 	// 描画
 	void Draw();
@@ -28,7 +32,8 @@ public:
 
 private:
 	// UI
-	std::unique_ptr<Sprite> moveSprite_;
+	std::vector<std::unique_ptr<Sprite>> moveSprite_;
+	std::vector<std::unique_ptr<Sprite>> rollingSprite_;
 	std::vector<std::unique_ptr<Sprite>> hpSprite_;
 	std::unique_ptr<Sprite> beamKey_;
 	std::unique_ptr<Sprite> beamPad_;
