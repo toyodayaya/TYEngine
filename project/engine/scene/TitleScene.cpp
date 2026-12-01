@@ -18,6 +18,7 @@ void TitleScene::Initialize()
 	TextureManager::GetInstance()->LoadTexture("resources/human/white.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/title/titleLogo.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/title/pressSpace.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/title/pressB.png");
 
 	// objファイルからモデルを読み込む
 	ModelManager::GetInstance()->LoadModel("resources/model", "box.obj", Model::AnimationType::kNone);
@@ -35,6 +36,10 @@ void TitleScene::Initialize()
 	pressSpace_ = std::make_unique<Sprite>();
 	pressSpace_->Initialize("resources/sprite/title/pressSpace.png");
 	pressSpace_->SetPosition(Vector2{ 250.0f,550.0f });
+
+	pressB_ = std::make_unique<Sprite>();
+	pressB_->Initialize("resources/sprite/title/pressB.png");
+	pressB_->SetPosition(Vector2{ 250.0f,550.0f });
 
 	// ステージを読み込む
 	StageManager::GetInstance()->LoadJsonData("resources/stages/json", "title.json");
@@ -98,11 +103,12 @@ void TitleScene::Update()
 	}
 
 	pressSpace_->SetAlpha(alpha_);
+	pressB_->SetAlpha(alpha_);
 
 	// スプライトを更新
 	titleLogo_->Update();
 	pressSpace_->Update();
-
+	pressB_->Update();
 
 	if (Input::GetInstance()->TriggerKey(DIK_SPACE) || Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_B))
 	{
@@ -120,12 +126,14 @@ void TitleScene::Draw()
 	if (Input::GetInstance()->GetConnectController())
 	{
 		// ゲームパッド用の画像を表示
-
+		pressB_->Draw();
 	}
 	else
 	{
 		// キーボード用の画像を表示
-		titleLogo_->Draw();
 		pressSpace_->Draw();
 	}
+
+	// タイトルロゴを描画
+	titleLogo_->Draw();
 }

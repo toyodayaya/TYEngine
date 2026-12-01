@@ -20,6 +20,7 @@ private:
 	// タイトルロゴの画像
 	std::unique_ptr<Sprite> titleLogo_;
 	std::unique_ptr<Sprite> pressSpace_;
+	std::unique_ptr<Sprite> pressB_;
 
 	// 点滅用の変数
 	float alpha_ = 0.0f;

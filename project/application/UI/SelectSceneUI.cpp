@@ -45,7 +45,7 @@ void SelectSceneUI::Initialize()
 	// カーソル画像を初期化
 	cursor_ = std::make_unique<Sprite>();
 	cursor_->Initialize("resources/sprite/selectUI/cursor.png");
-	cursor_->SetPosition(Vector2{ 600.0f,300.0f });
+	cursor_->SetPosition(Vector2{ 650.0f,300.0f });
 
 
 }
@@ -125,7 +125,7 @@ void SelectSceneUI::MoveCursor()
 	}
 
 	Vector2 pos = nextScene_[cursorNum_]->GetPosition();
-	pos.x -= 200.0f;
+	pos.x -= 150.0f;
 	cursor_->SetPosition(pos);
 }
 

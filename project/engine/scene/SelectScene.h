@@ -13,6 +13,9 @@ public:
 	void Finalize() override;
 	// 更新
 	void Update() override;
+	void KeyboardUpdate();
+	void GamepadUpdate();
+
 	// 描画
 	void Draw() override;
 
@@ -23,6 +26,9 @@ private:
 	// 矢印のスプライト
 	std::unique_ptr<Sprite> rightCursor_;
 	std::unique_ptr<Sprite> leftCursor_;
+
+	std::unique_ptr<Sprite> rightPadCursor_;
+	std::unique_ptr<Sprite> leftPadCursor_;
 
 	// フェードイン最大値
 	const float kMaxRadius_ = 1.0f;
