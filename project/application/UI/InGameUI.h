@@ -14,15 +14,32 @@ public:
 	// 更新
 	void Update();
 
+	// キーボード用のUIの更新処理
+	void KeyboardUIUpdate(const AABB& aabb);
+	// ゲームパッド用のUIの更新処理
+	void GamepadUIUpdate(const AABB& aabb);
+
 	// ビームUIの処理
-	void BeamUI();
-	// 操作UIの処理
-	void OperationUI();
-	// 重なっているUIを透過する処理
-	void OverlapUITransparent();
+	void BeamUIUpdate(Vector2& pos);
+	// HPUIの処理
+	void HPUIUpdate(const AABB& aabb);
+
+	// キーボード用の操作UIの反応処理
+	void OperationKeyboard();
+	// ゲームパッド用の操作UIの反応処理
+	void OperationGamepad();
+
+	// キーボード用のUI透過処理
+	void OverlapKeyboardUI(const AABB& aabb);
+	// ゲームパッド用のUI透過処理
+	void OverlapGamepadUI(const AABB& aabb);
 
 	// 描画
 	void Draw();
+	// キーボード用のUIの描画処理
+	void KeyboardUIDraw();
+	// ゲームパッド用のUIの描画処理
+	void GamepadUIDraw();
 
 	// setter
 	void SetCanFireBeamPoint(int point) { canFireBeamPoint = point; }
@@ -34,6 +51,8 @@ private:
 	// UI
 	std::vector<std::unique_ptr<Sprite>> moveSprite_;
 	std::vector<std::unique_ptr<Sprite>> rollingSprite_;
+	std::vector<std::unique_ptr<Sprite>> movePadSprite_;
+	std::vector<std::unique_ptr<Sprite>> rollingPadSprite_;
 	std::vector<std::unique_ptr<Sprite>> hpSprite_;
 	std::unique_ptr<Sprite> beamKey_;
 	std::unique_ptr<Sprite> beamPad_;
@@ -58,5 +77,8 @@ private:
 
 	// スプライトを点滅させるタイマー
 	int flashTimer_ = 60;
+
+	// スプライトの初期座標
+	Vector2 initPos_ = { 0.0f,500.0f };
 };
 
