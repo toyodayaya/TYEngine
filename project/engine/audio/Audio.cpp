@@ -116,7 +116,7 @@ void Audio::SoundUnload(SoundData* soundData)
 	soundData->wfex = {};
 }
 
-void Audio::SoundPlayWave(IXAudio2* xAudio2, const SoundData& soundData)
+void Audio::SoundPlayWave(IXAudio2* xAudio2, const SoundData& soundData, bool isLoop)
 {
 	HRESULT result;
 
@@ -130,6 +130,16 @@ void Audio::SoundPlayWave(IXAudio2* xAudio2, const SoundData& soundData)
 	buf.pAudioData = soundData.buffer.data();
 	buf.AudioBytes = (UINT32)soundData.buffer.size();
 	buf.Flags = XAUDIO2_END_OF_STREAM;
+
+	// ループするかどうかを設定
+	if (isLoop)
+	{
+		buf.LoopCount = XAUDIO2_LOOP_INFINITE;
+	}
+	else
+	{
+		buf.LoopCount = 0;
+	}
 
 	// 管理リストに追加
 	activeVoices.insert(pSourceVoice);
