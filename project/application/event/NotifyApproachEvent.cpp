@@ -32,6 +32,37 @@ void NotifyApproachEvent::Finalize()
 
 void NotifyApproachEvent::Update()
 {
+	// プレイヤーの状態によって分岐
+	switch (state_)
+	{
+	case kNone:
+		// 接触していない場合は何もしない
+		break;
+
+	case kApproach: // 接触中の場合
+		// プレイヤーがまだ範囲内にいたら
+		if (isHit_)
+		{
+			// 一時的にフラグを切る
+			isHit_ = false;
+		}
+		else
+		{
+			// プレイヤーが離れたら敵に通知
+			for (auto& enemy : enemies_)
+			{
+				enemy->SetIsDropout(true);
+				// 接近フラグをOFF
+				enemy->SetIsApproach(false);
+			}
+
+			// ヒットフラグをON
+			isHit_ = true;
+		}
+
+		break;
+
+	}
 #ifdef _DEBUG
 	// デバッグ描画の更新処理
 	debugDraw->UpdateBox();
@@ -40,6 +71,7 @@ void NotifyApproachEvent::Update()
 
 void NotifyApproachEvent::Draw()
 {
+	
 #ifdef _DEBUG
 	debugDraw->DrawBox();
 #endif // _DEBUG
@@ -50,14 +82,32 @@ void NotifyApproachEvent::OnCollision(const std::string& hitObjectType)
 	// 接触したのがプレイヤーだったら
 	if (hitObjectType == "PlayerSpawn")
 	{
-		// 登録された敵に接近を通知
-		for (auto& enemy : enemies_)
+		// プレイヤーの状態によって分岐
+		switch (state_)
 		{
-			enemy->SetIsApproach(true);
+		case kNone: // 初接触だった場合
+
+			// 登録された敵に接近を通知
+			for (auto& enemy : enemies_)
+			{
+				enemy->SetIsApproach(true);
+			}
+
+			// 状態を変更
+			state_ = kApproach;
+			// ヒットフラグをON
+			isHit_ = true;
+
+			break;
+
+		case kApproach: // 接触済みだった場合
+			// プレイヤーが範囲内にいたらヒットフラグをON
+			isHit_ = true;
+
+			break;
 		}
 
-		// 接触フラグを立てる
-		isHit_ = true;
+
 	}
 
 }

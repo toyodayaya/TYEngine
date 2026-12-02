@@ -22,11 +22,14 @@ public:
 	void SetEnemyStateFactory(std::unique_ptr<AbstractEnemyStateFactory> enemyStateFactory) { enemyStateFactory_ = std::move(enemyStateFactory); }
 	// getter
 	Object3d* GetObject3d() { return object3d_.get(); }
-	bool GetIsApproach() { return isPlayerApproach_; }
+	bool IsApproach() { return isPlayerApproach_; }
+	bool IsDropout() { return isPlayerDropout_; }
 	std::string GetNextStateName() { return nextStateName_; }
+	std::string GetStateName() { return enemyStateName_; }
 	// setter
 	void SetIsDead(bool isDead) { isDead_ = isDead; }
 	void SetIsApproach(bool isApproach) { isPlayerApproach_ = isApproach; }
+	void SetIsDropout(bool isDropout) { isPlayerDropout_ = isDropout; }
 	void SetNextStateName(const std::string& stateName) { nextStateName_ = stateName; }
 
 
@@ -41,6 +44,8 @@ protected:
 	bool isHit_ = false;
 	// プレイヤー接近フラグ
 	bool isPlayerApproach_ = false;
+	// プレイヤー離脱フラグ
+	bool isPlayerDropout_ = false;
 
 	// 3dオブジェクト
 	std::unique_ptr<Object3d> object3d_;

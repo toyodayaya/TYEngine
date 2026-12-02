@@ -26,7 +26,7 @@ void StandByEnemy::Initialize(BaseEnemy* enemy)
 void StandByEnemy::Update()
 {
 	// 接近フラグが立ったら
-	if (enemy_->GetIsApproach())
+	if (enemy_->IsApproach())
 	{
 		if (!isEmit_)
 		{
@@ -36,6 +36,11 @@ void StandByEnemy::Update()
 		// 不透明度を変更
 		AddAlphaValue();
 	}
+	else if (enemy_->IsDropout())
+	{
+		// プレイヤーが離れたら更新を行わない
+		return;
+	}
 
 	// オブジェクトを更新
 	object3d_->Update();
@@ -43,8 +48,12 @@ void StandByEnemy::Update()
 
 void StandByEnemy::Draw()
 {
-	// オブジェクトを描画する
-	object3d_->Draw();
+	// プレイヤーが離脱するまでは描画する
+	if (!enemy_->IsDropout())
+	{
+		// オブジェクトを描画する
+		object3d_->Draw();
+	}
 }
 
 void StandByEnemy::Finalize()

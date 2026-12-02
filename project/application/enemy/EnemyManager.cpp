@@ -35,6 +35,12 @@ void EnemyManager::Update()
 	// 登録された敵を更新
 	for (const std::unique_ptr<BaseEnemy>& enemy : enemies_)
 	{
+		// プレイヤーの離脱フラグが立ったら状態を変更
+		if (enemy->IsDropout())
+		{
+			enemy->ChangeEnemyState("StandByEnemy");
+		}
+
 		enemy->Update();
 	}
 }

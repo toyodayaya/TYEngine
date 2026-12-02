@@ -79,8 +79,8 @@ void LockOn::LockOnTarget(Object3d* reticle)
 		Vector2 screenPos = { enemyPos.x,enemyPos.y };
 		// スプライトの中心からの距離を判定
 		float distance = Distance(spriteTranslate_, screenPos);
-		// 距離が規定範囲内なら
-		if (distance <= kDistanceLockOn)
+		// 距離が規定範囲内かつ、敵が待機状態でないなら
+		if (distance <= kDistanceLockOn && enemy->GetStateName() != "StandByEnemy")
 		{
 			// ロックオン対象リストに追加
 			targets.emplace_back(std::make_pair(distance, enemy.get()));

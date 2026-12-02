@@ -62,6 +62,12 @@ void ClearSequenceStartEvent::Draw()
 
 void ClearSequenceStartEvent::OnCollision(const std::string& hitObjectType)
 {
+	// 既に当たっていたらスキップ
+	if (isHit_)
+	{
+		return;
+	}
+
 	// 当たったオブジェクトのタイプで分岐
 	if (hitObjectType == "PlayerSpawn")
 	{

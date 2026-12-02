@@ -25,6 +25,14 @@ public:
 	void RegisterEnemy();
 
 private:
+	// プレイヤーの接触状態を管理する状態
+	enum PlayerState
+	{
+		kNone,
+		kApproach
+	};
+
+	PlayerState state_ = kNone;
 
 	// 登録済みの敵を記録する配列
 	std::vector<BaseEnemy*> enemies_;

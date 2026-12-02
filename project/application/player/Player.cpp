@@ -133,7 +133,7 @@ void Player::LinearInterpolation(QuaternionTransform& transform, Vector3& startP
 void Player::SetHP(float hp)
 {
 	// 死亡していたらスキップ
-	if (isDead_)
+	if (isDead_ || isHit_)
 	{
 		return;
 	}

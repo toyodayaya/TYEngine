@@ -80,6 +80,11 @@ void Laser::Draw()
 
 void Laser::OnCollision(const std::string& hitObjectType)
 {
+	// 既に当たっていたらスキップ
+	if (isHit_)
+	{
+		return;
+	}
 
 	if (objectName_ == "PlayerBulletSpawn")
 	{

@@ -176,7 +176,7 @@ void NormalPlayer::Finalize()
 
 void NormalPlayer::OnCollision(const std::string& hitObjectType)
 {
-	if (isAvoid_)
+	if (isAvoid_ || isHit_)
 	{
 		// 既に当たっていたら処理しない
 		return;

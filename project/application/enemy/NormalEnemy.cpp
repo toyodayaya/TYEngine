@@ -25,7 +25,7 @@ void NormalEnemy::Initialize(BaseEnemy* enemy)
 void NormalEnemy::Update()
 {
 	// 接近フラグが立ったら
-	if (enemy_->GetIsApproach())
+	if (enemy_->IsApproach())
 	{
 		// 不透明度を変更
 		object3d_->SetAlpha(1.0f);
@@ -45,6 +45,11 @@ void NormalEnemy::Finalize()
 
 void NormalEnemy::OnCollision(const std::string& hitObjectType)
 {
+	// 既に当たっていたらスキップ
+	if (enemy_->IsHit())
+	{
+		return;
+	}
 
 	// 当たったオブジェクトのタイプで分岐
 	if (hitObjectType == "PlayerSpawn")
