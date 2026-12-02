@@ -30,6 +30,7 @@ private:
 	// 弾の速度
 	// 3Dレティクル用のスプライト
 	std::unique_ptr<Sprite> reticleSprite_;
+	std::unique_ptr<Sprite> notLockOnSprite_;
 	// スプライトの座標
 	Vector2 spriteTranslate_;
 	// ロックオン距離の限界値

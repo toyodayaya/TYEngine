@@ -7,15 +7,31 @@ void LockOn::Initialize()
 {
 	// 3Dレティクルスプライトの初期化
 	TextureManager::GetInstance()->LoadTexture("resources/UI/lockOn.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/notLockOn.png");
+
 	reticleSprite_ = std::make_unique<Sprite>();
 	reticleSprite_->Initialize(spriteFilePath_);
 	reticleSprite_->SetAnchorPoint(Vector2{ 0.5f,0.5f });
 	reticleSprite_->SetSize(Vector2{ 120.0f,120.0f });
+
+	notLockOnSprite_ = std::make_unique<Sprite>();
+	notLockOnSprite_->Initialize("resources/UI/notLockOn.png");
+	notLockOnSprite_->SetAnchorPoint(Vector2{ 0.5f,0.5f });
+	notLockOnSprite_->SetSize(Vector2{ 120.0f,120.0f });
 }
 
 void LockOn::Update()
 {
-	reticleSprite_->Update();
+	// ロックオン時はロックオンのスプライトを更新する
+	if (target_)
+	{
+		reticleSprite_->Update();
+	}
+	else
+	{
+		// そうでない時のスプライトを更新する
+		notLockOnSprite_->Update();
+	}
 }
 
 void LockOn::Draw()
@@ -24,6 +40,10 @@ void LockOn::Draw()
 	if (target_)
 	{
 		reticleSprite_->Draw();
+	}
+	else
+	{
+		notLockOnSprite_->Draw();
 	}
 }
 
@@ -88,4 +108,5 @@ void LockOn::LockOnTarget(Object3d* reticle)
 
 	// レティクルの座標を設定
 	reticleSprite_->SetPosition(spriteTranslate_);
+	notLockOnSprite_->SetPosition(spriteTranslate_);
 }
