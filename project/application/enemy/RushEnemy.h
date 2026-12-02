@@ -4,6 +4,7 @@
 #include "Enemy.h"
 #include "BaseEnemy.h"
 #include "ParticleEmitter.h"
+#include "Audio.h"
 
 class RushEnemy : public BaseEnemyState
 {
@@ -63,4 +64,7 @@ private:
 
 	// パーティクルid
 	uint32_t particleId_;
+
+	// サウンドデータ
+	Audio::SoundData rushSE_;
 };

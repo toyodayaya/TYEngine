@@ -32,6 +32,9 @@ void GamePlayScene::Initialize()
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/gas.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/laser.png");
 
+	// 音声読み込み
+	playBgm_ = Audio::GetInstance()->SoundLoadFile("resources/sound/BGM/gameplay.mp3");
+
 	// パーティクルグループの作成
 	ParticleManager::GetInstance()->CreateParticleGroup("Bullet", "resources/sprite/particle/bullet.png", ParticleManager::ShapeType::kNormal);
 	ParticleManager::GetInstance()->CreateParticleGroup("Beam", "resources/sprite/particle/beam.png", ParticleManager::ShapeType::kNormal);
@@ -49,12 +52,18 @@ void GamePlayScene::Initialize()
 	stageData_ = StageManager::GetInstance()->FindJsonData(stageName_);
 	// ステージを作成する
 	stageData_->CreateStage(stageName_);
+
+	// 音声再生
+	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), playBgm_, true);
 }
 
 void GamePlayScene::Finalize()
 {
 	stageData_->ClearStage();
 	stageData_ = nullptr;
+
+	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), playBgm_);
+	Audio::GetInstance()->SoundUnload(&playBgm_);
 }
 
 void GamePlayScene::Update()

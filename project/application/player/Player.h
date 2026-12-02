@@ -7,7 +7,7 @@
 #include "Camera.h"
 #include "BasePlayerState.h"
 #include "InGameUI.h"
-
+#include "Audio.h"
 #ifdef _DEBUG
 #include "DebugDraw.h"
 #include "DebugDrawCommon.h"
@@ -53,6 +53,11 @@ public:
 	LockOn* GetLockOn() { return lockOn_.get(); }
 	const float GetMaxHP() const { return kMaxHp; }
 	float GetHP() { return hp_; }
+	const Audio::SoundData& GetBulletSE() const { return bulletSE_; }
+	const Audio::SoundData& GetBeamSE() const { return beamSE_; }
+	const Audio::SoundData& GetRollingSE() const { return rollingSE_; }
+	const Audio::SoundData& GetBeamPointSE() const { return beamPointSE_; }
+
 
 private:
 
@@ -84,6 +89,14 @@ private:
 
 	// ロックオンのポインタ
 	std::unique_ptr<LockOn> lockOn_;
+
+	// サウンドデータ
+	Audio::SoundData bulletSE_;
+	Audio::SoundData beamSE_;
+	Audio::SoundData hitSE_;
+	Audio::SoundData deadSE_;
+	Audio::SoundData rollingSE_;
+	Audio::SoundData beamPointSE_;
 
 	
 #ifdef _DEBUG

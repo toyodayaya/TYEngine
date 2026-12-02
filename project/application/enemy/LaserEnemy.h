@@ -5,6 +5,7 @@
 #include "BaseEnemy.h"
 #include "ParticleEmitter.h"
 #include "Laser.h"
+#include "Audio.h"
 
 class LaserEnemy : public BaseEnemyState
 {
@@ -62,4 +63,7 @@ private:
 	std::unique_ptr<Laser> laser;
 	// レーザーの大きさ
 	Vector3 laserSize = { 30.0f,3.0f,3.0f };
+
+	// サウンドデータ
+	Audio::SoundData laserSE_;
 };

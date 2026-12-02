@@ -3,6 +3,7 @@
 #include <memory>
 #include "Sprite.h"
 #include "StageData.h"
+#include "Audio.h"
 
 class SelectScene : public BaseScene
 {
@@ -29,6 +30,10 @@ private:
 
 	std::unique_ptr<Sprite> rightPadCursor_;
 	std::unique_ptr<Sprite> leftPadCursor_;
+
+	// サウンドデータ
+	Audio::SoundData selectBgm_;
+	Audio::SoundData selectSE_;
 
 	// フェードイン最大値
 	const float kMaxRadius_ = 1.0f;

@@ -4,6 +4,7 @@
 #include "Enemy.h"
 #include "BaseEnemy.h"
 #include "ParticleEmitter.h"
+#include "Audio.h"
 
 class SnipeEnemy : public BaseEnemyState
 {
@@ -53,4 +54,7 @@ private:
 	// パーティクルid
 	uint32_t particleId_;
 	std::string emitterName;
+
+	// サウンドデータ
+	Audio::SoundData bulletSE_;
 };

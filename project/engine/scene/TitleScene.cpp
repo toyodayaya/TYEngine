@@ -27,6 +27,10 @@ void TitleScene::Initialize()
 	ModelManager::GetInstance()->LoadModel("resources/object", "normal.obj", Model::AnimationType::kNone);
 	ModelManager::GetInstance()->LoadModel("resources/object", "floor.obj", Model::AnimationType::kNone);
 
+	// 音声読み込み
+	titleBgm_ = Audio::GetInstance()->SoundLoadFile("resources/sound/BGM/title.mp3");
+	enterSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/UI/enter.mp3");
+
 
 	// タイトルロゴを初期化
 	titleLogo_ = std::make_unique<Sprite>();
@@ -47,12 +51,20 @@ void TitleScene::Initialize()
 	stageData_ = StageManager::GetInstance()->FindJsonData("title.json");
 	// ステージを作成する
 	stageData_->CreateStage("title.json");
+
+	// 音声再生
+	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), titleBgm_, true);
 }
 
 void TitleScene::Finalize()
 {
 	stageData_->ClearStage();
 	stageData_ = nullptr;
+
+	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), titleBgm_);
+	Audio::GetInstance()->SoundUnload(&titleBgm_);
+	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), enterSE_);
+	Audio::GetInstance()->SoundUnload(&enterSE_);
 }
 
 void TitleScene::Update()
@@ -114,6 +126,8 @@ void TitleScene::Update()
 	{
 		// フェードアウトフラグ
 		RenderTexture::GetInstance()->SetIsFadeIn(false);
+		// 音声再生
+		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), enterSE_, false);
 	}
 }
 

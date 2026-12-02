@@ -2,6 +2,7 @@
 #include "BaseBullet.h"
 #include <string>
 #include "ParticleEmitter.h"
+#include "Audio.h"
 
 class ExplosionEnemy;
 
@@ -41,6 +42,10 @@ private:
 
 	// ポインタ
 	ExplosionEnemy* enemy_ = nullptr;
+
+	// サウンドデータ
+	Audio::SoundData sequenceSE_;
+	Audio::SoundData explosionSE_;
 
 public:
 	// getter

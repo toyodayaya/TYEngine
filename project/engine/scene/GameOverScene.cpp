@@ -14,6 +14,9 @@ void GameOverScene::Initialize()
 	TextureManager::GetInstance()->LoadTexture("resources/human/white.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/gameover/gameover.png");
 
+	// 音声読み込み
+	gameoverBgm_ = Audio::GetInstance()->SoundLoadFile("resources/sound/BGM/gameover.mp3");
+
 	// ゲームオーバー時ロゴを初期化
 	gameOver_ = std::make_unique<Sprite>();
 	gameOver_->Initialize("resources/sprite/gameover/gameover.png");
@@ -29,12 +32,17 @@ void GameOverScene::Initialize()
 	// 次のステージを設定
 	SelectSceneUI::GetInstance()->SetNextScene();
 
+	// 音声再生
+	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), gameoverBgm_, true);
 }
 
 void GameOverScene::Finalize()
 {
 	stageData_->ClearStage();
 	stageData_ = nullptr;
+
+	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), gameoverBgm_);
+	Audio::GetInstance()->SoundUnload(&gameoverBgm_);
 }
 
 void GameOverScene::Update()

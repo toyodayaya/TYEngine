@@ -56,4 +56,5 @@ private:
 	// パーティクル発生フラグ
 	bool isEmit_ = false;
 
+	
 };

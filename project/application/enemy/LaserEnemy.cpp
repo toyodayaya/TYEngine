@@ -41,6 +41,9 @@ void LaserEnemy::Initialize(BaseEnemy* enemy)
 	// エフェクトを発生させる
 	emitter->Update();
 
+	// サウンド読み込み
+	laserSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/enemy/laser.mp3");
+
 	// レーザー準備
 	CreateLaser();
 }
@@ -57,7 +60,10 @@ void LaserEnemy::Draw()
 }
 
 void LaserEnemy::Finalize()
-{}
+{
+	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), laserSE_);
+	Audio::GetInstance()->SoundUnload(&laserSE_);
+}
 
 void LaserEnemy::OnCollision(const std::string& hitObjectType)
 {
@@ -87,4 +93,7 @@ void LaserEnemy::CreateLaser()
 
 	// BulletManagerに追加
 	BulletManager::GetInstance()->SetBullets(std::move(laser));
+
+	// 音声再生
+	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), laserSE_, false);
 }

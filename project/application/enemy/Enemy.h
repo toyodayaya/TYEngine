@@ -2,6 +2,7 @@
 #include "BaseEnemy.h"
 #include "ParticleEmitter.h"
 #include "ParticleManager.h"
+#include "Audio.h"
 
 class Enemy : public BaseEnemy
 {
@@ -43,6 +44,10 @@ private:
 	std::unique_ptr <ParticleEmitter> emitter;
 	// エミッター初期値
 	ParticleManager::EmitterSphere emitterSphere;
+
+	// サウンドデータ
+	Audio::SoundData hitSE_;
+	Audio::SoundData deadSE_;
 
 };
 

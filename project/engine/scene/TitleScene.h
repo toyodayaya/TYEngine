@@ -3,6 +3,7 @@
 #include "Sprite.h"
 #include <memory>
 #include "StageData.h"
+#include "Audio.h"
 
 class TitleScene : public BaseScene
 {
@@ -21,6 +22,10 @@ private:
 	std::unique_ptr<Sprite> titleLogo_;
 	std::unique_ptr<Sprite> pressSpace_;
 	std::unique_ptr<Sprite> pressB_;
+
+	// サウンドデータ
+	Audio::SoundData titleBgm_;
+	Audio::SoundData enterSE_;
 
 	// 点滅用の変数
 	float alpha_ = 0.0f;

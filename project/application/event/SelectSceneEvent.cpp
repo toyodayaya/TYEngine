@@ -33,6 +33,8 @@ void SelectSceneEvent::Initialize(const QuaternionTransform& transform)
 	stageNameSprite_->Initialize(filePath);
 	stageNameSprite_->SetPosition(Vector2{ 460.0f,60.0f });
 
+	enterSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/UI/enter.mp3");
+
 #ifdef _DEBUG
 	debugDraw = std::make_unique<DebugDraw>();
 	debugDraw->Initialize("resources/human/white.png", DebugDraw::DrawState::kBox);
@@ -44,6 +46,8 @@ void SelectSceneEvent::Initialize(const QuaternionTransform& transform)
 
 void SelectSceneEvent::Finalize()
 {
+	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), enterSE_);
+	Audio::GetInstance()->SoundUnload(&enterSE_);
 #ifdef _DEBUG
 	debugDraw.reset();
 #endif // _DEBUG
@@ -69,6 +73,9 @@ void SelectSceneEvent::Update()
 			// シーン遷移フラグを立てる
 			isChangeScene_ = true;
 			isHit_ = false;
+
+			// 音声再生
+			Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), enterSE_, false);
 
 			// フェードアウトフラグを立てる
 			RenderTexture::GetInstance()->SetIsFadeIn(false);

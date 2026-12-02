@@ -96,6 +96,12 @@ void NormalPlayer::Initialize(Player* player)
 	pointEmitterSphere.count = 8;
 	pointEmitterSphere.color = { 1.0f,1.0f,1.0f,1.0f };
 	pointEmitter = std::make_unique <ParticleEmitter>("BeamPoint", pointEmitterSphere);
+
+	// 音声読み込み
+	bulletSE_ = player->GetBulletSE();
+	beamSE_ = player->GetBeamSE();
+	rollingSE_ = player->GetRollingSE();
+	beamPointSE_ = player->GetBeamPointSE();
 }
 
 void NormalPlayer::Update()
@@ -172,7 +178,9 @@ void NormalPlayer::Draw()
 }
 
 void NormalPlayer::Finalize()
-{}
+{
+
+}
 
 void NormalPlayer::OnCollision(const std::string& hitObjectType)
 {
@@ -206,8 +214,9 @@ void NormalPlayer::OnCollision(const std::string& hitObjectType)
 void NormalPlayer::CreateBullet()
 {
 	// 弾を生成
-	CreateAttack(kBulletSpeed_, Vector3{ 1.0f,1.0f,1.0f }, "Bullet",emitter.get());
-
+	CreateAttack(kBulletSpeed_, Vector3{ 1.0f,1.0f,1.0f }, "Bullet", emitter.get());
+	// 音声再生
+	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), bulletSE_, false);
 	// 発射間隔タイマーをリセット
 	bulletIntervalTimer_ = 10;
 
@@ -219,8 +228,9 @@ void NormalPlayer::CreateBeam()
 	currentBeamBulletNum++;
 
 	// ビームを生成
-	CreateAttack(kBeamSpeed_, Vector3{ 1.5f,1.5f,1.5f }, "Beam",beamEmitter.get());
+	CreateAttack(kBeamSpeed_, Vector3{ 1.5f,1.5f,1.5f }, "Beam", beamEmitter.get());
 
+	
 	// 弾数上限に達したら
 	if (currentBeamBulletNum >= kBeamBulletNum)
 	{
@@ -231,7 +241,7 @@ void NormalPlayer::CreateBeam()
 	}
 }
 
-void NormalPlayer::CreateAttack(float speed, const Vector3& scale,const std::string& particleName,ParticleEmitter* emitter)
+void NormalPlayer::CreateAttack(float speed, const Vector3& scale, const std::string& particleName, ParticleEmitter* emitter)
 {
 	if (lockOn_->GetTarget())
 	{
@@ -322,6 +332,8 @@ void NormalPlayer::Action()
 			rollingZ = 0.2f;
 			// 回避フラグを設定
 			isAvoid_ = true;
+			// 音声再生
+			Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), rollingSE_, false);
 		}
 		else if (Input::GetInstance()->PushKey(DIK_E) || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_RIGHT_SHOULDER))
 		{
@@ -331,6 +343,8 @@ void NormalPlayer::Action()
 			rollingZ = -0.2f;
 			// 回避フラグを設定
 			isAvoid_ = true;
+			// 音声再生
+			Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), rollingSE_, false);
 		}
 		else
 		{
@@ -372,7 +386,7 @@ void NormalPlayer::Move()
 	rotate_ = { 0.0f,0.0f,0.0f,1.0f };
 
 	// キー入力でプレイヤーを移動させる
-	if (Input::GetInstance()->PushKey(DIK_A) || 
+	if (Input::GetInstance()->PushKey(DIK_A) ||
 		Input::GetInstance()->GetStickLeft() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_LEFT))
 	{
 		// 左に移動
@@ -477,6 +491,10 @@ void NormalPlayer::Attack()
 				}
 
 				inGameUI_->SetCurrentBeamPoint(currentBeamPoint_);
+
+				// 音声再生
+				Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), beamSE_, false);
+
 			}
 		}
 	}
@@ -536,6 +554,8 @@ void NormalPlayer::EmitPointParticle(const Vector3& pos)
 	pointEmitterSphere.id = id_;
 	pointEmitter->SetEmitterSphere(pointEmitterSphere);
 	pointEmitter->Update();
+	// 音声再生
+	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), beamPointSE_, false);
 }
 
 void NormalPlayer::SetBeamPoint(int point)

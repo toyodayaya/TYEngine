@@ -2,6 +2,7 @@
 #include "BaseScene.h"
 #include <memory>
 #include "StageData.h"
+#include "Audio.h"
 
 class GamePlayScene : public BaseScene
 {
@@ -23,5 +24,7 @@ private:
 	// フェードイン最大値
 	const float kMaxRadius_ = 1.0f;
 
+	// サウンドデータ
+	Audio::SoundData playBgm_;
 
 };

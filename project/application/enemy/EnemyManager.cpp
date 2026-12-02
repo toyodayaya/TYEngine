@@ -16,13 +16,14 @@ EnemyManager* EnemyManager::GetInstance()
 
 void EnemyManager::Update()
 {
-	// デスフラグが立った弾を削除
+	// デスフラグが立った敵を削除
 	enemies_.erase(std::remove_if(enemies_.begin(), enemies_.end(), []
 	(const std::unique_ptr<BaseEnemy>& enemy)
 		{
 			if (enemy->IsDead())
 			{
 				CollisionManager::GetInstance()->RemoveCollider(enemy.get());
+				enemy->Finalize();
 				return true;
 			}
 
@@ -57,6 +58,10 @@ void EnemyManager::Draw()
 void EnemyManager::Finalize()
 {
 	// 登録された敵を終了
+	for (const std::unique_ptr<BaseEnemy>& enemy : enemies_)
+	{
+		enemy->Finalize();
+	}
 	enemies_.clear();
 
 	// インスタンスを解放

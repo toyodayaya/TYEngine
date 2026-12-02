@@ -6,6 +6,7 @@
 #include "Sprite.h"
 #include "Object3d.h"
 #include "Camera.h"
+#include "Audio.h"
 #ifdef _DEBUG
 #include "DebugDraw.h"
 #endif // _DEBUG
@@ -42,6 +43,10 @@ private:
 	std::unique_ptr<Object3d> object3d_;
 	// ミニオブジェクトのファイルパス
 	std::string objectFilePath_;
+
+	// サウンドデータ
+	Audio::SoundData enterSE_;
+
 
 #ifdef _DEBUG
 	std::unique_ptr<DebugDraw> debugDraw;

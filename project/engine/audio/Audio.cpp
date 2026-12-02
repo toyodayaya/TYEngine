@@ -116,7 +116,7 @@ void Audio::SoundUnload(SoundData* soundData)
 	soundData->wfex = {};
 }
 
-void Audio::SoundPlayWave(IXAudio2* xAudio2, const SoundData& soundData, bool isLoop)
+void Audio::SoundPlayWave(IXAudio2* xAudio2, SoundData& soundData, bool isLoop)
 {
 	HRESULT result;
 
@@ -147,18 +147,21 @@ void Audio::SoundPlayWave(IXAudio2* xAudio2, const SoundData& soundData, bool is
 	// 波形データの再生
 	result = pSourceVoice->SubmitSourceBuffer(&buf);
 	result = pSourceVoice->Start();
+
+	// 音声データを記録
+	soundData.pSourceVoice = pSourceVoice;
 }
 
-void Audio::SoundStopWave(IXAudio2* xAudio2, const SoundData& soundData)
+void Audio::SoundStopWave(IXAudio2* xAudio2,SoundData& soundData)
 {
 	// 管理リストから削除
-	for (auto voice : activeVoices)
+	if (soundData.pSourceVoice)
 	{
-		voice->Stop();
-		voice->FlushSourceBuffers();
-		voice->DestroyVoice();
+		soundData.pSourceVoice->Stop();
+		soundData.pSourceVoice->FlushSourceBuffers();
+		soundData.pSourceVoice->DestroyVoice();
+		soundData.pSourceVoice = nullptr;
 	}
-	activeVoices.clear();
 }
 
 void Audio::Finalize()

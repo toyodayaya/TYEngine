@@ -3,6 +3,7 @@
 #include <memory>
 #include "StageData.h"
 #include "Sprite.h"
+#include "Audio.h"
 
 class ResultScene : public BaseScene
 {
@@ -21,6 +22,9 @@ private:
 	StageData* stageData_ = nullptr;
 	// クリア時の画像
 	std::unique_ptr<Sprite> clear_;
+
+	// サウンドデータ
+	Audio::SoundData resultBgm_;
 	
 };
 

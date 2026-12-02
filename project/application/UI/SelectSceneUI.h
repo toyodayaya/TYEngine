@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include "Sprite.h"
+#include "Audio.h"
 
 class SelectSceneUI
 {
@@ -58,6 +59,10 @@ private:
 	std::string stageName_;
 	int nowStageNum_;
 	std::string nowStageName_;
+
+	// サウンドデータ
+	Audio::SoundData enterSE_;
+	Audio::SoundData selectSE_;
 
 };
 

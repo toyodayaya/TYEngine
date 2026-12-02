@@ -24,6 +24,10 @@ void SelectScene::Initialize()
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/rightPadCursor.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/leftPadCursor.png");
 
+	// 音声読み込み
+	selectBgm_ = Audio::GetInstance()->SoundLoadFile("resources/sound/BGM/select.mp3");
+	selectSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/UI/select.mp3");
+
 	// カーソル画像を初期化
 	rightCursor_ = std::make_unique<Sprite>();
 	rightCursor_->Initialize("resources/sprite/selectUI/rightCursor.png");
@@ -45,12 +49,20 @@ void SelectScene::Initialize()
 	stageData_ = StageManager::GetInstance()->FindJsonData("select.json");
 	// ステージを作成する
 	stageData_->CreateStage("select.json");
+
+	// 音声再生
+	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), selectBgm_, true);
 }
 
 void SelectScene::Finalize()
 {
 	stageData_->ClearStage();
 	stageData_ = nullptr;
+
+	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), selectBgm_);
+	Audio::GetInstance()->SoundUnload(&selectBgm_);
+	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_);
+	Audio::GetInstance()->SoundUnload(&selectSE_);
 }
 
 void SelectScene::Update()
@@ -100,10 +112,14 @@ void SelectScene::KeyboardUpdate()
 	if (Input::GetInstance()->TriggerKey(DIK_A))
 	{
 		leftCursor_->SetColor(Vector4{ 1.0f,0.0f,0.0f,1.0f });
+		// 音声再生
+		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_, false);
 	}
 	else if (Input::GetInstance()->TriggerKey(DIK_D))
 	{
 		rightCursor_->SetColor(Vector4{ 1.0f,0.0f,0.0f,1.0f });
+		// 音声再生
+		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_, false);
 	}
 
 	// スプライトを更新する
@@ -136,6 +152,12 @@ void SelectScene::GamepadUpdate()
 	else if (Input::GetInstance()->GetStickRight() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_RIGHT))
 	{
 		rightPadCursor_->SetColor(Vector4{ 1.0f,0.0f,0.0f,1.0f });
+	}
+
+	if (Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_DPAD_LEFT) || Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_DPAD_RIGHT))
+	{
+		// 音声再生
+		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_, false);
 	}
 
 	// スプライトを更新する
