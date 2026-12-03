@@ -161,6 +161,9 @@ namespace MathManager
 	// スクリーン座標同士の距離を算出
 	float Distance(const Vector2& v1,const Vector2& v2);
 
+	// 任意軸回転を表すQuatenionの生成関数
+	Quaternion MakeRotateAxisAngleQuaternion(const Vector3& axis, float angle);
+
 	const float kDeltaTime = 1.0f / 60.0f;
 
 	// 乱数生成器の初期化

@@ -613,6 +613,21 @@ namespace MathManager
 		return ret;
 	}
 
+	Quaternion MakeRotateAxisAngleQuaternion(const Vector3& axis, float angle)
+	{
+		Quaternion ret{};
+
+		float halfAngle = angle * 0.5f;
+		float sinHalf = std::sin(halfAngle);
+
+		ret.x = axis.x * sinHalf;
+		ret.y = axis.y * sinHalf;
+		ret.z = axis.z * sinHalf;
+		ret.w = std::cos(halfAngle);
+
+		return ret;
+	}
+
 	// 乱数生成器
 	std::random_device seedGenerator;
 	// 乱数生成器の初期化

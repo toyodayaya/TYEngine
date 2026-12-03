@@ -1,6 +1,7 @@
 #include "RailCameraController.h"
 #include "PlayerManager.h"
 #include "Input.h"
+#include "Logger.h"
 #ifdef _DEBUG
 #include "DebugDrawCommon.h"
 #endif // _DEBUG
@@ -111,13 +112,21 @@ void RailCameraController::AutoMove()
 	Vector3 forward = Vector3Subtract(target, pos);
 	forward = Normalize(forward);
 	// Y軸周り角度
-	transform_.rotate.y = std::atan2(forward.x, forward.z);
-	float yaw = transform_.rotate.y * -1.0f;
+	float yaw = std::atan2(forward.x, forward.z);
 	// Y軸周りの回転行列
-	Matrix4x4 rotate = MakeRotateYMatrix(yaw);
+	Matrix4x4 rotate = MakeRotateYMatrix(-yaw);
 	Vector3 velocityZ = TransformNormal(forward, rotate);
 	// X軸周り角度
-	transform_.rotate.x = std::atan2(-velocityZ.y, velocityZ.z);
+	float pitch = std::atan2(-velocityZ.y, velocityZ.z);
+
+	// YawのQuaternionを生成
+	Quaternion yawQuaternion = MakeRotateAxisAngleQuaternion({ 0.0f, 1.0f, 0.0f }, yaw);
+
+	// PitchのQuaternionを生成
+	Quaternion pitchQuaternion = MakeRotateAxisAngleQuaternion({ 1.0f, 0.0f, 0.0f }, pitch);
+
+	// Quaternionを合成
+	transform_.rotate = QuaternionMultiply(yawQuaternion, pitchQuaternion);
 
 	// カメラに反映
 	camera_->SetTransform(transform_);
