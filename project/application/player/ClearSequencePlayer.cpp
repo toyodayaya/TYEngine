@@ -20,7 +20,6 @@ void ClearSequencePlayer::Initialize(Player* player)
 	targetPos_ = transform_.translate;
 	targetPos_.y += 50.0f;
 	targetPos_.z += 100.0f;
-	targetPos_.x = 0.0f;
 
 	// フェードアウトフラグを立てる
 	RenderTexture::GetInstance()->SetIsFadeIn(false);

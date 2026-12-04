@@ -61,8 +61,7 @@ void RailCameraController::Initialize(const QuaternionTransform& transform)
 
 void RailCameraController::Update()
 {
-	if (PlayerManager::GetInstance()->GetPlayerState() == "NormalPlayer" || 
-		PlayerManager::GetInstance()->GetPlayerState() == "ClearSequencePlayer")
+	if (PlayerManager::GetInstance()->GetPlayerState() == "NormalPlayer")
 	{
 		// プレイヤーが移動中のみ処理する
 		// カメラを自動で動かす
@@ -102,7 +101,7 @@ void RailCameraController::Draw()
 void RailCameraController::AutoMove()
 {
 	// カメラの座標を求める
-	t += 0.001f;
+	t += 0.0005f;
 	Vector3 pos = CatmullRomPosition(railPoints_, t);
 	transform_.translate = pos;
 
