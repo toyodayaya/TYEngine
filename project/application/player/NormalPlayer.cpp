@@ -91,6 +91,7 @@ void NormalPlayer::Initialize(Player* player)
 	pointEmitterSphere.currentTime = 0;
 	pointEmitterSphere.count = 8;
 	pointEmitterSphere.color = { 1.0f,1.0f,1.0f,1.0f };
+	pointEmitterSphere.radius = 10.0f;
 	pointEmitter = std::make_unique <ParticleEmitter>("BeamPoint", pointEmitterSphere);
 }
 

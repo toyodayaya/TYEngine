@@ -169,6 +169,9 @@
     <Filter Include="ソース ファイル\application\score">
       <UniqueIdentifier>{f345fb4a-4ebe-4e98-a18a-d255e173a215}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\application\sound">
+      <UniqueIdentifier>{670680de-4bf9-467b-be9a-47475e223863}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -430,7 +433,7 @@
       <Filter>ソース ファイル\engine\scene</Filter>
     </ClCompile>
     <ClCompile Include="application\sound\SoundManager.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\application\sound</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -68,7 +68,7 @@ class RandomGenerator
     float32_t3 Generate3d()
     {
         seed = rand3dTo3d(seed);
-        return seed;
+        return seed * 2.0f - 1.0f;
     }
     
     float32_t Generate1d()
@@ -153,16 +153,7 @@ void main(uint3 DTid : SV_DispatchThreadID)
                     gParticle[particleIndex].velocity = gEmitter.velocity;
                     gParticle[particleIndex].id = gEmitter.id;
                     gParticle[particleIndex].type = gEmitter.type;
-                
-                    RandomGenerator randomTarget;
-                    randomTarget.seed = float3(particleIndex, gParticle[particleIndex].currentTime, gParticle[particleIndex].id);
-                    float angle = randomTarget.Generate1d() * 6.2831853f;
-                    float randomY = randomTarget.Generate1d() * 2.0f - 1.0f;
-                    float radius = 5.0f;
-                    float horizontal = sqrt(1.0f - randomY * randomY);
-                    float3 direction = float3(horizontal * cos(angle), randomY, horizontal * sin(angle));
-                
-                    gParticle[particleIndex].targetPos = gEmitter.translate + direction * radius;
+                    gParticle[particleIndex].targetPos = gEmitter.translate + generator.Generate3d() * gEmitter.radius;
                 
                     break;
                 
