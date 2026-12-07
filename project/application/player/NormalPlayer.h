@@ -115,7 +115,7 @@ private:
 	std::vector<std::unique_ptr<Bullet>> beamBullet_;
 	// ビーム発射可能ポイント
 	const int kCanFireBeamPoint = 5;
-	const int kMaxBeamPoint = 14;
+	const int kMaxBeamPoint = 15;
 	int currentBeamPoint_ = 0;
 
 	Vector3 velocity;
