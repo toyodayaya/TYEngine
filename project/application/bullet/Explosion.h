@@ -3,6 +3,7 @@
 #include <string>
 #include "ParticleEmitter.h"
 #include "Audio.h"
+#include "BaseEnemy.h"
 
 class ExplosionEnemy;
 
@@ -21,7 +22,7 @@ public:
 	void OnCollision(const std::string& hitObjectType) override;
 
 	// setter
-	void SetEnemy(ExplosionEnemy* enemy) { enemy_ = enemy; }
+	void SetEnemy(BaseEnemy* enemy) { enemy_ = enemy; }
 	void SetIsDead(bool isDead) { isDead_ = isDead; }
 
 private:
@@ -40,12 +41,12 @@ private:
 	bool isWait_ = false;
 	bool isHit_ = false;
 
-	// ポインタ
-	ExplosionEnemy* enemy_ = nullptr;
-
 	// サウンドデータ
 	Audio::SoundData sequenceSE_;
 	Audio::SoundData explosionSE_;
+
+	// 親オブジェクトのポインタ
+	BaseEnemy* enemy_ = nullptr;
 
 public:
 	// getter

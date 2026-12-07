@@ -1,8 +1,6 @@
 #pragma once
 #include "BaseEnemy.h"
-#include "ParticleEmitter.h"
-#include "ParticleManager.h"
-#include "Audio.h"
+
 
 class Enemy : public BaseEnemy
 {
@@ -18,17 +16,11 @@ public:
 	// 衝突応答
 	void OnCollision(const std::string& hitObjectType) override;
 
-	// HP処理
-	void Damage();
+	
 	// ヒットタイマー更新処理
 	void HitTimerUpdate();
-	// ダメージ演出
-	void DamageEffectDraw();
-	// 回転処理
-	void Rotate();
 	
-	// setter
-	void SetWorldMatrix(const Matrix4x4& matrix) { worldMatrix = matrix; }
+	
 	// getter
 	Vector3 GetTranslate() { return transform_.translate; }
 
@@ -39,15 +31,5 @@ private:
 
 	// HP
 	int hp_ = 2;
-
-	// パーティクルエミッターのポインタ
-	std::unique_ptr <ParticleEmitter> emitter;
-	// エミッター初期値
-	ParticleManager::EmitterSphere emitterSphere;
-
-	// サウンドデータ
-	Audio::SoundData hitSE_;
-	Audio::SoundData deadSE_;
-
 };
 

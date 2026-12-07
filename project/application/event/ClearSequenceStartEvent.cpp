@@ -72,6 +72,6 @@ void ClearSequenceStartEvent::OnCollision(const std::string& hitObjectType)
 	if (hitObjectType == "PlayerSpawn")
 	{
 		// プレイヤーが接触したら状態遷移
-		PlayerManager::GetInstance()->ChangePlayerState("ClearSequencePlayer");
+		PlayerManager::GetInstance()->ChangePlayerStateRequest("ClearSequencePlayer");
 	}
 }

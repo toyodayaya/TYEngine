@@ -3,6 +3,9 @@
 #include "GameObject.h"
 #include "BaseEnemyState.h"
 #include "EnemyStateFactory.h"
+#include "ParticleEmitter.h"
+#include "ParticleManager.h"
+#include "Audio.h"
 
 #ifdef _DEBUG
 #include "DebugDraw.h"
@@ -15,7 +18,7 @@ public:
 	// 初期化
 	virtual void Initialize(const QuaternionTransform& transform, const std::string& filePath) = 0;
 	// 次状態予約
-	void ChangeEnemyState(const std::string& enemyState);
+	void ChangeEnemyStateRequest(const std::string& enemyState);
 	// 敵ステートを変更する
 	void ChangeEnemyState(std::unique_ptr<BaseEnemyState> nextState);
 	// 敵ステートファクトリーのセット
@@ -31,8 +34,14 @@ public:
 	void SetIsApproach(bool isApproach) { isPlayerApproach_ = isApproach; }
 	void SetIsDropout(bool isDropout) { isPlayerDropout_ = isDropout; }
 	void SetNextStateName(const std::string& stateName) { nextStateName_ = stateName; }
+	void SetWorldMatrix(const Matrix4x4& matrix) { worldMatrix = matrix; }
 
-
+	// HP処理
+	void Damage();
+	// ダメージ演出
+	void DamageEffectDraw();
+	// 回転処理
+	void Rotate();
 
 protected:
 	
@@ -62,6 +71,16 @@ protected:
 	std::unique_ptr<BaseEnemyState> state_;
 	// 次のステート名
 	std::string nextStateName_;
+
+	// パーティクルエミッターのポインタ
+	std::unique_ptr <ParticleEmitter> emitter;
+	// エミッター初期値
+	ParticleManager::EmitterSphere emitterSphere;
+
+
+	// サウンドデータ
+	Audio::SoundData hitSE_;
+	Audio::SoundData deadSE_;
 
 
 #ifdef _DEBUG

@@ -12,7 +12,7 @@
 void ExplosionEnemy::Initialize(BaseEnemy* enemy)
 {
 	// 引数で受け取ってメンバ変数に記録
-	enemy_ = dynamic_cast<Enemy*>(enemy);
+	enemy_ = enemy;
 
 	// オブジェクトの初期化
 	object3d_ = enemy_->GetObject3d();
@@ -63,7 +63,7 @@ void ExplosionEnemy::CreateExplosion()
 	explosion = std::make_unique<Explosion>();
 	explosion->Initialize(enemy_, transform_, Vector3{ 0.0f,0.0f,0.0f }, false, "EnemyBulletSpawn");
 	explosion->SetID(ParticleManager::GetInstance()->AllocateID());
-	explosion->SetEnemy(this);
+	explosion->SetEnemy(enemy_);
 
 	// BulletManagerに追加
 	BulletManager::GetInstance()->SetBullets(std::move(explosion));

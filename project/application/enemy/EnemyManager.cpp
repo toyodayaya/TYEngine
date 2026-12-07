@@ -39,7 +39,9 @@ void EnemyManager::Update()
 		// プレイヤーの離脱フラグが立ったら状態を変更
 		if (enemy->IsDropout())
 		{
-			enemy->ChangeEnemyState("StandByEnemy");
+			enemy->ChangeEnemyStateRequest("StandByEnemy");
+			// 1度変更したらフラグを切る
+			enemy->SetIsDropout(false);
 		}
 
 		enemy->Update();

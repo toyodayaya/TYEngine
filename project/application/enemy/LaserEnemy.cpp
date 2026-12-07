@@ -12,7 +12,7 @@
 void LaserEnemy::Initialize(BaseEnemy* enemy)
 {
 	// 引数で受け取ってメンバ変数に記録
-	enemy_ = dynamic_cast<Enemy*>(enemy);
+	enemy_ = enemy;
 
 	// オブジェクトの初期化
 	object3d_ = enemy_->GetObject3d();

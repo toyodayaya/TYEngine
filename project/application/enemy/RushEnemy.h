@@ -1,7 +1,6 @@
 #pragma once
 #include "Object3d.h"
 #include "BaseEnemyState.h"
-#include "Enemy.h"
 #include "BaseEnemy.h"
 #include "ParticleEmitter.h"
 #include "Audio.h"
@@ -41,7 +40,7 @@ private:
 	Phase phase_ = kWait;
 
 	// 敵のポインタ
-	Enemy* enemy_ = nullptr;
+	BaseEnemy* enemy_ = nullptr;
 	// ワールドトランスフォーム
 	QuaternionTransform transform_;
 	// ワールド行列

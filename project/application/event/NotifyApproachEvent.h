@@ -31,7 +31,8 @@ private:
 	enum PlayerState
 	{
 		kNone,
-		kApproach
+		kApproach,
+		kDropOut
 	};
 
 	PlayerState state_ = kNone;

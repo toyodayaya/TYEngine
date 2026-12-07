@@ -73,7 +73,7 @@ void StandByEnemy::AddAlphaValue()
 	if (alphaTimer_ >= 0.5f)
 	{
 		// 指定された状態に移行
-		enemy_->ChangeEnemyState(enemy_->GetNextStateName());
+		enemy_->ChangeEnemyStateRequest(enemy_->GetNextStateName());
 		object3d_->SetAlpha(1.0f);
 	}
 	else

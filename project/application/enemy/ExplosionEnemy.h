@@ -34,7 +34,7 @@ public:
 private:
 
 	// 敵のポインタ
-	Enemy* enemy_ = nullptr;
+	BaseEnemy* enemy_ = nullptr;
 	// ワールドトランスフォーム
 	QuaternionTransform transform_;
 	// ワールド行列

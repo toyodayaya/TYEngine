@@ -474,7 +474,7 @@ void StageData::CreatePlayer(const PlayerSpawnData& playerData)
 	playerStateFactory = std::make_unique <PlayerStateFactory>();
 	PlayerManager::GetInstance()->SetPlayerStateFactory(std::move(playerStateFactory));
 	// プレイヤーマネージャーに最初のプレイヤーステートをセット
-	PlayerManager::GetInstance()->ChangePlayerState(playerData.stateName);
+	PlayerManager::GetInstance()->ChangePlayerStateRequest(playerData.stateName);
 	// プレイヤーの初期化
 	PlayerManager::GetInstance()->Initialize(playerData.transform, playerData.filePath, camera_);
 
@@ -535,7 +535,7 @@ void StageData::CreateEnemy(const EnemySpawnData& enemyData)
 	enemyStateFactory = std::make_unique <EnemyStateFactory>();
 	enemy->SetEnemyStateFactory(std::move(enemyStateFactory));
 	// 敵に最初のステートをセット
-	enemy->ChangeEnemyState("StandByEnemy");
+	enemy->ChangeEnemyStateRequest("StandByEnemy");
 	// 次のステートを記録
 	enemy->SetNextStateName(enemyData.stateName);
 

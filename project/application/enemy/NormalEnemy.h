@@ -1,7 +1,6 @@
 #pragma once
 #include "Object3d.h"
 #include "BaseEnemyState.h"
-#include "Enemy.h"
 #include "BaseEnemy.h"
 
 class NormalEnemy : public BaseEnemyState
@@ -26,7 +25,7 @@ public:
 
 private:
 	// 敵のポインタ
-	Enemy* enemy_ = nullptr;
+	BaseEnemy* enemy_ = nullptr;
 	// ワールドトランスフォーム
 	QuaternionTransform transform_;
 	// ワールド行列

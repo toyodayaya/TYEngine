@@ -146,7 +146,7 @@ void Player::LinearInterpolation(QuaternionTransform& transform, Vector3& startP
 	else
 	{
 		// スタート演出が終わったらステートを変更する
-		PlayerManager::GetInstance()->ChangePlayerState(stateName);
+		PlayerManager::GetInstance()->ChangePlayerStateRequest(stateName);
 	}
 }
 
@@ -165,7 +165,7 @@ void Player::SetHP(float hp)
 	if (hp_ <= 0.0f)
 	{
 		// ステートを変更する
-		PlayerManager::GetInstance()->ChangePlayerState("DeadPlayer");
+		PlayerManager::GetInstance()->ChangePlayerStateRequest("DeadPlayer");
 		hp_ = 0.0f;
 		// 死亡フラグを立てる
 		isDead_ = true;

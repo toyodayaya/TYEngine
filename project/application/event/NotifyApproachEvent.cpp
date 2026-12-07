@@ -64,7 +64,13 @@ void NotifyApproachEvent::Update()
 
 			// ヒットフラグをON
 			isHit_ = true;
+			// ステートを変更
+			state_ = kDropOut;
 		}
+
+		break;
+
+	case kDropOut:
 
 		break;
 

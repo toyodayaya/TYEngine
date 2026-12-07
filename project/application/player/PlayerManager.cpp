@@ -49,7 +49,7 @@ void PlayerManager::Initialize(const QuaternionTransform& transform, const std::
 	player_->Initialize(transform, filePath, camera);
 }
 
-void PlayerManager::ChangePlayerState(const std::string& playerState)
+void PlayerManager::ChangePlayerStateRequest(const std::string& playerState)
 {
 	assert(playerStateFactory_);
 	assert(nextPlayerState_ == nullptr);
