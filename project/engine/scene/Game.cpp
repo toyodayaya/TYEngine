@@ -14,6 +14,9 @@ void Game::Initialize()
 	imguiManager = std::make_unique <ImguiManager>();
 	imguiManager->Initialize(winAPIManager.get(), dxBasis.get(), srvManager);
 
+	// サウンドデータの初期化
+	SoundManager::GetInstance()->Initialize();
+
 	// ステージ選択用のUIを初期化
 	SelectSceneUI::GetInstance()->Initialize();
 
@@ -92,6 +95,9 @@ void Game::Finalize()
 
 	// シーンファクトリーの終了処理
 	sceneFactory.reset();
+
+	// サウンドマネージャーの終了処理
+	SoundManager::GetInstance()->Finalize();
 
 	// 汎用部の終了処理
 	Framework::Finalize();

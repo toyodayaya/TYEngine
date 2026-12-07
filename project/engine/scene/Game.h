@@ -6,6 +6,7 @@
 #include "SceneManager.h"
 #include "SelectSceneUI.h"
 #include "ScoreManager.h"
+#include "SoundManager.h"
 #pragma warning(pop)
 
 using namespace MathManager;

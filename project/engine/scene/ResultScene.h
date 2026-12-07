@@ -22,9 +22,6 @@ private:
 	StageData* stageData_ = nullptr;
 	// クリア時の画像
 	std::unique_ptr<Sprite> clear_;
-
-	// サウンドデータ
-	Audio::SoundData resultBgm_;
 	
 };
 

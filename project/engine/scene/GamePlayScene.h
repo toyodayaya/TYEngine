@@ -23,8 +23,4 @@ private:
 	std::string stageName_;
 	// フェードイン最大値
 	const float kMaxRadius_ = 1.0f;
-
-	// サウンドデータ
-	Audio::SoundData playBgm_;
-
 };

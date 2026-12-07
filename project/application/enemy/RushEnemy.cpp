@@ -1,8 +1,7 @@
 #include "RushEnemy.h"
-#include "Enemy.h"
 #include "PlayerManager.h"
 #include "ParticleManager.h"
-#include "EnemyManager.h"
+#include "SoundManager.h"
 #ifdef _DEBUG
 #include "DebugDraw.h"
 
@@ -36,9 +35,6 @@ void RushEnemy::Initialize(BaseEnemy* enemy)
 	std::string emitterName = "EnemyTrace_" + std::to_string(particleId_);
 	ParticleManager::GetInstance()->CreateParticleGroup(emitterName, "resources/sprite/particle/traceEnemy.png", ParticleManager::ShapeType::kNormal);
 	traceEmitter = std::make_unique <ParticleEmitter>(emitterName, traceEmitterSphere);
-
-	// サウンド読み込み
-	rushSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/enemy/rush.mp3");
 }
 
 void RushEnemy::Update()
@@ -78,8 +74,7 @@ void RushEnemy::Draw()
 
 void RushEnemy::Finalize()
 {
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), rushSE_);
-	Audio::GetInstance()->SoundUnload(&rushSE_);
+	
 }
 
 void RushEnemy::OnCollision(const std::string& hitObjectType)
@@ -122,7 +117,7 @@ void RushEnemy::Wait()
 		// 状態を変更
 		phase_ = kRush;
 		// 音声再生
-		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), rushSE_, false);
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kRush, false);
 
 	}
 	else

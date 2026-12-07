@@ -14,6 +14,11 @@ EnemyManager* EnemyManager::GetInstance()
 	return instance.get();
 }
 
+void EnemyManager::InitializeSE()
+{
+	
+}
+
 void EnemyManager::Update()
 {
 	// デスフラグが立った敵を削除
@@ -23,7 +28,7 @@ void EnemyManager::Update()
 			if (enemy->IsDead())
 			{
 				CollisionManager::GetInstance()->RemoveCollider(enemy.get());
-				enemy->Finalize();
+ 				enemy->Finalize();
 				return true;
 			}
 
@@ -65,6 +70,7 @@ void EnemyManager::Finalize()
 		enemy->Finalize();
 	}
 	enemies_.clear();
+
 
 	// インスタンスを解放
 	instance.reset();

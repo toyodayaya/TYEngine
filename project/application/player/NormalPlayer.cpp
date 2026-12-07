@@ -1,14 +1,10 @@
 #include "NormalPlayer.h"
-#include "Object3dCommon.h"
-#include "ModelManager.h"
 #include "Model.h"
-#include "TextureManager.h"
 #include "ImGuiManager.h"
 #include "Input.h"
 #include "BulletManager.h"
-#include "SceneManager.h"
-#include "PlayerManager.h"
 #include "ParticleManager.h"
+#include "SoundManager.h"
 #include <cmath>
 
 #ifdef _DEBUG
@@ -96,12 +92,6 @@ void NormalPlayer::Initialize(Player* player)
 	pointEmitterSphere.count = 8;
 	pointEmitterSphere.color = { 1.0f,1.0f,1.0f,1.0f };
 	pointEmitter = std::make_unique <ParticleEmitter>("BeamPoint", pointEmitterSphere);
-
-	// 音声読み込み
-	bulletSE_ = player->GetBulletSE();
-	beamSE_ = player->GetBeamSE();
-	rollingSE_ = player->GetRollingSE();
-	beamPointSE_ = player->GetBeamPointSE();
 }
 
 void NormalPlayer::Update()
@@ -216,7 +206,7 @@ void NormalPlayer::CreateBullet()
 	// 弾を生成
 	CreateAttack(kBulletSpeed_, Vector3{ 1.0f,1.0f,1.0f }, "Bullet", emitter.get());
 	// 音声再生
-	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), bulletSE_, false);
+	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kPlayerBullet, false);
 	// 発射間隔タイマーをリセット
 	bulletIntervalTimer_ = 10;
 
@@ -333,7 +323,7 @@ void NormalPlayer::Action()
 			// 回避フラグを設定
 			isAvoid_ = true;
 			// 音声再生
-			Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), rollingSE_, false);
+			SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kRolling, false);
 		}
 		else if (Input::GetInstance()->PushKey(DIK_E) || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_RIGHT_SHOULDER))
 		{
@@ -344,7 +334,7 @@ void NormalPlayer::Action()
 			// 回避フラグを設定
 			isAvoid_ = true;
 			// 音声再生
-			Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), rollingSE_, false);
+			SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kRolling, false);
 		}
 		else
 		{
@@ -493,7 +483,7 @@ void NormalPlayer::Attack()
 				inGameUI_->SetCurrentBeamPoint(currentBeamPoint_);
 
 				// 音声再生
-				Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), beamSE_, false);
+				SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kBeam, false);
 
 			}
 		}
@@ -555,7 +545,7 @@ void NormalPlayer::EmitPointParticle(const Vector3& pos)
 	pointEmitter->SetEmitterSphere(pointEmitterSphere);
 	pointEmitter->Update();
 	// 音声再生
-	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), beamPointSE_, false);
+	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kBeam, false);
 }
 
 void NormalPlayer::SetBeamPoint(int point)

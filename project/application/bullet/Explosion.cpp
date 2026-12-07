@@ -1,12 +1,11 @@
 #include "Explosion.h"
 #include "CollisionManager.h"
 #include "StageData.h"
-#include "Object3dCommon.h"
 #include "ImGuiManager.h"
 #include "ScoreManager.h"
 #include "ParticleManager.h"
 #include "PlayerManager.h"
-#include "ExplosionEnemy.h"
+#include "SoundManager.h"
 
 #ifdef _DEBUG
 #include "DebugDraw.h"
@@ -57,18 +56,11 @@ void Explosion::Initialize(GameObject* parent, const QuaternionTransform& transf
 	std::string emitterName = "Explosion_" + std::to_string(id_);
 	ParticleManager::GetInstance()->CreateParticleGroup(emitterName, "resources/sprite/particle/explosion.png", ParticleManager::ShapeType::kNormal);
 	emitter = std::make_unique <ParticleEmitter>(emitterName, emitterSphere);
-
-	// サウンド読み込み
-	sequenceSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/se/enemy/sequence.mp3");
-	explosionSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/se/enemy/explosion.mp3");
 }
 
 void Explosion::Finalize()
 {
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), sequenceSE_);
-	Audio::GetInstance()->SoundUnload(&sequenceSE_);
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), explosionSE_);
-	Audio::GetInstance()->SoundUnload(&explosionSE_);
+	
 }
 
 void Explosion::Update()
@@ -86,7 +78,7 @@ void Explosion::Update()
 			isWait_ = false;
 			isExplosion_ = true;
 			// 音声再生
-			Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), explosionSE_, false);
+			SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kExplosion, false);
 		}
 	}
 	else if (isExplosion_)
@@ -176,7 +168,7 @@ void Explosion::OnCollision(const std::string& hitObjectType)
 				// 親オブジェクトを赤色にする
 				enemy_->GetObject3d()->SetColor(Vector4{ 1.0f,0.0f,0.0f,1.0f });
 				// 音声再生
-				Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), sequenceSE_, false);
+				SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kSequence, false);
 			}
 
 		}

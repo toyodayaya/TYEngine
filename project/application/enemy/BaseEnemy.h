@@ -42,13 +42,15 @@ public:
 	void DamageEffectDraw();
 	// 回転処理
 	void Rotate();
+	// ヒットタイマー更新処理
+	void HitTimerUpdate();
 
 protected:
 	
 	// HP
-	int hp_ = 10;
+	int hp_ = 2;
 	// ヒットタイマー
-	int hitTimer_ = 3;
+	int hitTimer_ = 60;
 	// ヒットフラグ
 	bool isHit_ = false;
 	// プレイヤー接近フラグ
@@ -76,11 +78,6 @@ protected:
 	std::unique_ptr <ParticleEmitter> emitter;
 	// エミッター初期値
 	ParticleManager::EmitterSphere emitterSphere;
-
-
-	// サウンドデータ
-	Audio::SoundData hitSE_;
-	Audio::SoundData deadSE_;
 
 
 #ifdef _DEBUG

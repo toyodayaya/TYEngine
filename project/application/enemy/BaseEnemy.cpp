@@ -1,5 +1,6 @@
 #include "BaseEnemy.h"
 #include "PlayerManager.h"
+#include "SoundManager.h"
 #include <cassert>
 
 void BaseEnemy::ChangeEnemyStateRequest(const std::string& enemyState)
@@ -55,7 +56,7 @@ void BaseEnemy::Damage()
 	// ヒットフラグを立てる
 	isHit_ = true;
 	// 音声再生
-	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), hitSE_, false);
+	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kEnemyHit, false);
 
 	// HPが0になったら
 	if (hp_ <= 0)
@@ -87,7 +88,7 @@ void BaseEnemy::Damage()
 		isDead_ = true;
 
 		// 音声再生
-		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), deadSE_, false);
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kEnemyDead, false);
 	}
 }
 
@@ -116,4 +117,20 @@ void BaseEnemy::Rotate()
 
 	// オブジェクトに反映
 	object3d_->SetTransform(transform_);
+}
+
+void BaseEnemy::HitTimerUpdate()
+{
+	// ヒットタイマーが0になったら
+	if (hitTimer_ <= 0)
+	{
+		// フラグを元に戻す
+		isHit_ = false;
+		hitTimer_ = 60;
+	}
+	else
+	{
+		// ヒットタイマーを減らす
+		hitTimer_--;
+	}
 }

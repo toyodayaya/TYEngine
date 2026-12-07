@@ -112,9 +112,6 @@
     <Filter Include="ヘッダー ファイル\application\event">
       <UniqueIdentifier>{f26ec2a3-d73d-4216-913f-b3b39f2ca4cf}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル\application\collision">
-      <UniqueIdentifier>{7719541b-7748-411d-beb2-ac6497d473da}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ソース ファイル\application\player">
       <UniqueIdentifier>{6bbbab77-afed-41b2-b301-8ea7803cfba0}</UniqueIdentifier>
     </Filter>
@@ -126,6 +123,51 @@
     </Filter>
     <Filter Include="ソース ファイル\application\collider">
       <UniqueIdentifier>{775c9440-c23a-49e2-acd0-c977066f1ceb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\application\collider">
+      <UniqueIdentifier>{7719541b-7748-411d-beb2-ac6497d473da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\application\base">
+      <UniqueIdentifier>{9388d931-c903-44cb-9db4-e10b03f3e8cb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\application\bullet">
+      <UniqueIdentifier>{0f856b76-2e9e-4361-bd60-fbda1af90b65}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\application\railCamera">
+      <UniqueIdentifier>{bd845cf8-1419-4238-b22a-402927f58ab0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\application\score">
+      <UniqueIdentifier>{b3e19f30-5200-4c2e-b92a-feda03c6502f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\application\skydome">
+      <UniqueIdentifier>{33dcd1ff-0167-4ae6-8ad6-bdd99136454c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\application\UI">
+      <UniqueIdentifier>{55039c38-9701-4870-8524-13d15b129f44}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\application\lockOn">
+      <UniqueIdentifier>{e5dc0eb6-e630-4fc4-8353-7575a4c46728}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\application\bullet">
+      <UniqueIdentifier>{5a8fa036-85bc-4ac7-9ae2-0cca51d23455}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\application\base">
+      <UniqueIdentifier>{2d769939-1fb2-4403-bd5a-b9d52636b4cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\application\railCamera">
+      <UniqueIdentifier>{df5264eb-10ea-43a0-a47c-5ed3fbe39c99}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\application\lockOn">
+      <UniqueIdentifier>{83914a77-a04d-4ea1-a51c-04515c65a4e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\application\skydome">
+      <UniqueIdentifier>{7c2fc737-20e2-40d4-abd2-a7309cd83326}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\application\UI">
+      <UniqueIdentifier>{bb21b6e8-0292-407d-87a3-9055d43ee5ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\application\score">
+      <UniqueIdentifier>{f345fb4a-4ebe-4e98-a18a-d255e173a215}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -261,130 +303,133 @@
     <ClCompile Include="application\player\NormalPlayer.cpp">
       <Filter>ソース ファイル\application\player</Filter>
     </ClCompile>
-    <ClCompile Include="application\collider\CollisionManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\base\GameObject.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\railCamera\RailCameraController.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
     <ClCompile Include="application\bullet\BaseBullet.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\application\bullet</Filter>
     </ClCompile>
     <ClCompile Include="application\bullet\Bullet.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\application\bullet</Filter>
     </ClCompile>
     <ClCompile Include="application\bullet\BulletManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\lockOn\LockOn.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\skydome\Skydome.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\score\ScoreManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\event\ClearSequenceStartEvent.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="engine\scene\ResultScene.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\event\TitleCameraEvent.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\BasePlayerState.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\PlayerStateFactory.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\PlayerManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\StandByPlayer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\Player.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\StartSequencePlayer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\DeadPlayer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="engine\scene\GameOverScene.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\enemy\BaseEnemyState.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\enemy\EnemyStateFactory.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\enemy\NormalEnemy.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\UI\InGameUI.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\event\SelectSceneEvent.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="engine\scene\SelectScene.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\SelectScenePlayer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\SelectStartPlayer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\UI\SelectSceneUI.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\ClearStartPlayer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\ClearPlayer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\player\ClearSequencePlayer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\event\NotifyApproachEvent.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\enemy\StandByEnemy.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\enemy\RushEnemy.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\enemy\SnipeEnemy.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\application\bullet</Filter>
     </ClCompile>
     <ClCompile Include="application\bullet\Explosion.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\enemy\ExplosionEnemy.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\application\bullet</Filter>
     </ClCompile>
     <ClCompile Include="application\bullet\Gas.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="application\enemy\GasEnemy.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\application\bullet</Filter>
     </ClCompile>
     <ClCompile Include="application\bullet\Laser.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\application\bullet</Filter>
+    </ClCompile>
+    <ClCompile Include="application\enemy\BaseEnemyState.cpp">
+      <Filter>ソース ファイル\application\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="application\enemy\EnemyStateFactory.cpp">
+      <Filter>ソース ファイル\application\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="application\enemy\ExplosionEnemy.cpp">
+      <Filter>ソース ファイル\application\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="application\enemy\GasEnemy.cpp">
+      <Filter>ソース ファイル\application\enemy</Filter>
     </ClCompile>
     <ClCompile Include="application\enemy\LaserEnemy.cpp">
+      <Filter>ソース ファイル\application\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="application\enemy\NormalEnemy.cpp">
+      <Filter>ソース ファイル\application\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="application\enemy\RushEnemy.cpp">
+      <Filter>ソース ファイル\application\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="application\enemy\StandByEnemy.cpp">
+      <Filter>ソース ファイル\application\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="application\enemy\SnipeEnemy.cpp">
+      <Filter>ソース ファイル\application\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\BasePlayerState.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\ClearPlayer.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\ClearSequencePlayer.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\ClearStartPlayer.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\DeadPlayer.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\Player.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\PlayerManager.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\PlayerStateFactory.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\SelectStartPlayer.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\SelectScenePlayer.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\StartSequencePlayer.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="application\event\ClearSequenceStartEvent.cpp">
+      <Filter>ソース ファイル\application\event</Filter>
+    </ClCompile>
+    <ClCompile Include="application\event\NotifyApproachEvent.cpp">
+      <Filter>ソース ファイル\application\event</Filter>
+    </ClCompile>
+    <ClCompile Include="application\event\SelectSceneEvent.cpp">
+      <Filter>ソース ファイル\application\event</Filter>
+    </ClCompile>
+    <ClCompile Include="application\event\TitleCameraEvent.cpp">
+      <Filter>ソース ファイル\application\event</Filter>
+    </ClCompile>
+    <ClCompile Include="application\collider\CollisionManager.cpp">
+      <Filter>ソース ファイル\application\collider</Filter>
+    </ClCompile>
+    <ClCompile Include="application\base\GameObject.cpp">
+      <Filter>ソース ファイル\application\base</Filter>
+    </ClCompile>
+    <ClCompile Include="application\UI\InGameUI.cpp">
+      <Filter>ソース ファイル\application\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="application\UI\SelectSceneUI.cpp">
+      <Filter>ソース ファイル\application\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="application\score\ScoreManager.cpp">
+      <Filter>ソース ファイル\application\score</Filter>
+    </ClCompile>
+    <ClCompile Include="application\lockOn\LockOn.cpp">
+      <Filter>ソース ファイル\application\lockOn</Filter>
+    </ClCompile>
+    <ClCompile Include="application\railCamera\RailCameraController.cpp">
+      <Filter>ソース ファイル\application\railCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="application\skydome\Skydome.cpp">
+      <Filter>ソース ファイル\application\skydome</Filter>
+    </ClCompile>
+    <ClCompile Include="application\player\StandByPlayer.cpp">
+      <Filter>ソース ファイル\application\player</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\scene\GameOverScene.cpp">
+      <Filter>ソース ファイル\engine\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\scene\ResultScene.cpp">
+      <Filter>ソース ファイル\engine\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\scene\SelectScene.cpp">
+      <Filter>ソース ファイル\engine\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="application\sound\SoundManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -840,136 +885,139 @@
     <ClInclude Include="application\player\NormalPlayer.h">
       <Filter>ヘッダー ファイル\application\player</Filter>
     </ClInclude>
-    <ClInclude Include="application\collider\CollisionManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\base\GameObject.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\railCamera\RailCameraController.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\bullet\BaseBullet.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\bullet\Bullet.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\bullet\BulletManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\lockOn\LockOn.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\skydome\Skydome.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\score\ScoreManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\event\ClearSequenceStartEvent.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="engine\scene\ResultScene.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\event\TitleCameraEvent.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="application\enemy\AbstractEnemyStateFactory.h">
+      <Filter>ヘッダー ファイル\application\enemy</Filter>
     </ClInclude>
     <ClInclude Include="application\player\AbstractPlayerStateFactory.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\application\player</Filter>
     </ClInclude>
     <ClInclude Include="application\player\BasePlayerState.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\player\PlayerManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\player\PlayerStateFactory.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\player\StandByPlayer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\player\Player.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\player\StartSequencePlayer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\player\DeadPlayer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="engine\scene\GameOverScene.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\enemy\BaseEnemyState.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\enemy\AbstractEnemyStateFactory.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\enemy\EnemyStateFactory.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\enemy\NormalEnemy.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\UI\InGameUI.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\event\SelectSceneEvent.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="engine\scene\SelectScene.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\player\SelectScenePlayer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\player\SelectStartPlayer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\UI\SelectSceneUI.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\player\ClearStartPlayer.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\application\player</Filter>
     </ClInclude>
     <ClInclude Include="application\player\ClearPlayer.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\application\player</Filter>
     </ClInclude>
     <ClInclude Include="application\player\ClearSequencePlayer.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\application\player</Filter>
     </ClInclude>
-    <ClInclude Include="application\event\NotifyApproachEvent.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="application\player\ClearStartPlayer.h">
+      <Filter>ヘッダー ファイル\application\player</Filter>
     </ClInclude>
-    <ClInclude Include="application\enemy\StandByEnemy.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="application\player\DeadPlayer.h">
+      <Filter>ヘッダー ファイル\application\player</Filter>
     </ClInclude>
-    <ClInclude Include="application\enemy\RushEnemy.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="application\player\Player.h">
+      <Filter>ヘッダー ファイル\application\player</Filter>
     </ClInclude>
-    <ClInclude Include="application\enemy\SnipeEnemy.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="application\player\PlayerManager.h">
+      <Filter>ヘッダー ファイル\application\player</Filter>
+    </ClInclude>
+    <ClInclude Include="application\player\PlayerStateFactory.h">
+      <Filter>ヘッダー ファイル\application\player</Filter>
+    </ClInclude>
+    <ClInclude Include="application\player\SelectStartPlayer.h">
+      <Filter>ヘッダー ファイル\application\player</Filter>
+    </ClInclude>
+    <ClInclude Include="application\player\StartSequencePlayer.h">
+      <Filter>ヘッダー ファイル\application\player</Filter>
+    </ClInclude>
+    <ClInclude Include="application\bullet\BaseBullet.h">
+      <Filter>ヘッダー ファイル\application\bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="application\bullet\Bullet.h">
+      <Filter>ヘッダー ファイル\application\bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="application\bullet\BulletManager.h">
+      <Filter>ヘッダー ファイル\application\bullet</Filter>
     </ClInclude>
     <ClInclude Include="application\bullet\Explosion.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\enemy\ExplosionEnemy.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\application\bullet</Filter>
     </ClInclude>
     <ClInclude Include="application\bullet\Gas.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="application\enemy\GasEnemy.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\application\bullet</Filter>
     </ClInclude>
     <ClInclude Include="application\bullet\Laser.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\application\bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="application\enemy\BaseEnemyState.h">
+      <Filter>ヘッダー ファイル\application\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="application\enemy\EnemyStateFactory.h">
+      <Filter>ヘッダー ファイル\application\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="application\enemy\ExplosionEnemy.h">
+      <Filter>ヘッダー ファイル\application\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="application\enemy\GasEnemy.h">
+      <Filter>ヘッダー ファイル\application\enemy</Filter>
     </ClInclude>
     <ClInclude Include="application\enemy\LaserEnemy.h">
+      <Filter>ヘッダー ファイル\application\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="application\enemy\NormalEnemy.h">
+      <Filter>ヘッダー ファイル\application\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="application\enemy\RushEnemy.h">
+      <Filter>ヘッダー ファイル\application\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="application\enemy\SnipeEnemy.h">
+      <Filter>ヘッダー ファイル\application\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="application\event\ClearSequenceStartEvent.h">
+      <Filter>ヘッダー ファイル\application\event</Filter>
+    </ClInclude>
+    <ClInclude Include="application\event\NotifyApproachEvent.h">
+      <Filter>ヘッダー ファイル\application\event</Filter>
+    </ClInclude>
+    <ClInclude Include="application\event\SelectSceneEvent.h">
+      <Filter>ヘッダー ファイル\application\event</Filter>
+    </ClInclude>
+    <ClInclude Include="application\event\TitleCameraEvent.h">
+      <Filter>ヘッダー ファイル\application\event</Filter>
+    </ClInclude>
+    <ClInclude Include="application\collider\CollisionManager.h">
+      <Filter>ヘッダー ファイル\application\collider</Filter>
+    </ClInclude>
+    <ClInclude Include="application\base\GameObject.h">
+      <Filter>ヘッダー ファイル\application\base</Filter>
+    </ClInclude>
+    <ClInclude Include="application\UI\InGameUI.h">
+      <Filter>ヘッダー ファイル\application\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="application\lockOn\LockOn.h">
+      <Filter>ヘッダー ファイル\application\lockOn</Filter>
+    </ClInclude>
+    <ClInclude Include="application\railCamera\RailCameraController.h">
+      <Filter>ヘッダー ファイル\application\railCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="application\score\ScoreManager.h">
+      <Filter>ヘッダー ファイル\application\score</Filter>
+    </ClInclude>
+    <ClInclude Include="application\player\SelectScenePlayer.h">
+      <Filter>ヘッダー ファイル\application\player</Filter>
+    </ClInclude>
+    <ClInclude Include="application\UI\SelectSceneUI.h">
+      <Filter>ヘッダー ファイル\application\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="application\skydome\Skydome.h">
+      <Filter>ヘッダー ファイル\application\skydome</Filter>
+    </ClInclude>
+    <ClInclude Include="application\enemy\StandByEnemy.h">
+      <Filter>ヘッダー ファイル\application\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="application\player\StandByPlayer.h">
+      <Filter>ヘッダー ファイル\application\player</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\scene\GameOverScene.h">
+      <Filter>ヘッダー ファイル\engine\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\scene\ResultScene.h">
+      <Filter>ヘッダー ファイル\engine\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\scene\SelectScene.h">
+      <Filter>ヘッダー ファイル\engine\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="application\sound\SoundManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>

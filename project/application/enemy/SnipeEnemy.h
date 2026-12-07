@@ -53,7 +53,4 @@ private:
 	// パーティクルid
 	uint32_t particleId_;
 	std::string emitterName;
-
-	// サウンドデータ
-	Audio::SoundData bulletSE_;
 };

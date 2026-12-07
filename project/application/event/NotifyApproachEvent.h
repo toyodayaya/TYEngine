@@ -40,8 +40,6 @@ private:
 	// 登録済みの敵を記録する配列
 	std::vector<BaseEnemy*> enemies_;
 
-	// サウンドデータ
-	Audio::SoundData spawnSE_;
 
 #ifdef _DEBUG
 	std::unique_ptr<DebugDraw> debugDraw;

@@ -16,20 +16,9 @@ public:
 	// 衝突応答
 	void OnCollision(const std::string& hitObjectType) override;
 
-	
-	// ヒットタイマー更新処理
-	void HitTimerUpdate();
-	
-	
 	// getter
 	Vector3 GetTranslate() { return transform_.translate; }
 
 private:
-	
-	// ヒットタイマー
-	int hitTimer_ = 60;
-
-	// HP
-	int hp_ = 2;
 };
 

@@ -1,11 +1,9 @@
 #include "Player.h"
 #include "Model.h"
-#include "TextureManager.h"
-#include "ImGuiManager.h"
 #include "BasePlayerState.h"
 #include "Object3d.h"
-#include "ParticleManager.h"
 #include "PlayerManager.h"
+#include "SoundManager.h"
 #ifdef _DEBUG
 #include "DebugDraw.h"
 #include "DebugDrawCommon.h"
@@ -43,14 +41,7 @@ void Player::Initialize(const QuaternionTransform& transform, const std::string&
 	inGameUI_ = std::make_unique<InGameUI>();
 	inGameUI_->Initialize(this);
 
-	// サウンド読み込み
-	bulletSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/player/bullet.mp3");
-	beamSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/player/beam.mp3");
-	hitSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/player/hit.mp3");
-	deadSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/player/dead.mp3");
-	rollingSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/player/rolling.mp3");
-	beamPointSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/player/beamPoint.mp3");
-
+	
 
 #ifdef _DEBUG
 	// デバッグ描画用の箱を初期化、生成
@@ -89,18 +80,7 @@ void Player::Draw()
 
 void Player::Finalize()
 {
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), bulletSE_);
-	Audio::GetInstance()->SoundUnload(&bulletSE_);
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), beamSE_);
-	Audio::GetInstance()->SoundUnload(&beamSE_);
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), hitSE_);
-	Audio::GetInstance()->SoundUnload(&hitSE_);
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), deadSE_);
-	Audio::GetInstance()->SoundUnload(&deadSE_);
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), rollingSE_);
-	Audio::GetInstance()->SoundUnload(&rollingSE_);
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), beamPointSE_);
-	Audio::GetInstance()->SoundUnload(&beamPointSE_);
+	
 }
 
 void Player::OnCollision(const std::string& hitObjectType)
@@ -170,13 +150,14 @@ void Player::SetHP(float hp)
 		// 死亡フラグを立てる
 		isDead_ = true;
 		// 音声再生
-		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), deadSE_, false);
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kPlayerDead, false);
 	}
 
 	// ヒットフラグを立てる
 	isHit_ = true;
 	// 音声再生
-	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), hitSE_, false);
+	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kPlayerHit, false);
+
 
 	inGameUI_->SetHpSize(hp_);
 }

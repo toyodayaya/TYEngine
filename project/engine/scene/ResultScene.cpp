@@ -7,6 +7,7 @@
 #include "SelectSceneUI.h"
 #include "TextureManager.h"
 #include "StageManager.h"
+#include "SoundManager.h"
 
 void ResultScene::Initialize()
 {
@@ -17,7 +18,6 @@ void ResultScene::Initialize()
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/clear/clear.png");
 
 	// 音声読み込み
-	resultBgm_ = Audio::GetInstance()->SoundLoadFile("resources/sound/BGM/clear.mp3");
 
 	// クリア時の画像を初期化
 	clear_ = std::make_unique<Sprite>();
@@ -36,15 +36,18 @@ void ResultScene::Initialize()
 	SelectSceneUI::GetInstance()->SetNextScene();
 
 	// 音声再生
-	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), resultBgm_, true);
+	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kResultBgm, true);
 }
 
 void ResultScene::Finalize()
 {
+	// BGMを停止する
+	SoundManager::GetInstance()->SoundStop(SoundManager::SoundID::kResultBgm);
+
+	// ステージデータをリセット
 	stageData_->ClearStage();
 	stageData_ = nullptr;
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), resultBgm_);
-	Audio::GetInstance()->SoundUnload(&resultBgm_);
+
 }
 
 void ResultScene::Update()

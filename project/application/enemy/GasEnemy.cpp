@@ -1,7 +1,5 @@
 #include "GasEnemy.h"
-#include "Enemy.h"
-#include "Explosion.h"
-#include "PlayerManager.h"
+#include "SoundManager.h"
 #include "ParticleManager.h"
 #include "BulletManager.h"
 #ifdef _DEBUG
@@ -37,9 +35,6 @@ void GasEnemy::Initialize(BaseEnemy* enemy)
 	ParticleManager::GetInstance()->CreateParticleGroup(emitterName, "resources/sprite/particle/gas.png", ParticleManager::ShapeType::kNormal);
 	emitter = std::make_unique <ParticleEmitter>(emitterName, emitterSphere);
 
-	// サウンド読み込み
-	gasSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/enemy/gas.mp3");
-
 	// ガス準備
 	CreateGas();
 }
@@ -60,8 +55,7 @@ void GasEnemy::Draw()
 
 void GasEnemy::Finalize()
 {
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), gasSE_);
-	Audio::GetInstance()->SoundUnload(&gasSE_);
+	
 }
 
 void GasEnemy::OnCollision(const std::string& hitObjectType)
@@ -94,5 +88,5 @@ void GasEnemy::CreateGas()
 	BulletManager::GetInstance()->SetBullets(std::move(gas));
 
 	// 音声再生
-	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), gasSE_, false);
+	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kGas, false);
 }

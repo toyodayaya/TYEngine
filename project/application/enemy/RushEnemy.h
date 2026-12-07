@@ -64,6 +64,4 @@ private:
 	// パーティクルid
 	uint32_t particleId_;
 
-	// サウンドデータ
-	Audio::SoundData rushSE_;
 };

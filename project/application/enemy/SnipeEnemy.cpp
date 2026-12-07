@@ -1,8 +1,8 @@
 #include "SnipeEnemy.h"
-#include "Enemy.h"
 #include "PlayerManager.h"
 #include "ParticleManager.h"
 #include "BulletManager.h"
+#include "SoundManager.h"
 #ifdef _DEBUG
 #include "DebugDraw.h"
 
@@ -33,9 +33,6 @@ void SnipeEnemy::Initialize(BaseEnemy* enemy)
 	emitterName = "EnemyBullet_" + std::to_string(particleId_);
 	ParticleManager::GetInstance()->CreateParticleGroup(emitterName, "resources/sprite/particle/bulletEnemy.png", ParticleManager::ShapeType::kNormal);
 	emitter = std::make_unique <ParticleEmitter>(emitterName, emitterSphere);
-
-	// サウンド読み込み
-	bulletSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/enemy/bullet.mp3");
 }
 
 void SnipeEnemy::Update()
@@ -64,8 +61,7 @@ void SnipeEnemy::Draw()
 
 void SnipeEnemy::Finalize()
 {
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), bulletSE_);
-	Audio::GetInstance()->SoundUnload(&bulletSE_);
+	
 }
 
 void SnipeEnemy::OnCollision(const std::string& hitObjectType)
@@ -119,5 +115,5 @@ void SnipeEnemy::CreateBullet()
 	waitTime_ = 0.5f;
 
 	// 音声再生
-	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), bulletSE_, false);
+	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kEnemyBullet, false);
 }

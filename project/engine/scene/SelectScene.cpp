@@ -6,6 +6,7 @@
 #include "TextureManager.h"
 #include "StageManager.h"
 #include "ModelManager.h"
+#include "SoundManager.h"
 
 void SelectScene::Initialize()
 {
@@ -23,10 +24,6 @@ void SelectScene::Initialize()
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/leftCursor.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/rightPadCursor.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/leftPadCursor.png");
-
-	// 音声読み込み
-	selectBgm_ = Audio::GetInstance()->SoundLoadFile("resources/sound/BGM/select.mp3");
-	selectSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/UI/select.mp3");
 
 	// カーソル画像を初期化
 	rightCursor_ = std::make_unique<Sprite>();
@@ -51,18 +48,18 @@ void SelectScene::Initialize()
 	stageData_->CreateStage("select.json");
 
 	// 音声再生
-	Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), selectBgm_, true);
+	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kSelectBgm, true);
 }
 
 void SelectScene::Finalize()
 {
+	// BGMを停止する
+	SoundManager::GetInstance()->SoundStop(SoundManager::SoundID::kSelectBgm);
+
+	// ステージデータをリセット
 	stageData_->ClearStage();
 	stageData_ = nullptr;
 
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), selectBgm_);
-	Audio::GetInstance()->SoundUnload(&selectBgm_);
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_);
-	Audio::GetInstance()->SoundUnload(&selectSE_);
 }
 
 void SelectScene::Update()
@@ -113,13 +110,13 @@ void SelectScene::KeyboardUpdate()
 	{
 		leftCursor_->SetColor(Vector4{ 1.0f,0.0f,0.0f,1.0f });
 		// 音声再生
-		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_, false);
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kSelect, false);
 	}
 	else if (Input::GetInstance()->TriggerKey(DIK_D))
 	{
 		rightCursor_->SetColor(Vector4{ 1.0f,0.0f,0.0f,1.0f });
 		// 音声再生
-		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_, false);
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kSelect, false);
 	}
 
 	// スプライトを更新する
@@ -157,7 +154,7 @@ void SelectScene::GamepadUpdate()
 	if (Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_DPAD_LEFT) || Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_DPAD_RIGHT))
 	{
 		// 音声再生
-		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_, false);
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kSelect, false);
 	}
 
 	// スプライトを更新する

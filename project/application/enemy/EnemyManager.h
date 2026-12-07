@@ -37,6 +37,9 @@ private:
 	const uint32_t kMaxId = 128;
 
 public:
+	// SEの初期化
+	void InitializeSE();
+
 	// 更新
 	void Update();
 	// 描画

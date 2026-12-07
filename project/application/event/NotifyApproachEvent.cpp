@@ -1,6 +1,7 @@
 #include "NotifyApproachEvent.h"
 #include "EnemyManager.h"
 #include "CollisionManager.h"
+#include "SoundManager.h"
 #ifdef _DEBUG
 #include "DebugDrawCommon.h"
 #endif // _DEBUG
@@ -14,8 +15,6 @@ void NotifyApproachEvent::Initialize(const QuaternionTransform& transform)
 	transform_ = transform;
 	worldMatrix = MakeAffineMatrixQuat(transform_.scale, transform_.rotate, transform_.translate);
 
-	// サウンド読み込み
-	spawnSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/enemy/spawn.mp3");
 
 #ifdef _DEBUG
 	debugDraw = std::make_unique<DebugDraw>();
@@ -28,8 +27,7 @@ void NotifyApproachEvent::Initialize(const QuaternionTransform& transform)
 
 void NotifyApproachEvent::Finalize()
 {
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), spawnSE_);
-	Audio::GetInstance()->SoundUnload(&spawnSE_);
+	
 
 #ifdef _DEBUG
 	debugDraw.reset();
@@ -104,7 +102,7 @@ void NotifyApproachEvent::OnCollision(const std::string& hitObjectType)
 			{
 				enemy->SetIsApproach(true);
 				// 音声再生
-				Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), spawnSE_, false);
+				SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kSpawn, false);
 			}
 
 			// 状態を変更

@@ -22,8 +22,6 @@ private:
 	StageData* stageData_ = nullptr;
 	// ゲームオーバー時の画像
 	std::unique_ptr<Sprite> gameOver_;
-
-	// サウンドデータ
-	Audio::SoundData gameoverBgm_;
+	
 };
 

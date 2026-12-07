@@ -5,7 +5,7 @@
 #include <wrl.h>
 #include <vector>
 #include <string>
-#include <set>
+#include <unordered_map>
 #include <memory>
 
 class Audio final
@@ -37,7 +37,6 @@ public:
 		WAVEFORMATEX wfex;
 		// バッファ
 		std::vector<BYTE> buffer;
-		IXAudio2SourceVoice* pSourceVoice = nullptr;
 	};
 
 private:
@@ -78,10 +77,12 @@ public:
 	void SoundUnload(SoundData* soundData);
 
 	// 音声データの再生関数
-	void SoundPlayWave(IXAudio2* xAudio2, SoundData& soundData, bool isLoop);
+	void SoundPlayWave(SoundData& soundData, bool isLoop);
 
 	// 音声データの停止関数
-	void SoundStopWave(IXAudio2* xAudio2, SoundData& soundData);
+	void SoundStopWave(SoundData& soundData);
+	// 全ての音声データの停止関数
+	void SoundStopAll();
 
 	// getter
 	Microsoft::WRL::ComPtr<IXAudio2> GetXAudio2() const { return xAudio2; }
@@ -95,11 +96,16 @@ private:
 	//　音声データ用の変数宣言
 	Microsoft::WRL::ComPtr<IXAudio2> xAudio2;
 	IXAudio2MasteringVoice* masterVoice;
-	std::set<IXAudio2SourceVoice*> activeVoices;
+	std::unordered_map<IXAudio2SourceVoice*,SoundData*> activeVoices;
 
 	// シングルトンインスタンス
 	friend std::default_delete<Audio>;
 	static std::unique_ptr<Audio> instance;
 
+	// 再生サウンドの無効ハンドル
+	const uint32_t kInvaildSoundHandle = 0;
+
+	// 再生サウンドを識別するID
+	uint32_t currentSoundHandle = kInvaildSoundHandle;
 };
 

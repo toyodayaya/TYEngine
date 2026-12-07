@@ -1,5 +1,5 @@
 #include "Enemy.h"
-#include "PlayerManager.h"
+#include "EnemyManager.h"
 #ifdef _DEBUG
 #include "DebugDraw.h"
 #include "DebugDrawCommon.h"
@@ -20,10 +20,6 @@ void Enemy::Initialize(const QuaternionTransform& transform, const std::string& 
 	transform_ = transform;
 	worldMatrix = MakeAffineMatrixQuat(transform_.scale, transform_.rotate, transform_.translate);
 
-	// サウンド読み込み
-	hitSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/enemy/hit.mp3");
-	deadSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/enemy/dead.mp3");
-
 #ifdef _DEBUG
 	// デバッグ描画用の箱を初期化、生成
 	debugDraw = std::make_unique<DebugDraw>();
@@ -37,10 +33,7 @@ void Enemy::Initialize(const QuaternionTransform& transform, const std::string& 
 
 void Enemy::Finalize()
 {
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), hitSE_);
-	Audio::GetInstance()->SoundUnload(&hitSE_);
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), deadSE_);
-	Audio::GetInstance()->SoundUnload(&deadSE_);
+	
 }
 
 void Enemy::Update()
@@ -84,20 +77,4 @@ void Enemy::OnCollision(const std::string& hitObjectType)
 {
 	// 衝突応答
 	state_->OnCollision(hitObjectType);
-}
-
-void Enemy::HitTimerUpdate()
-{
-	// ヒットタイマーが0になったら
-	if (hitTimer_ <= 0)
-	{
-		// フラグを元に戻す
-		isHit_ = false;
-		hitTimer_ = 60;
-	}
-	else
-	{
-		// ヒットタイマーを減らす
-		hitTimer_--;
-	}
 }

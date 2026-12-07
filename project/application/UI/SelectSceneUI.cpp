@@ -4,7 +4,7 @@
 #include "SceneManager.h"
 #include "StageManager.h"
 #include "Input.h"
-#include <iostream>
+#include "SoundManager.h"
 
 std::unique_ptr<SelectSceneUI> SelectSceneUI::instance = nullptr;
 
@@ -27,10 +27,7 @@ void SelectSceneUI::Initialize()
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/nextScene.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/cursor.png");
 
-	// 音声読み込み
-	enterSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/UI/enter.mp3");
-	selectSE_ = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/UI/select.mp3");
-
+	
 	// 各ステージボタンを初期化
 	for (size_t i = 0; i < 4; i++)
 	{
@@ -57,10 +54,7 @@ void SelectSceneUI::Initialize()
 
 void SelectSceneUI::Finalize()
 {
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), enterSE_);
-	Audio::GetInstance()->SoundUnload(&enterSE_);
-	Audio::GetInstance()->SoundStopWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_);
-	Audio::GetInstance()->SoundUnload(&selectSE_);
+
 
 	instance.reset();
 }
@@ -113,7 +107,7 @@ void SelectSceneUI::MoveCursor()
 		}
 
 		// 音声再生
-		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_, false);
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kSelect, false);
 	}
 	else if (Input::GetInstance()->TriggerKey(DIK_S) || Input::GetInstance()->TriggerKey(DIK_DOWNARROW) ||
 		Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_DPAD_DOWN))
@@ -137,7 +131,7 @@ void SelectSceneUI::MoveCursor()
 		}
 
 		// 音声再生
-		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), selectSE_, false);
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kSelect, false);
 	}
 
 	Vector2 pos = nextScene_[cursorNum_]->GetPosition();
@@ -193,7 +187,8 @@ void SelectSceneUI::SceneChange()
 		// フェードアウトフラグを立てる
 		RenderTexture::GetInstance()->SetIsFadeIn(false);
 		// 音声再生
-		Audio::GetInstance()->SoundPlayWave(Audio::GetInstance()->GetXAudio2().Get(), enterSE_, false);
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kEnter, false);
+
 	}
 }
 

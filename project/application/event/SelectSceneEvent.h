@@ -44,9 +44,6 @@ private:
 	// ミニオブジェクトのファイルパス
 	std::string objectFilePath_;
 
-	// サウンドデータ
-	Audio::SoundData enterSE_;
-
 
 #ifdef _DEBUG
 	std::unique_ptr<DebugDraw> debugDraw;

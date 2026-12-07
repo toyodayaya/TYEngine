@@ -61,6 +61,4 @@ private:
 	// 爆発
 	std::unique_ptr<Gas> gas;
 
-	// サウンドデータ
-	Audio::SoundData gasSE_;
 };

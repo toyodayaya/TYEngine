@@ -41,10 +41,6 @@ private:
 	bool isWait_ = false;
 	bool isHit_ = false;
 
-	// サウンドデータ
-	Audio::SoundData sequenceSE_;
-	Audio::SoundData explosionSE_;
-
 	// 親オブジェクトのポインタ
 	BaseEnemy* enemy_ = nullptr;
 

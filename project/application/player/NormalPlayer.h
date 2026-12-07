@@ -158,9 +158,4 @@ private:
 	// パーティクル識別ID
 	uint32_t id_;
 
-	// サウンドデータ
-	Audio::SoundData bulletSE_;
-	Audio::SoundData beamSE_;
-	Audio::SoundData rollingSE_;
-	Audio::SoundData beamPointSE_;
 };
