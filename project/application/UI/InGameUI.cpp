@@ -15,28 +15,28 @@ void InGameUI::Initialize(Player* player)
 	hp_ = player_->GetHP();
 
 	// テクスチャデータを読み込む
-	TextureManager::GetInstance()->LoadTexture("resources/UI/move.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/w.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/a.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/s.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/d.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/ring.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/stick.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/move.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/w.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/a.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/s.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/d.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/ring.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/stick.png");
 
-	TextureManager::GetInstance()->LoadTexture("resources/UI/q.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/e.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/lb.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/rb.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/rolling.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/space.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/b.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/q.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/e.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/lb.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/rb.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/rolling.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/space.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/b.png");
 
-	TextureManager::GetInstance()->LoadTexture("resources/UI/hp.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/hpbar.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/beamBar.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/enter.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/nakami.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/aButton.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/hp.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/hpbar.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/beamBar.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/enter.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/nakami.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/aButton.png");
 
 	// UIスプライトの初期化
 	for (size_t i = 0; i < 5; i++)
@@ -46,11 +46,11 @@ void InGameUI::Initialize(Player* player)
 		moveSprite_.push_back(std::move(moveSprite));
 	}
 
-	moveSprite_[0]->Initialize("resources/UI/w.png");
-	moveSprite_[1]->Initialize("resources/UI/a.png");
-	moveSprite_[2]->Initialize("resources/UI/s.png");
-	moveSprite_[3]->Initialize("resources/UI/d.png");
-	moveSprite_[4]->Initialize("resources/UI/move.png");
+	moveSprite_[0]->Initialize("resources/UI/inGame/w.png");
+	moveSprite_[1]->Initialize("resources/UI/inGame/a.png");
+	moveSprite_[2]->Initialize("resources/UI/inGame/s.png");
+	moveSprite_[3]->Initialize("resources/UI/inGame/d.png");
+	moveSprite_[4]->Initialize("resources/UI/inGame/move.png");
 
 	for (size_t i = 0; i < 2; i++)
 	{
@@ -59,8 +59,8 @@ void InGameUI::Initialize(Player* player)
 		movePadSprite_.push_back(std::move(movePadSprite));
 	}
 
-	movePadSprite_[0]->Initialize("resources/UI/ring.png");
-	movePadSprite_[1]->Initialize("resources/UI/stick.png");
+	movePadSprite_[0]->Initialize("resources/UI/inGame/ring.png");
+	movePadSprite_[1]->Initialize("resources/UI/inGame/stick.png");
 
 	for (size_t i = 0; i < 4; i++)
 	{
@@ -73,15 +73,15 @@ void InGameUI::Initialize(Player* player)
 		rollingPadSprite_.push_back(std::move(rollingPadSprite));
 	}
 
-	rollingSprite_[0]->Initialize("resources/UI/q.png");
-	rollingSprite_[1]->Initialize("resources/UI/e.png");
-	rollingSprite_[2]->Initialize("resources/UI/rolling.png");
-	rollingSprite_[3]->Initialize("resources/UI/space.png");
+	rollingSprite_[0]->Initialize("resources/UI/inGame/q.png");
+	rollingSprite_[1]->Initialize("resources/UI/inGame/e.png");
+	rollingSprite_[2]->Initialize("resources/UI/inGame/rolling.png");
+	rollingSprite_[3]->Initialize("resources/UI/inGame/space.png");
 
-	rollingPadSprite_[0]->Initialize("resources/UI/lb.png");
-	rollingPadSprite_[1]->Initialize("resources/UI/rb.png");
-	rollingPadSprite_[2]->Initialize("resources/UI/rolling.png");
-	rollingPadSprite_[3]->Initialize("resources/UI/b.png");
+	rollingPadSprite_[0]->Initialize("resources/UI/inGame/lb.png");
+	rollingPadSprite_[1]->Initialize("resources/UI/inGame/rb.png");
+	rollingPadSprite_[2]->Initialize("resources/UI/inGame/rolling.png");
+	rollingPadSprite_[3]->Initialize("resources/UI/inGame/b.png");
 
 
 	for (size_t i = 0; i < 3; i++)
@@ -90,28 +90,28 @@ void InGameUI::Initialize(Player* player)
 		hpSprite_.push_back(std::move(hpSprite));
 
 		auto beamSprite = std::make_unique<Sprite>();
-		TextureManager::GetInstance()->LoadTexture("resources/UI/" + std::to_string(i) + ".png");
-		beamSprite->Initialize("resources/UI/" + std::to_string(i) + ".png");
+		TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/" + std::to_string(i) + ".png");
+		beamSprite->Initialize("resources/UI/inGame/" + std::to_string(i) + ".png");
 		beamSprite->SetPosition(Vector2{ 0.0f,0.0f });
 		beamSprite_.push_back(std::move(beamSprite));
 	}
 
-	hpSprite_[0]->Initialize("resources/UI/hp.png");
+	hpSprite_[0]->Initialize("resources/UI/inGame/hp.png");
 	hpSprite_[0]->SetPosition(Vector2{ 950.0f,580.0f });
-	hpSprite_[1]->Initialize("resources/UI/hpbar.png");
+	hpSprite_[1]->Initialize("resources/UI/inGame/hpbar.png");
 	hpSprite_[1]->SetPosition(Vector2{ 950.0f,630.0f });
-	hpSprite_[2]->Initialize("resources/UI/nakami.png");
+	hpSprite_[2]->Initialize("resources/UI/inGame/nakami.png");
 	hpSprite_[2]->SetPosition(Vector2{ 960.0f,630.0f });
 	hpSprite_[2]->SetAnchorPoint(Vector2{ 0.0f,0.0f });
 	size = hpSprite_[2]->GetSize();
 
 	// ビーム用スプライトを初期化
 	beamKey_ = std::make_unique<Sprite>();
-	beamKey_->Initialize("resources/UI/enter.png");
+	beamKey_->Initialize("resources/UI/inGame/enter.png");
 	beamBar_ = std::make_unique<Sprite>();
-	beamBar_->Initialize("resources/UI/beamBar.png");
+	beamBar_->Initialize("resources/UI/inGame/beamBar.png");
 	beamPad_ = std::make_unique<Sprite>();
-	beamPad_->Initialize("resources/UI/aButton.png");
+	beamPad_->Initialize("resources/UI/inGame/aButton.png");
 }
 
 void InGameUI::Update()

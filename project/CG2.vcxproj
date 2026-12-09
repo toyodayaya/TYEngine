@@ -192,6 +192,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="application\player\BasePlayerState.cpp" />
     <ClCompile Include="application\player\PlayerStateFactory.cpp" />
     <ClCompile Include="application\player\PlayerManager.cpp" />
+    <ClCompile Include="application\UI\PoseMenuUI.cpp" />
     <ClCompile Include="engine\animation\AnimationCommon.cpp" />
     <ClCompile Include="engine\scene\GameOverScene.cpp" />
     <ClCompile Include="engine\scene\BaseScene.cpp" />
@@ -453,6 +454,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="application\player\BasePlayerState.h" />
     <ClInclude Include="application\player\PlayerStateFactory.h" />
     <ClInclude Include="application\player\PlayerManager.h" />
+    <ClInclude Include="application\UI\PoseMenuUI.h" />
     <ClInclude Include="engine\animation\AnimationCommon.h" />
     <ClInclude Include="engine\scene\GameOverScene.h" />
     <ClInclude Include="engine\scene\AbstractSceneFactory.h" />

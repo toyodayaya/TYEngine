@@ -6,8 +6,8 @@
 void LockOn::Initialize()
 {
 	// 3Dレティクルスプライトの初期化
-	TextureManager::GetInstance()->LoadTexture("resources/UI/lockOn.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/notLockOn.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/lockOn.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/notLockOn.png");
 
 	reticleSprite_ = std::make_unique<Sprite>();
 	reticleSprite_->Initialize(spriteFilePath_);
@@ -15,7 +15,7 @@ void LockOn::Initialize()
 	reticleSprite_->SetSize(Vector2{ 120.0f,120.0f });
 
 	notLockOnSprite_ = std::make_unique<Sprite>();
-	notLockOnSprite_->Initialize("resources/UI/notLockOn.png");
+	notLockOnSprite_->Initialize("resources/UI/inGame/notLockOn.png");
 	notLockOnSprite_->SetAnchorPoint(Vector2{ 0.5f,0.5f });
 	notLockOnSprite_->SetSize(Vector2{ 120.0f,120.0f });
 }

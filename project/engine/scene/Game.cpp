@@ -20,6 +20,9 @@ void Game::Initialize()
 	// ステージ選択用のUIを初期化
 	SelectSceneUI::GetInstance()->Initialize();
 
+	// ポーズメニュー用のUIを初期化
+	PoseMenuUI::GetInstance()->Initialize();
+
 	// スコアUIを初期化
 	ScoreManager::GetInstance()->Initialize();
 
@@ -84,6 +87,9 @@ void Game::Draw()
 
 void Game::Finalize()
 {
+	// ポーズメニューUIの終了処理
+	PoseMenuUI::GetInstance()->Finalize();
+
 	// シーン選択UIの終了処理
 	SelectSceneUI::GetInstance()->Finalize();
 

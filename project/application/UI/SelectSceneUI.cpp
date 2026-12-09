@@ -21,11 +21,11 @@ SelectSceneUI* SelectSceneUI::GetInstance()
 void SelectSceneUI::Initialize()
 {
 	// テクスチャデータを読み込む
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/titleScene.png");
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/selectScene.png");
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/gameScene.png");
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/nextScene.png");
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/cursor.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/select/titleScene.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/select/selectScene.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/select/gameScene.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/select/nextScene.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/select/cursor.png");
 
 	
 	// 各ステージボタンを初期化
@@ -35,18 +35,18 @@ void SelectSceneUI::Initialize()
 		nextScene_.push_back(std::move(sprite));
 	}
 
-	nextScene_[0]->Initialize("resources/sprite/selectUI/titleScene.png");
+	nextScene_[0]->Initialize("resources/UI/select/titleScene.png");
 	nextScene_[0]->SetPosition(Vector2{ 650.0f,200.0f });
-	nextScene_[1]->Initialize("resources/sprite/selectUI/selectScene.png");
+	nextScene_[1]->Initialize("resources/UI/select/selectScene.png");
 	nextScene_[1]->SetPosition(Vector2{ 650.0f,300.0f });
-	nextScene_[2]->Initialize("resources/sprite/selectUI/gameScene.png");
+	nextScene_[2]->Initialize("resources/UI/select/gameScene.png");
 	nextScene_[2]->SetPosition(Vector2{ 650.0f,400.0f });
-	nextScene_[3]->Initialize("resources/sprite/selectUI/nextScene.png");
+	nextScene_[3]->Initialize("resources/UI/select/nextScene.png");
 	nextScene_[3]->SetPosition(Vector2{ 650.0f,500.0f });
 
 	// カーソル画像を初期化
 	cursor_ = std::make_unique<Sprite>();
-	cursor_->Initialize("resources/sprite/selectUI/cursor.png");
+	cursor_->Initialize("resources/UI/select/cursor.png");
 	cursor_->SetPosition(Vector2{ 650.0f,300.0f });
 
 

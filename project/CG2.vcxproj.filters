@@ -435,6 +435,9 @@
     <ClCompile Include="application\sound\SoundManager.cpp">
       <Filter>ソース ファイル\application\sound</Filter>
     </ClCompile>
+    <ClCompile Include="application\UI\PoseMenuUI.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="resources\shaders\object3d\Object3d.PS.hlsl">
@@ -1021,6 +1024,9 @@
       <Filter>ヘッダー ファイル\engine\scene</Filter>
     </ClInclude>
     <ClInclude Include="application\sound\SoundManager.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="application\UI\PoseMenuUI.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>

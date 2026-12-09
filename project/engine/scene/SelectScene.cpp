@@ -20,24 +20,24 @@ void SelectScene::Initialize()
 	ModelManager::GetInstance()->LoadModel("resources/cube", "cube.obj", Model::AnimationType::kNone);
 
 	// テクスチャデータを読み込む
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/rightCursor.png");
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/leftCursor.png");
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/rightPadCursor.png");
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/selectUI/leftPadCursor.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/select/rightCursor.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/select/leftCursor.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/select/rightPadCursor.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/select/leftPadCursor.png");
 
 	// カーソル画像を初期化
 	rightCursor_ = std::make_unique<Sprite>();
-	rightCursor_->Initialize("resources/sprite/selectUI/rightCursor.png");
+	rightCursor_->Initialize("resources/sprite/select/rightCursor.png");
 	rightCursor_->SetPosition(Vector2{ 1000.0f,300.0f });
 	leftCursor_ = std::make_unique<Sprite>();
-	leftCursor_->Initialize("resources/sprite/selectUI/leftCursor.png");
+	leftCursor_->Initialize("resources/sprite/select/leftCursor.png");
 	leftCursor_->SetPosition(Vector2{ 200.0f,280.0f });
 
 	rightPadCursor_ = std::make_unique<Sprite>();
-	rightPadCursor_->Initialize("resources/sprite/selectUI/rightPadCursor.png");
+	rightPadCursor_->Initialize("resources/sprite/select/rightPadCursor.png");
 	rightPadCursor_->SetPosition(Vector2{ 1000.0f,300.0f });
 	leftPadCursor_ = std::make_unique<Sprite>();
-	leftPadCursor_->Initialize("resources/sprite/selectUI/leftPadCursor.png");
+	leftPadCursor_->Initialize("resources/sprite/select/leftPadCursor.png");
 	leftPadCursor_->SetPosition(Vector2{ 200.0f,280.0f });
 
 	// ステージを読み込む

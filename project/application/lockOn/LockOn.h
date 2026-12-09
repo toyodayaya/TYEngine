@@ -26,7 +26,7 @@ private:
 	// 当たり判定フラグ
 	bool isHit_;
 	// ファイル名
-	std::string spriteFilePath_ = "resources/UI/lockOn.png";
+	std::string spriteFilePath_ = "resources/UI/inGame/lockOn.png";
 	// 弾の速度
 	// 3Dレティクル用のスプライト
 	std::unique_ptr<Sprite> reticleSprite_;

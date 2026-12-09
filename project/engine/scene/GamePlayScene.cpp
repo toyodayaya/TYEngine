@@ -7,6 +7,9 @@
 #include "RenderTexture.h"
 #include "ParticleManager.h"
 #include "SoundManager.h"
+#include "PoseMenuUI.h"
+#include "Input.h"
+#include "PlayerManager.h"
 
 void GamePlayScene::Initialize()
 {
@@ -69,20 +72,41 @@ void GamePlayScene::Finalize()
 
 void GamePlayScene::Update()
 {
-	// スコアUIを更新
-	ScoreManager::GetInstance()->Update();
+	// ポーズメニューが開かれていたら
+	if (PoseMenuUI::GetInstance()->IsOpenPoseMenu())
+	{
+		// ポーズメニューのUIを更新する
+		PoseMenuUI::GetInstance()->Update();
+	}
+	else
+	{
+		// プレイヤーがゲームプレイ中に限り
+		if (PlayerManager::GetInstance()->GetPlayerState() == "NormalPlayer")
+		{
+			// キー入力でポーズメニューを開く
+			if (Input::GetInstance()->TriggerKey(DIK_ESCAPE))
+			{
+				PoseMenuUI::GetInstance()->SetIsOpenPoseMenu(true);
+				return;
+			}
+		}
 
-	// ステージを更新
-	stageData_->Update();
+		// スコアUIを更新
+		ScoreManager::GetInstance()->Update();
 
-	// 全ての当たり判定を走査
-	stageData_->CheckAllCollision();
+		// ステージを更新
+		stageData_->Update();
 
-	// フェードイン演出
-	RenderTexture::GetInstance()->SceneChangeEffect();
+		// 全ての当たり判定を走査
+		stageData_->CheckAllCollision();
 
-	// パーティクルの更新
-	ParticleManager::GetInstance()->Update();
+		// フェードイン演出
+		RenderTexture::GetInstance()->SceneChangeEffect();
+
+		// パーティクルの更新
+		ParticleManager::GetInstance()->Update();
+	}
+
 }
 
 void GamePlayScene::Draw()
@@ -95,4 +119,11 @@ void GamePlayScene::Draw()
 
 	// パーティクルの描画
 	ParticleManager::GetInstance()->Draw();
+
+	// ポーズメニューが開かれていたら
+	if (PoseMenuUI::GetInstance()->IsOpenPoseMenu())
+	{
+		// ポーズメニューUIを描画
+		PoseMenuUI::GetInstance()->Draw();
+	}
 }
