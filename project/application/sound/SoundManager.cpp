@@ -41,6 +41,7 @@ void SoundManager::Initialize()
 	sounds_[kSelectBgm] = Audio::GetInstance()->SoundLoadFile("resources/sound/BGM/select.mp3");
 	sounds_[kTitleBgm] = Audio::GetInstance()->SoundLoadFile("resources/sound/BGM/title.mp3");
 
+	sounds_[kOk] = Audio::GetInstance()->SoundLoadFile("resources/sound/SE/UI/ok.mp3");
 }
 
 void SoundManager::Finalize()

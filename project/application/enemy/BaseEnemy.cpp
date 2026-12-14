@@ -51,7 +51,7 @@ void BaseEnemy::DamageEffectDraw()
 void BaseEnemy::Damage()
 {
 	// HPを減らす
-	hp_--;
+ 	hp_--;
 
 	// ヒットフラグを立てる
 	isHit_ = true;

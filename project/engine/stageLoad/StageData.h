@@ -171,6 +171,7 @@ private:
 	// 制御点データ
 	std::vector<Vector3> railPoints_;
 	std::unique_ptr<RailCameraController> railCamera_;
+	bool isLoop_ = false;
 	// デフォルトカメラ
 	Camera* camera_ = nullptr;
 	// ポインタ

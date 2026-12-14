@@ -8,6 +8,7 @@
 #include "ClearStartPlayer.h"
 #include "ClearPlayer.h"
 #include "ClearSequencePlayer.h"
+#include "TutorialPlayer.h"
 
 std::unique_ptr<BasePlayerState> PlayerStateFactory::CreatePlayerState(const std::string& playerState)
 {
@@ -49,6 +50,10 @@ std::unique_ptr<BasePlayerState> PlayerStateFactory::CreatePlayerState(const std
 	else if (playerState == "ClearSequencePlayer")
 	{
 		nextPlayerState = std::make_unique<ClearSequencePlayer>();
+	}
+	else if (playerState == "TutorialPlayer")
+	{
+		nextPlayerState = std::make_unique<TutorialPlayer>();
 	}
 
 	return nextPlayerState;

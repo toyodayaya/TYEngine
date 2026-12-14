@@ -30,11 +30,13 @@ public:
 	std::string GetNextStateName() { return nextStateName_; }
 	std::string GetStateName() { return enemyStateName_; }
 	// setter
+	void SetIsHit(bool isHit) { isHit_ = isHit; }
 	void SetIsDead(bool isDead) { isDead_ = isDead; }
 	void SetIsApproach(bool isApproach) { isPlayerApproach_ = isApproach; }
 	void SetIsDropout(bool isDropout) { isPlayerDropout_ = isDropout; }
 	void SetNextStateName(const std::string& stateName) { nextStateName_ = stateName; }
 	void SetWorldMatrix(const Matrix4x4& matrix) { worldMatrix = matrix; }
+	void SetMaxHP() { hp_ = kMaxHP; }
 
 	// HP処理
 	void Damage();
@@ -49,6 +51,7 @@ protected:
 	
 	// HP
 	int hp_ = 2;
+	const int kMaxHP = 2;
 	// ヒットタイマー
 	int hitTimer_ = 60;
 	// ヒットフラグ

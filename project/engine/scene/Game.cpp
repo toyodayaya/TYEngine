@@ -26,6 +26,33 @@ void Game::Initialize()
 	// スコアUIを初期化
 	ScoreManager::GetInstance()->Initialize();
 
+	// テクスチャの読み込み
+	TextureManager::GetInstance()->LoadTexture("resources/human/white.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/trace.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/flash.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/bullet.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/beam.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/deadEnemy.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/beamPoint.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/appear.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/traceEnemy.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/bulletEnemy.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/explosion.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/gas.png");
+	TextureManager::GetInstance()->LoadTexture("resources/sprite/particle/laser.png");
+	// objファイルからモデルを読み込む
+	ModelManager::GetInstance()->LoadModel("resources/enemy", "enemy.obj", Model::AnimationType::kNone);
+	ModelManager::GetInstance()->LoadModel("resources/cube", "cube.obj", Model::AnimationType::kNone);
+	ModelManager::GetInstance()->LoadModel("resources/skydome", "skydome.obj", Model::AnimationType::kNone);
+
+	// パーティクルグループの作成
+	ParticleManager::GetInstance()->CreateParticleGroup("Bullet", "resources/sprite/particle/bullet.png", ParticleManager::ShapeType::kNormal);
+	ParticleManager::GetInstance()->CreateParticleGroup("Beam", "resources/sprite/particle/beam.png", ParticleManager::ShapeType::kNormal);
+	ParticleManager::GetInstance()->CreateParticleGroup("Trace", "resources/sprite/particle/trace.png", ParticleManager::ShapeType::kNormal);
+	ParticleManager::GetInstance()->CreateParticleGroup("Flash", "resources/sprite/particle/flash.png", ParticleManager::ShapeType::kNormal);
+	ParticleManager::GetInstance()->CreateParticleGroup("DeadEnemy", "resources/sprite/particle/deadEnemy.png", ParticleManager::ShapeType::kNormal);
+	ParticleManager::GetInstance()->CreateParticleGroup("BeamPoint", "resources/sprite/particle/beamPoint.png", ParticleManager::ShapeType::kNormal);
+
 	// シーンファクトリーの生成とセット
 	sceneFactory = std::make_unique <SceneFactory>();
 	SceneManager::GetInstance()->SetSceneFactory(std::move(sceneFactory));

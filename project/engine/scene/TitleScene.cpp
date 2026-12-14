@@ -16,7 +16,6 @@ void TitleScene::Initialize()
 	RenderTexture::GetInstance()->SetIsFadeIn(true);
 
 	// テクスチャデータを読み込む
-	TextureManager::GetInstance()->LoadTexture("resources/human/white.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/title/titleLogo.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/title/pressSpace.png");
 	TextureManager::GetInstance()->LoadTexture("resources/sprite/title/pressB.png");

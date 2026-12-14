@@ -25,6 +25,7 @@ void PoseMenuUI::Initialize()
 	TextureManager::GetInstance()->LoadTexture("resources/UI/pose/restart.png");
 	TextureManager::GetInstance()->LoadTexture("resources/UI/pose/backGround.png");
 	TextureManager::GetInstance()->LoadTexture("resources/UI/pose/poseMenu.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/pose/poseKey.png");
 
 	// 各ステージボタンを初期化
 	for (size_t i = 0; i < 4; i++)
@@ -56,6 +57,7 @@ void PoseMenuUI::Initialize()
 	pose_ = std::make_unique<Sprite>();
 	pose_->Initialize("resources/UI/pose/poseMenu.png");
 	pose_->SetPosition(Vector2{ 350.0f,0.0f });
+
 }
 
 void PoseMenuUI::Finalize()

@@ -17,20 +17,10 @@ void NormalEnemy::Initialize(BaseEnemy* enemy)
 	transform_ = object3d_->GetTransform();
 	transform_.translate = object3d_->GetWorldTranslate();
 	transform_.rotate = { 0.0f,0.0f,0.0f,1.0f };
-
-	// オブジェクトの不透明度をセット
-	object3d_->SetAlpha(0.0f);
 }
 
 void NormalEnemy::Update()
 {
-	// 接近フラグが立ったら
-	if (enemy_->IsApproach())
-	{
-		// 不透明度を変更
-		object3d_->SetAlpha(1.0f);
-	}
-
 	// オブジェクトを更新
 	object3d_->Update();
 }
@@ -56,9 +46,18 @@ void NormalEnemy::OnCollision(const std::string& hitObjectType)
 	{
 
 	}
-	else if (hitObjectType == "BulletSpawn")
+	else if (hitObjectType == "PlayerBulletSpawn")
 	{
 		enemy_->Damage();
+		if (enemy_->IsDead())
+		{
+			// チュートリアル時は死亡フラグをOFF
+			enemy_->SetIsDead(false);
+			// 代わりにヒットフラグをセット
+			enemy_->SetIsHit(true);
+			// HPをリセット
+			enemy_->SetMaxHP();
+		}
 	}
 
 }

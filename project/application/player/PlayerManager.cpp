@@ -15,24 +15,14 @@ PlayerManager* PlayerManager::GetInstance()
 
 void PlayerManager::SetBeamPoint(int point)
 {
-	// プレイヤーステートが通常の時のみ
-	if (playerStateName_ == "NormalPlayer")
-	{
-		// 引数で受け取ったポイントを加算
-		NormalPlayer* normalPlayer = dynamic_cast<NormalPlayer*>(player_->GetPlayerState());
-		normalPlayer->SetBeamPoint(point);
-	}
+	// 引数で受け取ったポイントを加算
+	player_->SetBeamPoint(point);
 }
 
 void PlayerManager::SetParticlePoint(const Vector3& pos)
 {
-	// プレイヤーステートが通常の時のみ
-	if (playerStateName_ == "NormalPlayer")
-	{
-		// 引数で受け取った座標でパーティクルを発生させる
-		NormalPlayer* normalPlayer = dynamic_cast<NormalPlayer*>(player_->GetPlayerState());
-		normalPlayer->EmitPointParticle(pos);
-	}
+	// 引数で受け取った座標でパーティクルを発生させる
+	player_->EmitPointParticle(pos);
 }
 
 void PlayerManager::SetPlayerHP(float damage)

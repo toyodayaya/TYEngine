@@ -36,6 +36,10 @@ public:
 
 	// 描画
 	void Draw();
+	void MoveUIDraw();
+	void RollingUIDraw();
+	void ShotUIDraw();
+	void BeamUIDraw();
 	// キーボード用のUIの描画処理
 	void KeyboardUIDraw();
 	// ゲームパッド用のUIの描画処理
@@ -46,18 +50,24 @@ public:
 	void SetMaxBeamPoint(int maxPoint) { maxBeamPoint = maxPoint; }
 	void SetCurrentBeamPoint(int beamPoint) { currentBeamPoint_ = beamPoint; }
 	void SetHpSize(float hp);
+	void SetMoveSpritePos(const Vector2& pos);
+	void SetRollingSpritePos(const Vector2& pos);
+	void SetShotSpritePos(const Vector2& pos);
 
 private:
 	// UI
 	std::vector<std::unique_ptr<Sprite>> moveSprite_;
 	std::vector<std::unique_ptr<Sprite>> rollingSprite_;
+	std::vector<std::unique_ptr<Sprite>> shotSprite_;
 	std::vector<std::unique_ptr<Sprite>> movePadSprite_;
 	std::vector<std::unique_ptr<Sprite>> rollingPadSprite_;
+	std::vector<std::unique_ptr<Sprite>> shotPadSprite_;
 	std::vector<std::unique_ptr<Sprite>> hpSprite_;
 	std::unique_ptr<Sprite> beamKey_;
 	std::unique_ptr<Sprite> beamPad_;
 	std::unique_ptr<Sprite> beamBar_;
 	std::vector<std::unique_ptr<Sprite>> beamSprite_;
+	std::unique_ptr<Sprite> poseKey_;
 
 	// ビーム発射可能ポイント
 	int canFireBeamPoint = 0;

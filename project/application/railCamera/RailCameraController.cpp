@@ -8,12 +8,13 @@
 #include "MathManager.h"
 using namespace MathManager;
 
-void RailCameraController::Initialize(const QuaternionTransform& transform)
+void RailCameraController::Initialize(const QuaternionTransform& transform,bool isLoop)
 {
 	// 引数で受け取ってメンバ変数として記録
 	transform_ = transform;
 	t = 0.0f;
 	nowPoint_ = transform_.translate;
+	isLoop_ = isLoop;
 
 	// ポイント数を記録
 	currentRailPointNum_ = 0;
@@ -41,7 +42,7 @@ void RailCameraController::Initialize(const QuaternionTransform& transform)
 	for (size_t i = 0; i < segmentCount + 1; i++)
 	{
 		float t = 1.0f / segmentCount * i;
-		Vector3 pos = CatmullRomPosition(railPoints_, t);
+		Vector3 pos = CatmullRomPosition(railPoints_, t,isLoop_);
 		// 描画用の頂点リストに追加
 		drawPoints.push_back(pos);
 	}
@@ -61,7 +62,8 @@ void RailCameraController::Initialize(const QuaternionTransform& transform)
 
 void RailCameraController::Update()
 {
-	if (PlayerManager::GetInstance()->GetPlayerState() == "NormalPlayer")
+	if (PlayerManager::GetInstance()->GetPlayerState() == "NormalPlayer" || 
+		PlayerManager::GetInstance()->GetPlayerState() == "TutorialPlayer")
 	{
 		// プレイヤーが移動中のみ処理する
 		// カメラを自動で動かす
@@ -102,12 +104,23 @@ void RailCameraController::AutoMove()
 {
 	// カメラの座標を求める
 	t += 0.0005f;
-	Vector3 pos = CatmullRomPosition(railPoints_, t);
+
+	// 1を超えたら
+	if (t >= 1.0f)
+	{
+		// ループフラグがある場合のみリセット
+		if (isLoop_)
+		{
+			t = 0.0f;
+		}
+	}
+
+	Vector3 pos = CatmullRomPosition(railPoints_, t,isLoop_);
 	transform_.translate = pos;
 
 	// カメラの角度を求める
 	float targetT = t + offset_;
-	Vector3 target = CatmullRomPosition(railPoints_, targetT);
+	Vector3 target = CatmullRomPosition(railPoints_, targetT,isLoop_);
 	Vector3 forward = Vector3Subtract(target, pos);
 	forward = Normalize(forward);
 	// Y軸周り角度

@@ -51,7 +51,7 @@
             "transform": {
                 "translation": [
                     0.0,
-                    0.0,
+                    10.0,
                     0.0
                 ],
                 "rotation": [
@@ -89,7 +89,7 @@
             "transform": {
                 "translation": [
                     0.0,
-                    12.0,
+                    21.0,
                     0.0
                 ],
                 "rotation": [
@@ -127,7 +127,7 @@
             "transform": {
                 "translation": [
                     0.0,
-                    24.0,
+                    33.0,
                     0.0
                 ],
                 "rotation": [
@@ -165,7 +165,7 @@
             "transform": {
                 "translation": [
                     0.0,
-                    36.0,
+                    45.0,
                     0.0
                 ],
                 "rotation": [
@@ -203,7 +203,7 @@
             "transform": {
                 "translation": [
                     0.0,
-                    48.0,
+                    57.0,
                     0.0
                 ],
                 "rotation": [
@@ -317,6 +317,44 @@
                 ]
             },
             "file_name": "skydome.obj"
+        },
+        {
+            "type": "EventSpawn",
+            "name": "EventSpawn.005",
+            "transform": {
+                "translation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "file_name": "stage.obj",
+            "stage_name": "tutorial",
+            "event_name": "SelectScene",
+            "collider": {
+                "type": "BOX",
+                "center": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "size": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
         }
     ],
     "rails": [
@@ -351,7 +389,7 @@
                     "transform": {
                         "translation": [
                             13.334836959838867,
-                            12.0,
+                            10.0,
                             7.021953105926514
                         ],
                         "rotation": [
@@ -373,7 +411,7 @@
                     "transform": {
                         "translation": [
                             13.334836959838867,
-                            24.0,
+                            21.0,
                             7.021953105926514
                         ],
                         "rotation": [
@@ -395,7 +433,7 @@
                     "transform": {
                         "translation": [
                             13.334836959838867,
-                            36.0,
+                            33.0,
                             7.021953105926514
                         ],
                         "rotation": [
@@ -417,7 +455,29 @@
                     "transform": {
                         "translation": [
                             13.334836959838867,
-                            48.0,
+                            45.0,
+                            7.021953105926514
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scaling": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "type": "RailPoint",
+                    "name": "RailPoint.005",
+                    "transform": {
+                        "translation": [
+                            13.334836959838867,
+                            57.0,
                             7.021953105926514
                         ],
                         "rotation": [
@@ -433,7 +493,8 @@
                         ]
                     }
                 }
-            ]
+            ],
+            "isLoop": false
         }
     ]
 }

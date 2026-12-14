@@ -490,7 +490,7 @@ namespace MathManager
 
 	}
 
-	Vector3 CatmullRomPosition(const std::vector<Vector3>& points, float t)
+	Vector3 CatmullRomPosition(const std::vector<Vector3>& points, float t,bool isLoop)
 	{
 		// 制御点が足りない場合は停止
 		assert(points.size() >= 4 && "制御点は4点以上必要です");
@@ -507,10 +507,20 @@ namespace MathManager
 
 		// 区間の始点を0.0f、終点を1.0fとした時の現在位置
 		float t_2 = std::fmod(t, areaWidth) * division;
-		// tが1.0fなら、最後の区間の終点にする
+		// tが1.0fなら、
 		if (t >= 1.0f)
 		{
-			t_2 = 1.0f;
+			if (isLoop)
+			{
+				// tをリセットする
+				t_2 = 0.0f;
+			}
+			else
+			{
+				// 最後の区間の終点にする
+				t_2 = 1.0f;
+			}
+			
 		}
 
 		// 範囲内に収める

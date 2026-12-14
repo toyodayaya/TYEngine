@@ -49,7 +49,8 @@ public:
 		kSelectBgm,
 		kGameBgm,
 		kGameoverBgm,
-		kResultBgm
+		kResultBgm,
+		kOk
 	};
 
 	// サウンドを再生する関数

@@ -13,7 +13,7 @@ class RailCameraController
 {
 public:
 	// 初期化
-	void Initialize(const QuaternionTransform& transform);
+	void Initialize(const QuaternionTransform& transform,bool isLoop);
 	// 更新
 	void Update();
 	// 描画
@@ -49,6 +49,9 @@ private:
 	// 線形補間用の変数
 	float t = 0.0f;
 	const float offset_ = 0.001f;
+
+	// レールポイント循環フラグ
+	bool isLoop_ = false;
 
 #ifdef _DEBUG
 	// デバッグ描画

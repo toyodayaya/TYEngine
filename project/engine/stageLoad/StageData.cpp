@@ -245,6 +245,9 @@ StageData::LevelData StageData::LoadJsonFile(const std::string& directoryPath, c
 	// railsの全オブジェクトを走査
 	for (nlohmann::json& rails : deserialized["rails"])
 	{
+		// ループフラグを検出
+		isLoop_ = rails["isLoop"].get<bool>();
+
 		for (nlohmann::json& point : rails["points"])
 		{
 			// 無効化オプションがあったら
@@ -535,7 +538,14 @@ void StageData::CreateEnemy(const EnemySpawnData& enemyData)
 	enemyStateFactory = std::make_unique <EnemyStateFactory>();
 	enemy->SetEnemyStateFactory(std::move(enemyStateFactory));
 	// 敵に最初のステートをセット
-	enemy->ChangeEnemyStateRequest("StandByEnemy");
+	if (enemyData.stateName == "NormalEnemy")
+	{
+		enemy->ChangeEnemyStateRequest(enemyData.stateName);
+	}
+	else
+	{
+		enemy->ChangeEnemyStateRequest("StandByEnemy");
+	}
 	// 次のステートを記録
 	enemy->SetNextStateName(enemyData.stateName);
 
@@ -735,6 +745,7 @@ StageData::RailPointData StageData::LoadRailPoint(nlohmann::json& railPoint)
 	railPointData.translate.y = (float)transform["translation"][2];
 	railPointData.translate.z = (float)transform["translation"][1];
 
+	
 	return railPointData;
 }
 
@@ -754,6 +765,6 @@ void StageData::SetRailPoint(const std::vector<RailPointData>& railPointData)
 
 	// 制御点をセットし初期化
 	railCamera_->SetRailPoint(railPoints_);
-	railCamera_->Initialize(camera_->GetTransform());
+	railCamera_->Initialize(camera_->GetTransform(),isLoop_);
 
 }

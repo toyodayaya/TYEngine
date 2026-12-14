@@ -30,6 +30,7 @@ void InGameUI::Initialize(Player* player)
 	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/rolling.png");
 	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/space.png");
 	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/b.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/shot.png");
 
 	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/hp.png");
 	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/hpbar.png");
@@ -62,7 +63,7 @@ void InGameUI::Initialize(Player* player)
 	movePadSprite_[0]->Initialize("resources/UI/inGame/ring.png");
 	movePadSprite_[1]->Initialize("resources/UI/inGame/stick.png");
 
-	for (size_t i = 0; i < 4; i++)
+	for (size_t i = 0; i < 3; i++)
 	{
 		auto rollingSprite = std::make_unique<Sprite>();
 		rollingSprite->SetPosition(Vector2{ 250.0f,620.0f });
@@ -76,13 +77,26 @@ void InGameUI::Initialize(Player* player)
 	rollingSprite_[0]->Initialize("resources/UI/inGame/q.png");
 	rollingSprite_[1]->Initialize("resources/UI/inGame/e.png");
 	rollingSprite_[2]->Initialize("resources/UI/inGame/rolling.png");
-	rollingSprite_[3]->Initialize("resources/UI/inGame/space.png");
 
 	rollingPadSprite_[0]->Initialize("resources/UI/inGame/lb.png");
 	rollingPadSprite_[1]->Initialize("resources/UI/inGame/rb.png");
 	rollingPadSprite_[2]->Initialize("resources/UI/inGame/rolling.png");
-	rollingPadSprite_[3]->Initialize("resources/UI/inGame/b.png");
 
+	for (size_t i = 0; i < 2; i++)
+	{
+		auto shotSprite = std::make_unique<Sprite>();
+		shotSprite->SetPosition(Vector2{ 250.0f,620.0f });
+		shotSprite_.push_back(std::move(shotSprite));
+
+		auto shotPadSprite = std::make_unique<Sprite>();
+		shotPadSprite->SetPosition(Vector2{ 250.0f,620.0f });
+		shotPadSprite_.push_back(std::move(shotPadSprite));
+	}
+
+	shotSprite_[0]->Initialize("resources/UI/inGame/space.png");
+	shotSprite_[1]->Initialize("resources/UI/inGame/shot.png");
+	shotPadSprite_[0]->Initialize("resources/UI/inGame/b.png");
+	shotSprite_[1]->Initialize("resources/UI/inGame/shot.png");
 
 	for (size_t i = 0; i < 3; i++)
 	{
@@ -112,6 +126,10 @@ void InGameUI::Initialize(Player* player)
 	beamBar_->Initialize("resources/UI/inGame/beamBar.png");
 	beamPad_ = std::make_unique<Sprite>();
 	beamPad_->Initialize("resources/UI/inGame/aButton.png");
+
+	// ポーズメニューのUIを初期化
+	poseKey_ = std::make_unique<Sprite>();
+	poseKey_->Initialize("resources/UI/pose/poseKey.png");
 }
 
 void InGameUI::Update()
@@ -162,6 +180,13 @@ void InGameUI::KeyboardUIUpdate(const AABB& aabb)
 	{
 		rollingSprite->Update();
 	}
+
+	for (const auto& shotSprite : shotSprite_)
+	{
+		shotSprite->Update();
+	}
+
+	poseKey_->Update();
 }
 
 void InGameUI::GamepadUIUpdate(const AABB& aabb)
@@ -180,6 +205,11 @@ void InGameUI::GamepadUIUpdate(const AABB& aabb)
 	for (const auto& rollingSprite : rollingPadSprite_)
 	{
 		rollingSprite->Update();
+	}
+
+	for (const auto& shotSprite : shotPadSprite_)
+	{
+		shotSprite->Update();
 	}
 }
 
@@ -284,7 +314,7 @@ void InGameUI::OperationKeyboard()
 
 	if (Input::GetInstance()->ReleaseKey(DIK_SPACE))
 	{
-		rollingSprite_[3]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
+		shotSprite_[0]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
 	}
 
 	// キー入力があったスプライトの色を変更
@@ -317,7 +347,7 @@ void InGameUI::OperationKeyboard()
 
 	if (Input::GetInstance()->TriggerKey(DIK_SPACE))
 	{
-		rollingSprite_[3]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
+		shotSprite_[0]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
 	}
 }
 
@@ -345,7 +375,7 @@ void InGameUI::OperationGamepad()
 
 	if (Input::GetInstance()->ReleaseGamePadButton(XINPUT_GAMEPAD_B))
 	{
-		rollingPadSprite_[3]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
+		shotPadSprite_[0]->SetColor(Vector4{ 1.0f,1.0f,1.0f,1.0f });
 	}
 
 	Vector2 move = { 0.0f,0.0f };
@@ -357,7 +387,7 @@ void InGameUI::OperationGamepad()
 	}
 	else if (Input::GetInstance()->GetStickDown() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_DOWN))
 	{
-		move.y= 20.0f;
+		move.y = 20.0f;
 	}
 
 	if (Input::GetInstance()->GetStickLeft() || Input::GetInstance()->PushGamePadButton(XINPUT_GAMEPAD_DPAD_LEFT))
@@ -383,7 +413,7 @@ void InGameUI::OperationGamepad()
 
 	if (Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_B))
 	{
-		rollingPadSprite_[3]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
+		shotPadSprite_[0]->SetColor(Vector4{ 0.0f,0.0f,1.0f,1.0f });
 	}
 }
 
@@ -446,7 +476,7 @@ void InGameUI::OverlapGamepadUI(const AABB& aabb)
 		}
 	}
 
-	// 回避・ショットUIとの当たり判定の処理
+	// 回避UIとの当たり判定の処理
 	for (const auto& rollingPadSprite : rollingPadSprite_)
 	{
 		AABB spriteAABB = CollisionManager::GetInstance()->MakeAABB2D(rollingPadSprite->GetPosition(), rollingPadSprite->GetSize());
@@ -461,6 +491,24 @@ void InGameUI::OverlapGamepadUI(const AABB& aabb)
 		{
 			// 不透明度を戻す
 			rollingPadSprite->SetAlpha(1.0f);
+		}
+	}
+
+	// ショットUIとの当たり判定の処理
+	for (const auto& shotPadSprite : shotPadSprite_)
+	{
+		AABB spriteAABB = CollisionManager::GetInstance()->MakeAABB2D(shotPadSprite->GetPosition(), shotPadSprite->GetSize());
+
+		// プレイヤーとUIが重なっていたら
+		if (CollisionManager::GetInstance()->IsCollision2D(aabb, spriteAABB))
+		{
+			// UIの不透明度を下げる
+			shotPadSprite->SetAlpha(0.2f);
+		}
+		else
+		{
+			// 不透明度を戻す
+			shotPadSprite->SetAlpha(1.0f);
 		}
 	}
 }
@@ -504,6 +552,84 @@ void InGameUI::Draw()
 	}
 }
 
+void InGameUI::MoveUIDraw()
+{
+	// ゲームパッドが接続されていたら
+	if (Input::GetInstance()->GetConnectController())
+	{
+		// ゲームパッド用のUIを描画する
+		for (const auto& movePadSprite : movePadSprite_)
+		{
+			movePadSprite->Draw();
+		}
+	}
+	else
+	{
+		// 接続されていなかったらキーボード用のUIを描画する
+		for (const auto& moveSprite : moveSprite_)
+		{
+			moveSprite->Draw();
+		}
+	}
+}
+
+void InGameUI::RollingUIDraw()
+{
+	// ゲームパッドが接続されていたら
+	if (Input::GetInstance()->GetConnectController())
+	{
+		for (size_t i = 0; i < 3; i++)
+		{
+			rollingPadSprite_[i]->Draw();
+		}
+	}
+	else
+	{
+		for (size_t i = 0; i < 3; i++)
+		{
+			rollingSprite_[i]->Draw();
+		}
+	}
+}
+
+void InGameUI::ShotUIDraw()
+{
+	// ゲームパッドが接続されていたら
+	if (Input::GetInstance()->GetConnectController())
+	{
+		for (size_t i = 0; i < 2; i++)
+		{
+			shotPadSprite_[i]->Draw();
+		}
+	}
+	else
+	{
+		for (size_t i = 0; i < 2; i++)
+		{
+			shotSprite_[i]->Draw();
+		}
+	}
+}
+
+void InGameUI::BeamUIDraw()
+{
+	// ポイントが貯まっていたら
+	if (currentBeamPoint_ >= canFireBeamPoint)
+	{
+		if (Input::GetInstance()->GetConnectController())
+		{
+			beamPad_->Draw();
+		}
+		else
+		{
+			beamKey_->Draw();
+		}
+
+		beamBar_->Draw();
+		beamSprite_[(currentBeamPoint_ / 5) - 1]->Draw();
+	}
+}
+
 void InGameUI::KeyboardUIDraw()
 {
 	// 操作UIの描画
@@ -516,6 +642,13 @@ void InGameUI::KeyboardUIDraw()
 	{
 		rollingSprite->Draw();
 	}
+
+	for (const auto& shotSprite : shotSprite_)
+	{
+		shotSprite->Draw();
+	}
+
+	poseKey_->Draw();
 }
 
 void InGameUI::GamepadUIDraw()
@@ -530,6 +663,11 @@ void InGameUI::GamepadUIDraw()
 	{
 		rollingPadSprite->Draw();
 	}
+
+	for (const auto& shotSprite : shotPadSprite_)
+	{
+		shotSprite->Draw();
+	}
 }
 
 void InGameUI::SetHpSize(float hp)
@@ -540,4 +678,43 @@ void InGameUI::SetHpSize(float hp)
 	// HPバーに対する中身の比率を変更
 	size.x *= ratio;
 	hpSprite_[2]->SetSize(size);
+}
+
+void InGameUI::SetMoveSpritePos(const Vector2& pos)
+{
+	for (const auto& movePadSprite : movePadSprite_)
+	{
+		movePadSprite->SetPosition(pos);
+	}
+
+	for (const auto& moveSprite : moveSprite_)
+	{
+		moveSprite->SetPosition(pos);
+	}
+}
+
+void InGameUI::SetRollingSpritePos(const Vector2& pos)
+{
+	for (size_t i = 0; i < 3; i++)
+	{
+		rollingPadSprite_[i]->SetPosition(pos);
+	}
+
+	for (size_t i = 0; i < 3; i++)
+	{
+		rollingSprite_[i]->SetPosition(pos);
+	}
+}
+
+void InGameUI::SetShotSpritePos(const Vector2& pos)
+{
+	for (size_t i = 0; i < 2; i++)
+	{
+		shotPadSprite_[i]->SetPosition(pos);
+	}
+
+	for (size_t i = 0; i < 2; i++)
+	{
+		shotSprite_[i]->SetPosition(pos);
+	}
 }

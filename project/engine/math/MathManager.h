@@ -145,7 +145,7 @@ namespace MathManager
 	// catmull-rom補間関数
 	Vector3 CatmullRomInterpolation(const Vector3& p0, const Vector3& p1, const Vector3& p2, const Vector3& p3, float t);
 	// catmull-rom曲線での座標計算
-	Vector3 CatmullRomPosition(const std::vector<Vector3>& points, float t);
+	Vector3 CatmullRomPosition(const std::vector<Vector3>& points, float t,bool isLoop);
 
 	// ベクトル変換
 	Vector3 TransformNormal(const Vector3& v, const Matrix4x4& m);
