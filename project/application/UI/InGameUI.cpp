@@ -39,6 +39,9 @@ void InGameUI::Initialize(Player* player)
 	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/nakami.png");
 	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/aButton.png");
 
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/poseKey.png");
+	TextureManager::GetInstance()->LoadTexture("resources/UI/inGame/posePad.png");
+
 	// UIスプライトの初期化
 	for (size_t i = 0; i < 5; i++)
 	{
@@ -129,7 +132,9 @@ void InGameUI::Initialize(Player* player)
 
 	// ポーズメニューのUIを初期化
 	poseKey_ = std::make_unique<Sprite>();
-	poseKey_->Initialize("resources/UI/pose/poseKey.png");
+	poseKey_->Initialize("resources/UI/inGame/poseKey.png");
+	posePad_ = std::make_unique<Sprite>();
+	posePad_->Initialize("resources/UI/inGame/posePad.png");
 }
 
 void InGameUI::Update()
@@ -211,6 +216,8 @@ void InGameUI::GamepadUIUpdate(const AABB& aabb)
 	{
 		shotSprite->Update();
 	}
+
+	posePad_->Update();
 }
 
 void InGameUI::BeamUIUpdate(Vector2& pos)
@@ -437,7 +444,7 @@ void InGameUI::OverlapKeyboardUI(const AABB& aabb)
 		}
 	}
 
-	// 回避・ショットUIとの当たり判定の処理
+	// 回避UIとの当たり判定の処理
 	for (const auto& rollingSprite : rollingSprite_)
 	{
 		AABB spriteAABB = CollisionManager::GetInstance()->MakeAABB2D(rollingSprite->GetPosition(), rollingSprite->GetSize());
@@ -453,6 +460,39 @@ void InGameUI::OverlapKeyboardUI(const AABB& aabb)
 			// 不透明度を戻す
 			rollingSprite->SetAlpha(1.0f);
 		}
+	}
+
+	// ショットUIとの当たり判定の処理
+	for (const auto& shotSprite : shotSprite_)
+	{
+		AABB spriteAABB = CollisionManager::GetInstance()->MakeAABB2D(shotSprite->GetPosition(), shotSprite->GetSize());
+
+		// プレイヤーとUIが重なっていたら
+		if (CollisionManager::GetInstance()->IsCollision2D(aabb, spriteAABB))
+		{
+			// UIの不透明度を下げる
+			shotSprite->SetAlpha(0.2f);
+		}
+		else
+		{
+			// 不透明度を戻す
+			shotSprite->SetAlpha(1.0f);
+		}
+	}
+
+	// ポーズメニューUIとの当たり判定の処理
+	AABB spriteAABB = CollisionManager::GetInstance()->MakeAABB2D(poseKey_->GetPosition(), poseKey_->GetSize());
+
+	// プレイヤーとUIが重なっていたら
+	if (CollisionManager::GetInstance()->IsCollision2D(aabb, spriteAABB))
+	{
+		// UIの不透明度を下げる
+		poseKey_->SetAlpha(0.2f);
+	}
+	else
+	{
+		// 不透明度を戻す
+		poseKey_->SetAlpha(1.0f);
 	}
 }
 
@@ -510,6 +550,21 @@ void InGameUI::OverlapGamepadUI(const AABB& aabb)
 			// 不透明度を戻す
 			shotPadSprite->SetAlpha(1.0f);
 		}
+	}
+
+	// ポーズメニューUIとの当たり判定の処理
+	AABB spriteAABB = CollisionManager::GetInstance()->MakeAABB2D(posePad_->GetPosition(), posePad_->GetSize());
+
+	// プレイヤーとUIが重なっていたら
+	if (CollisionManager::GetInstance()->IsCollision2D(aabb, spriteAABB))
+	{
+		// UIの不透明度を下げる
+		posePad_->SetAlpha(0.2f);
+	}
+	else
+	{
+		// 不透明度を戻す
+		posePad_->SetAlpha(1.0f);
 	}
 }
 

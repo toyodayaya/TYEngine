@@ -61,6 +61,10 @@ void GamePlayScene::Update()
 			if (Input::GetInstance()->TriggerKey(DIK_ESCAPE))
 			{
 				PoseMenuUI::GetInstance()->SetIsOpenPoseMenu(true);
+				// SE再生
+				SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kEnter, false);
+				// BGMを一時停止
+				SoundManager::GetInstance()->SoundStop(SoundManager::SoundID::kGameBgm);
 				return;
 			}
 		}

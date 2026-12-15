@@ -68,6 +68,7 @@ private:
 	std::unique_ptr<Sprite> beamBar_;
 	std::vector<std::unique_ptr<Sprite>> beamSprite_;
 	std::unique_ptr<Sprite> poseKey_;
+	std::unique_ptr<Sprite> posePad_;
 
 	// ビーム発射可能ポイント
 	int canFireBeamPoint = 0;

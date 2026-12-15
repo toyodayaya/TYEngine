@@ -25,7 +25,6 @@ void PoseMenuUI::Initialize()
 	TextureManager::GetInstance()->LoadTexture("resources/UI/pose/restart.png");
 	TextureManager::GetInstance()->LoadTexture("resources/UI/pose/backGround.png");
 	TextureManager::GetInstance()->LoadTexture("resources/UI/pose/poseMenu.png");
-	TextureManager::GetInstance()->LoadTexture("resources/UI/pose/poseKey.png");
 
 	// 各ステージボタンを初期化
 	for (size_t i = 0; i < 4; i++)
@@ -141,6 +140,7 @@ void PoseMenuUI::SceneChange()
 		isOpenPoseMenu_ = false;
 		// 音声再生
 		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kEnter, false);
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kGameBgm, true);
 		return;
 	}
 
@@ -169,14 +169,7 @@ void PoseMenuUI::SceneChange()
 		}
 		else if (cursorNum_ == 3)
 		{
-			// ステージ名を設定
-			nowStageNum_ = std::stoi(StageManager::GetInstance()->GetStageName());
-			nowStageName_ = std::to_string(nowStageNum_);
-			StageManager::GetInstance()->SetStageName(nowStageName_);
-			nowStageName_ += ".json";
-			// 現在のステージをリロード
-			StageManager::GetInstance()->LoadJsonData("resources/stages/json", nowStageName_);
-
+			
 			SceneManager::GetInstance()->ChangeScene("GamePlayScene");
 			isOpenPoseMenu_ = false;
 			return;
@@ -192,6 +185,7 @@ void PoseMenuUI::SceneChange()
 			isOpenPoseMenu_ = false;
 			// 音声再生
 			SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kEnter, false);
+			SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kGameBgm, true);
 			return;
 		}
 		else
