@@ -11,7 +11,7 @@ class TitleCameraEvent : public BaseEvent
 {
 public:
 	// 初期化
-	void Initialize(const QuaternionTransform& transform) override;
+	void Initialize(const MathManager::QuaternionTransform& transform) override;
 	// 終了
 	void Finalize() override;
 	// 更新
@@ -25,11 +25,11 @@ public:
 	void Move();
 
 	// setter
-	void SetCamera(Camera* camera) { this->camera_ = camera; }
+	void SetCamera(TYEngine::Camera* camera) { this->camera_ = camera; }
 
 private:
 	// カメラ
-	Camera* camera_ = nullptr;
+	TYEngine::Camera* camera_ = nullptr;
 	
 	// カメラ移動フラグ
 	bool isMoveCamera_ = false;
@@ -37,9 +37,9 @@ private:
 	float t_ = 0.0f;
 
 	// カメラの角度
-	Quaternion angle_;
-	Quaternion targetAngle_;
-	Quaternion startAngle_;
+	MathManager::Quaternion angle_;
+	MathManager::Quaternion targetAngle_;
+	MathManager::Quaternion startAngle_;
 
 };
 

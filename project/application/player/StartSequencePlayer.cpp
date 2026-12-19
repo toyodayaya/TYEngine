@@ -1,6 +1,7 @@
 #include "StartSequencePlayer.h"
 #include "PlayerManager.h"
 #include "MathManager.h"
+using namespace TYEngine;
 using namespace MathManager;
 
 void StartSequencePlayer::Initialize(Player* player)

@@ -9,90 +9,97 @@
 #include "StageManager.h"
 #include "SoundManager.h"
 
-void ResultScene::Initialize()
+using namespace MathManager;
+
+namespace TYEngine
 {
-	// フェードインフラグを立てる
-	RenderTexture::GetInstance()->SetIsFadeIn(true);
 
-	// テクスチャデータを読み込む
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/clear/clear.png");
+	void ResultScene::Initialize()
+	{
+		// フェードインフラグを立てる
+		RenderTexture::GetInstance()->SetIsFadeIn(true);
 
-	// 音声読み込み
+		// テクスチャデータを読み込む
+		TextureManager::GetInstance()->LoadTexture("resources/sprite/clear/clear.png");
 
-	// クリア時の画像を初期化
-	clear_ = std::make_unique<Sprite>();
-	clear_->Initialize("resources/sprite/clear/clear.png");
-	clear_->SetRotation(-0.1f);
-	clear_->SetPosition(Vector2{ -30.0f,100.0f });
+		// 音声読み込み
 
-	// ステージを読み込む
-	StageManager::GetInstance()->LoadJsonData("resources/stages/json", "clear.json");
-	// ステージを設定する
-	stageData_ = StageManager::GetInstance()->FindJsonData("clear.json");
-	// ステージを作成する
-	stageData_->CreateStage("clear.json");
+		// クリア時の画像を初期化
+		clear_ = std::make_unique<Sprite>();
+		clear_->Initialize("resources/sprite/clear/clear.png");
+		clear_->SetRotation(-0.1f);
+		clear_->SetPosition(Vector2{ -30.0f,100.0f });
 
-	// 次のステージを設定
-	SelectSceneUI::GetInstance()->SetNextScene();
+		// ステージを読み込む
+		StageManager::GetInstance()->LoadJsonData("resources/stages/json", "clear.json");
+		// ステージを設定する
+		stageData_ = StageManager::GetInstance()->FindJsonData("clear.json");
+		// ステージを作成する
+		stageData_->CreateStage("clear.json");
 
-	// 音声再生
-	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kResultBgm, true);
-}
+		// 次のステージを設定
+		SelectSceneUI::GetInstance()->SetNextScene();
 
-void ResultScene::Finalize()
-{
-	// BGMを停止する
-	SoundManager::GetInstance()->SoundStop(SoundManager::SoundID::kResultBgm);
+		// 音声再生
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kResultBgm, true);
+	}
 
-	// ステージデータをリセット
-	stageData_->ClearStage();
-	stageData_ = nullptr;
+	void ResultScene::Finalize()
+	{
+		// BGMを停止する
+		SoundManager::GetInstance()->SoundStop(SoundManager::SoundID::kResultBgm);
 
-}
+		// ステージデータをリセット
+		stageData_->ClearStage();
+		stageData_ = nullptr;
 
-void ResultScene::Update()
-{
+	}
+
+	void ResultScene::Update()
+	{
 #ifdef USE_IMGUI
 
-	// 開発用UIの処理
-	ImGui::Begin("ResultScene");
-	ImGui::End();
+		// 開発用UIの処理
+		ImGui::Begin("ResultScene");
+		ImGui::End();
 
 #endif // USE_IMGUI
 
-	// スプライトを更新
-	clear_->Update();
+		// スプライトを更新
+		clear_->Update();
 
-	// ステージ選択用のUIを更新する
-	SelectSceneUI::GetInstance()->Update();
+		// ステージ選択用のUIを更新する
+		SelectSceneUI::GetInstance()->Update();
 
-	// ステージを更新
-	stageData_->Update();
+		// ステージを更新
+		stageData_->Update();
 
-	// フェードイン演出
-	RenderTexture::GetInstance()->SceneChangeEffect();
+		// フェードイン演出
+		RenderTexture::GetInstance()->SceneChangeEffect();
 
-	if (Input::GetInstance()->TriggerKey(DIK_SPACE))
-	{
-		// フェードアウトフラグを立てる
-		RenderTexture::GetInstance()->SetIsFadeIn(false);
+		if (Input::GetInstance()->TriggerKey(DIK_SPACE))
+		{
+			// フェードアウトフラグを立てる
+			RenderTexture::GetInstance()->SetIsFadeIn(false);
+		}
+
+		// スコアの画像を更新する
+		ScoreManager::GetInstance()->Update();
 	}
 
-	// スコアの画像を更新する
-	ScoreManager::GetInstance()->Update();
-}
+	void ResultScene::Draw()
+	{
+		// ステージを描画
+		stageData_->Draw();
 
-void ResultScene::Draw()
-{
-	// ステージを描画
-	stageData_->Draw();
+		// スプライトを描画する
+		clear_->Draw();
 
-	// スプライトを描画する
-	clear_->Draw();
+		// スコアの画像を描画する
+		ScoreManager::GetInstance()->Draw();
 
-	// スコアの画像を描画する
-	ScoreManager::GetInstance()->Draw();
+		// ステージ選択用のUIを描画する
+		SelectSceneUI::GetInstance()->Draw();
+	}
 
-	// ステージ選択用のUIを描画する
-	SelectSceneUI::GetInstance()->Draw();
 }

@@ -52,11 +52,11 @@ private:
 	static std::unique_ptr<PoseMenuUI> instance;
 
 	// スプライト
-	std::vector<std::unique_ptr<Sprite>> nextScene_;
-	std::unique_ptr<Sprite> cursor_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> nextScene_;
+	std::unique_ptr<TYEngine::Sprite> cursor_;
 	int cursorNum_ = 0;
-	std::unique_ptr<Sprite> backGround_;
-	std::unique_ptr<Sprite> pose_;
+	std::unique_ptr<TYEngine::Sprite> backGround_;
+	std::unique_ptr<TYEngine::Sprite> pose_;
 
 	// ステージ番号
 	int nowStageNum_;

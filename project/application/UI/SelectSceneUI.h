@@ -50,8 +50,8 @@ private:
 	static std::unique_ptr<SelectSceneUI> instance;
 
 	// スプライト
-	std::vector<std::unique_ptr<Sprite>> nextScene_;
-	std::unique_ptr<Sprite> cursor_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> nextScene_;
+	std::unique_ptr<TYEngine::Sprite> cursor_;
 	int cursorNum_ = 0;
 
 	// ステージ番号

@@ -1,4 +1,4 @@
-﻿#include "StringUtility.h"
+#include "StringUtility.h"
 #include <windows.h>
 #include <string>
 

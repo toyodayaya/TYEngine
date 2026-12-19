@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include <string>
 
 // 文字コードユーティリティ
@@ -10,4 +10,3 @@ namespace StringUtility
 	// wstring->string
 	std::string ConvertString(const std::wstring& str);
 }
-

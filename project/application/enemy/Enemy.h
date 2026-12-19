@@ -6,7 +6,7 @@ class Enemy : public BaseEnemy
 {
 public:
 	// 初期化
-	void Initialize(const QuaternionTransform& transform, const std::string& filePath) override;
+	void Initialize(const MathManager::QuaternionTransform& transform, const std::string& filePath) override;
 	// 終了
 	void Finalize() override;
 	// 更新
@@ -17,7 +17,7 @@ public:
 	void OnCollision(const std::string& hitObjectType) override;
 
 	// getter
-	Vector3 GetTranslate() { return transform_.translate; }
+	MathManager::Vector3 GetTranslate() { return transform_.translate; }
 
 private:
 };

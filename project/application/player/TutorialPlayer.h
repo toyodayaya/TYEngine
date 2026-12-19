@@ -26,7 +26,7 @@ public:
 	void OperateLimit();
 
 	// getter
-	Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
+	MathManager::Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
 	// setter
 	void SetInputGageSize(float gage);
 	
@@ -36,14 +36,14 @@ private:
 	Player* player_ = nullptr;
 	LockOn* lockOn_ = nullptr;
 	InGameUI* inGameUI_ = nullptr;
-	Object3d* object3d_ = nullptr;
+	TYEngine::Object3d* object3d_ = nullptr;
 	// ワールドトランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// ワールド行列
-	Matrix4x4 worldMatrix;
+	MathManager::Matrix4x4 worldMatrix;
 
 	// カメラから自機へのオフセット
-	Vector3 playerOffset_ = { 0.0f,0.0f,10.0f };
+	MathManager::Vector3 playerOffset_ = { 0.0f,0.0f,10.0f };
 
 	// チュートリアルの進行状況を管理する列挙型
 	enum TutorialState
@@ -66,14 +66,14 @@ private:
 	float inputNum_ = 10.0f;
 
 	// キー入力回数を表示するスプライト
-	std::unique_ptr<Sprite> gage_;
-	std::vector<std::unique_ptr<Sprite>> guide_;
-	std::unique_ptr<Sprite> ok_;
-	std::unique_ptr<Sprite> return_;
-	std::unique_ptr<Sprite> returnPad_;
+	std::unique_ptr<TYEngine::Sprite> gage_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> guide_;
+	std::unique_ptr<TYEngine::Sprite> ok_;
+	std::unique_ptr<TYEngine::Sprite> return_;
+	std::unique_ptr<TYEngine::Sprite> returnPad_;
 
 	// 画像サイズの初期値
-	Vector2 size_;
+	MathManager::Vector2 size_;
 
 	// スプライトのアルファ値
 	float alpha_ = 0.0f;

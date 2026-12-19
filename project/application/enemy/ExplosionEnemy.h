@@ -25,8 +25,8 @@ public:
 	void CreateExplosion();
 	
 	// getter
-	Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
-	Object3d* GetObject3d() { return object3d_; }
+	MathManager::Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
+	TYEngine::Object3d* GetObject3d() { return object3d_; }
 	bool IsDead() { return enemy_->IsDead(); }
 	// setter
 	void SetIsDead(bool isDead) { enemy_->SetIsDead(isDead); }
@@ -36,18 +36,18 @@ private:
 	// 敵のポインタ
 	BaseEnemy* enemy_ = nullptr;
 	// ワールドトランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// ワールド行列
-	Matrix4x4 worldMatrix;
+	MathManager::Matrix4x4 worldMatrix;
 
 	// 3dオブジェクト
-	Object3d* object3d_;
+	TYEngine::Object3d* object3d_;
 
 	// 待機時間
 	float waitTime_ = 0.8f;
 
 	// 移動速度
-	Vector3 velocity_ = { 0.0f,0.0f,0.0f };
+	MathManager::Vector3 velocity_ = { 0.0f,0.0f,0.0f };
 	const float kBulletSpeed_ = 0.5f;
 
 	// 爆発

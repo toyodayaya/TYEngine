@@ -24,7 +24,7 @@ public:
 
 
 	// getter
-	Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
+	MathManager::Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
 	
 
 private:
@@ -32,13 +32,13 @@ private:
 	Player* player_ = nullptr;
 	LockOn* lockOn_ = nullptr;
 	InGameUI* inGameUI_ = nullptr;
-	Object3d* object3d_ = nullptr;
+	TYEngine::Object3d* object3d_ = nullptr;
 	// ワールドトランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// ワールド行列
-	Matrix4x4 worldMatrix;
+	MathManager::Matrix4x4 worldMatrix;
 
 	// カメラから自機へのオフセット
-	Vector3 playerOffset_ = { 0.0f,0.0f,10.0f };
+	MathManager::Vector3 playerOffset_ = { 0.0f,0.0f,10.0f };
 
 };

@@ -3,6 +3,10 @@
 #include "SoundManager.h"
 #include <cassert>
 
+
+using namespace TYEngine;
+using namespace MathManager;
+
 void BaseEnemy::ChangeEnemyStateRequest(const std::string& enemyState)
 {
 	assert(enemyStateFactory_);

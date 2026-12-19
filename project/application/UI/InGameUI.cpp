@@ -4,8 +4,8 @@
 #include "TextureManager.h"
 #include "CollisionManager.h"
 #include "MathManager.h"
+using namespace TYEngine;
 using namespace MathManager;
-
 void InGameUI::Initialize(Player* player)
 {
 	// 引数で受け取ってメンバ変数に記録

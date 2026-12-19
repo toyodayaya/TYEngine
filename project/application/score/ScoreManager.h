@@ -30,9 +30,9 @@ private:
 	// スコアの桁数上限
 	static const int kNumberArray = 4;
 	// 数字用のスプライト
-	std::vector<std::unique_ptr<Sprite>> numbers_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> numbers_;
 	// スコアのスプライト
-	std::unique_ptr<Sprite> scoreSprite_;
+	std::unique_ptr<TYEngine::Sprite> scoreSprite_;
 	// スコア
 	int score_ = 0;
 

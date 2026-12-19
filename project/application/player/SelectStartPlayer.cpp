@@ -1,6 +1,7 @@
 #include "SelectStartPlayer.h"
 #include "PlayerManager.h"
 #include "MathManager.h"
+using namespace TYEngine;
 using namespace MathManager;
 
 void SelectStartPlayer::Initialize(Player* player)

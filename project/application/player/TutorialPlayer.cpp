@@ -5,6 +5,10 @@
 #include "TextureManager.h"
 #include "SoundManager.h"
 
+
+using namespace MathManager;
+using namespace TYEngine;
+
 void TutorialPlayer::Initialize(Player* player)
 {
 	// 引数で受け取ってメンバ変数として記録

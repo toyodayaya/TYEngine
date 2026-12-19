@@ -21,19 +21,19 @@ public:
 	
 	
 	// getter
-	Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
+	MathManager::Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
 
 private:
 	// 敵のポインタ
 	BaseEnemy* enemy_ = nullptr;
 	// ワールドトランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// ワールド行列
-	Matrix4x4 worldMatrix;
+	MathManager::Matrix4x4 worldMatrix;
 
 	
 
 	// 3dオブジェクト
-	Object3d* object3d_;
+	TYEngine::Object3d* object3d_;
 
 };

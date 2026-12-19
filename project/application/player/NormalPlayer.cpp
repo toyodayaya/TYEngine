@@ -1,5 +1,8 @@
 #include "NormalPlayer.h"
 
+using namespace TYEngine;
+using namespace MathManager;
+
 void NormalPlayer::Initialize(Player* player)
 {
 	// 引数で受け取ってメンバ変数として記録

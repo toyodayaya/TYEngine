@@ -6,6 +6,7 @@
 #endif // _DEBUG
 
 #include "MathManager.h"
+using namespace TYEngine;
 using namespace MathManager;
 
 void ChangePostEffectEvent::Initialize(const QuaternionTransform& transform)

@@ -5,7 +5,7 @@ class BaseEvent : public GameObject
 {
 public:
 	// 初期化
-	virtual void Initialize(const QuaternionTransform& transform) = 0;
+	virtual void Initialize(const MathManager::QuaternionTransform& transform) = 0;
 	
 private:
 

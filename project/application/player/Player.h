@@ -18,7 +18,7 @@ class Player : public GameObject
 {
 public:
 	// 初期化
-	void Initialize(const QuaternionTransform& transform, const std::string& filePath, Camera* camera);
+	void Initialize(const MathManager::QuaternionTransform& transform, const std::string& filePath, TYEngine::Camera* camera);
 	// パーティクルの初期化
 	void ParticleInitialize();
 	// 更新
@@ -40,17 +40,17 @@ public:
 	void ChangePlayerState(std::unique_ptr<BasePlayerState> nextState);
 
 	// トランスフォーム初期化処理
-	void InitTransform(QuaternionTransform& transform, Vector3& startPos, Quaternion& startAngle);
+	void InitTransform(MathManager::QuaternionTransform& transform, MathManager::Vector3& startPos, MathManager::Quaternion& startAngle);
 	// 線形補間処理
-	void LinearInterpolation(QuaternionTransform& transform, Vector3& startPos, Quaternion& startAngle,
-		Vector3& targetPos, Quaternion& targetAngle, const std::string& stateName,float& t);
+	void LinearInterpolation(MathManager::QuaternionTransform& transform, MathManager::Vector3& startPos, MathManager::Quaternion& startAngle,
+		MathManager::Vector3& targetPos, MathManager::Quaternion& targetAngle, const std::string& stateName,float& t);
 
 	// 弾の生成処理
 	void CreateBullet();
 	// ビームの生成処理
 	void CreateBeam();
 	// 攻撃の生成処理
-	void CreateAttack(float speed, const Vector3& scale, const std::string& particleName, ParticleEmitter* emitter);
+	void CreateAttack(float speed, const MathManager::Vector3& scale, const std::string& particleName, TYEngine::ParticleEmitter* emitter);
 
 	// 3Dレティクルの更新処理
 	void UpdateReticle();
@@ -73,27 +73,27 @@ public:
 	void HitTimerUpdate();
 
 	// ビームポイントエフェクトを発生させる処理
-	void EmitPointParticle(const Vector3& pos);
+	void EmitPointParticle(const MathManager::Vector3& pos);
 
 	// setter
-	void SetCamera(Camera* camera) { this->camera_ = camera; }
-	void SetWorldMatrix(const Matrix4x4& matrix) { worldMatrix = matrix; }
+	void SetCamera(TYEngine::Camera* camera) { this->camera_ = camera; }
+	void SetWorldMatrix(const MathManager::Matrix4x4& matrix) { worldMatrix = matrix; }
 	void SetHP(float hp);
 	void SetIsHit(bool isHit) { isHit_ = isHit; }
 	void SetBeamPoint(int point);
 	void SetHitDamage(float damage) { hp_ -= damage; }
-	void SetTransform(const QuaternionTransform& transform) { transform_ = transform; }
+	void SetTransform(const MathManager::QuaternionTransform& transform) { transform_ = transform; }
 
 	// getter
-	Object3d* GetObject3d() { return object3d_.get(); }
-	Object3d* GetReticle() { return reticle_.get(); }
-	Camera* GetCamera() { return camera_; }
+	TYEngine::Object3d* GetObject3d() { return object3d_.get(); }
+	TYEngine::Object3d* GetReticle() { return reticle_.get(); }
+	TYEngine::Camera* GetCamera() { return camera_; }
 	BasePlayerState* GetPlayerState() { return state_.get(); }
 	InGameUI* GetInGameUI() { return inGameUI_.get(); }
 	LockOn* GetLockOn() { return lockOn_.get(); }
 	const float GetMaxHP() const { return kMaxHp; }
 	float GetHP() { return hp_; }
-	Vector3 GetReticleWorldTranslate() { return { reticleWorldMatrix.m[3][0], reticleWorldMatrix.m[3][1], reticleWorldMatrix.m[3][2] }; }
+	MathManager::Vector3 GetReticleWorldTranslate() { return { reticleWorldMatrix.m[3][0], reticleWorldMatrix.m[3][1], reticleWorldMatrix.m[3][2] }; }
 	bool IsAvoid() { return isAvoid_; }
 	bool IsHit() { return isHit_; }
 	bool CanFireBeam() { if (currentBeamPoint_ >= kCanFireBeamPoint) { return true; } return false; }
@@ -108,10 +108,10 @@ private:
 	float hp_ = 10.0f;
 
 	// カメラ
-	Camera* camera_ = nullptr;
+	TYEngine::Camera* camera_ = nullptr;
 
 	// 3dオブジェクト
-	std::unique_ptr<Object3d> object3d_;
+	std::unique_ptr<TYEngine::Object3d> object3d_;
 
 	// プレイヤーの状態
 	std::unique_ptr<BasePlayerState> state_;
@@ -120,11 +120,11 @@ private:
 	std::unique_ptr<InGameUI> inGameUI_;
 
 	// 3Dレティクルオブジェクト
-	std::unique_ptr<Object3d> reticle_;
+	std::unique_ptr<TYEngine::Object3d> reticle_;
 	// 3Dレティクルのワールドトランスフォーム
-	QuaternionTransform reticleTransform_;
+	MathManager::QuaternionTransform reticleTransform_;
 	// 自機から3Dレティクルへのオフセット
-	Vector3 reticleOffset_ = { 0.0f,0.0f,10.0f };
+	MathManager::Vector3 reticleOffset_ = { 0.0f,0.0f,10.0f };
 
 	// ロックオンのポインタ
 	std::unique_ptr<LockOn> lockOn_;
@@ -144,12 +144,12 @@ private:
 	const float kMoveLimitX_ = 7.0f;
 	const float kMoveLimitY_ = 4.0f;
 	// 3Dレティクルのワールドトランスフォーム
-	Matrix4x4 reticleWorldMatrix;
+	MathManager::Matrix4x4 reticleWorldMatrix;
 	// 自機から3Dレティクルまでの距離
 	const float kDistance_ = 5.0f;
 	// 自機の傾き
-	Quaternion rotate_ = { 0.0f,0.0f,0.0f,1.0f };
-	Quaternion initRotate_ = { 0.0f,0.0f,0.0f,1.0f };
+	MathManager::Quaternion rotate_ = { 0.0f,0.0f,0.0f,1.0f };
+	MathManager::Quaternion initRotate_ = { 0.0f,0.0f,0.0f,1.0f };
 	float rotateT_ = 0.0f;
 	// 回転角
 	float rollingZ = 0.0f;
@@ -166,8 +166,8 @@ private:
 	const int kMaxBeamPoint = 15;
 	int currentBeamPoint_ = 0;
 
-	Vector3 velocity;
-	Vector3 targetPosition;
+	MathManager::Vector3 velocity;
+	MathManager::Vector3 targetPosition;
 
 	// ビーム発射フラグ
 	bool canFireBeam_ = false;
@@ -180,22 +180,22 @@ private:
 	float avoidSpeed_ = 0.2f;
 
 	// パーティクルエミッターのポインタ
-	std::unique_ptr <ParticleEmitter> emitter;
-	std::unique_ptr <ParticleEmitter> beamEmitter;
-	std::unique_ptr <ParticleEmitter> traceEmitter;
-	std::unique_ptr <ParticleEmitter> flashEmitter;
-	std::unique_ptr <ParticleEmitter> pointEmitter;
+	std::unique_ptr <TYEngine::ParticleEmitter> emitter;
+	std::unique_ptr <TYEngine::ParticleEmitter> beamEmitter;
+	std::unique_ptr <TYEngine::ParticleEmitter> traceEmitter;
+	std::unique_ptr <TYEngine::ParticleEmitter> flashEmitter;
+	std::unique_ptr <TYEngine::ParticleEmitter> pointEmitter;
 	// エミッター初期値
-	ParticleManager::EmitterSphere emitterSphere;
-	ParticleManager::EmitterSphere traceEmitterSphere;
-	ParticleManager::EmitterSphere flashEmitterSphere;
-	ParticleManager::EmitterSphere pointEmitterSphere;
+	TYEngine::ParticleManager::EmitterSphere emitterSphere;
+	TYEngine::ParticleManager::EmitterSphere traceEmitterSphere;
+	TYEngine::ParticleManager::EmitterSphere flashEmitterSphere;
+	TYEngine::ParticleManager::EmitterSphere pointEmitterSphere;
 
 	// パーティクル識別ID
 	uint32_t id_;
 	
 #ifdef _DEBUG
-	std::unique_ptr<DebugDraw> debugDraw;
+	std::unique_ptr<TYEngine::DebugDraw> debugDraw;
 #endif // _DEBUG
 
 };

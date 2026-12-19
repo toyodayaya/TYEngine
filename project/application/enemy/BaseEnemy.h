@@ -6,6 +6,7 @@
 #include "ParticleEmitter.h"
 #include "ParticleManager.h"
 #include "Audio.h"
+#include "MathManager.h"
 
 #ifdef _DEBUG
 #include "DebugDraw.h"
@@ -16,7 +17,7 @@ class BaseEnemy : public GameObject
 {
 public:
 	// 初期化
-	virtual void Initialize(const QuaternionTransform& transform, const std::string& filePath) = 0;
+	virtual void Initialize(const MathManager::QuaternionTransform& transform, const std::string& filePath) = 0;
 	// 次状態予約
 	void ChangeEnemyStateRequest(const std::string& enemyState);
 	// 敵ステートを変更する
@@ -24,7 +25,7 @@ public:
 	// 敵ステートファクトリーのセット
 	void SetEnemyStateFactory(std::unique_ptr<AbstractEnemyStateFactory> enemyStateFactory) { enemyStateFactory_ = std::move(enemyStateFactory); }
 	// getter
-	Object3d* GetObject3d() { return object3d_.get(); }
+	TYEngine::Object3d* GetObject3d() { return object3d_.get(); }
 	bool IsApproach() { return isPlayerApproach_; }
 	bool IsDropout() { return isPlayerDropout_; }
 	std::string GetNextStateName() { return nextStateName_; }
@@ -35,7 +36,7 @@ public:
 	void SetIsApproach(bool isApproach) { isPlayerApproach_ = isApproach; }
 	void SetIsDropout(bool isDropout) { isPlayerDropout_ = isDropout; }
 	void SetNextStateName(const std::string& stateName) { nextStateName_ = stateName; }
-	void SetWorldMatrix(const Matrix4x4& matrix) { worldMatrix = matrix; }
+	void SetWorldMatrix(const MathManager::Matrix4x4& matrix) { worldMatrix = matrix; }
 	void SetMaxHP() { hp_ = kMaxHP; }
 
 	// HP処理
@@ -62,7 +63,7 @@ protected:
 	bool isPlayerDropout_ = false;
 
 	// 3dオブジェクト
-	std::unique_ptr<Object3d> object3d_;
+	std::unique_ptr<TYEngine::Object3d> object3d_;
 
 	// 次敵ステート
 	std::unique_ptr<BaseEnemyState> nextEnemyState_ = nullptr;
@@ -78,13 +79,13 @@ protected:
 	std::string nextStateName_;
 
 	// パーティクルエミッターのポインタ
-	std::unique_ptr <ParticleEmitter> emitter;
+	std::unique_ptr <TYEngine::ParticleEmitter> emitter;
 	// エミッター初期値
-	ParticleManager::EmitterSphere emitterSphere;
+	TYEngine::ParticleManager::EmitterSphere emitterSphere;
 
 
 #ifdef _DEBUG
-	std::unique_ptr<DebugDraw> debugDraw;
+	std::unique_ptr<TYEngine::DebugDraw> debugDraw;
 #endif // _DEBUG
 };
 

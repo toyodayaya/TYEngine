@@ -1,8 +1,11 @@
-﻿#pragma once
-class D3DResourceLeakChecker
+#pragma once
+namespace TYEngine
 {
-public:
-	// デストラクタ
-	~D3DResourceLeakChecker();
-};
+	class D3DResourceLeakChecker
+	{
+	public:
+		// デストラクタ
+		~D3DResourceLeakChecker();
+	};
 
+}

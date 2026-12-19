@@ -14,10 +14,13 @@
 
 #endif // _DEBUG
 
+using namespace TYEngine;
+using namespace MathManager;
+
 void Player::Initialize(const QuaternionTransform& transform, const std::string& filePath, Camera* camera)
 {
 	// オブジェクトの初期化
-	object3d_ = std::make_unique<Object3d>();
+	object3d_ = std::make_unique<TYEngine::Object3d>();
 	object3d_->Initialize();
 	object3d_->SetModel(filePath);
 	object3d_->SetEnvironmentMapTextureFilePath("resources/human/white.png");
@@ -26,7 +29,7 @@ void Player::Initialize(const QuaternionTransform& transform, const std::string&
 	isHit_ = false;
 
 	// 3Dレティクルオブジェクトの初期化
-	reticle_ = std::make_unique<Object3d>();
+	reticle_ = std::make_unique<TYEngine::Object3d>();
 	reticle_->Initialize();
 	reticle_->SetModel(filePath_);
 	reticle_->SetEnvironmentMapTextureFilePath("resources/human/white.png");

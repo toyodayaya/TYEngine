@@ -13,7 +13,7 @@ class ClearSequenceStartEvent : public BaseEvent
 {
 public:
 	// 初期化
-	void Initialize(const QuaternionTransform& transform) override;
+	void Initialize(const MathManager::QuaternionTransform& transform) override;
 	// 終了
 	void Finalize() override;
 	// 更新
@@ -25,21 +25,21 @@ public:
 
 	// setter
 	void SetObjectFilePath(const std::string& filePath) { objectFilePath_ = filePath; }
-	void SetCamera(Camera* camera) { this->camera_ = camera; }
+	void SetCamera(TYEngine::Camera* camera) { this->camera_ = camera; }
 
 
 private:
 	// ステージのミニオブジェクト
-	std::unique_ptr<Object3d> object3d_;
+	std::unique_ptr<TYEngine::Object3d> object3d_;
 	// ミニオブジェクトのファイルパス
 	std::string objectFilePath_;
 
 	// カメラ
-	Camera* camera_ = nullptr;
+	TYEngine::Camera* camera_ = nullptr;
 
 
 #ifdef _DEBUG
-	std::unique_ptr<DebugDraw> debugDraw;
+	std::unique_ptr<TYEngine::DebugDraw> debugDraw;
 #endif // _DEBUG
 
 };

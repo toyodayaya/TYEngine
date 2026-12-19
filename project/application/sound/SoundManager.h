@@ -70,7 +70,7 @@ private:
 	static std::unique_ptr<SoundManager> instance;
 
 	// SEのサウンドデータ
-	std::unordered_map<SoundID, Audio::SoundData> sounds_;
+	std::unordered_map<SoundID, TYEngine::Audio::SoundData> sounds_;
 	
 };
 

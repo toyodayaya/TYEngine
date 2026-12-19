@@ -32,29 +32,29 @@ private:
 	// プレイヤーのポインタ
 	Player* player_ = nullptr;
 	// ワールドトランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// 3dオブジェクト
-	Object3d* object3d_;
+	TYEngine::Object3d* object3d_;
 	// 目標座標
-	Vector3 targetPos_;
+	MathManager::Vector3 targetPos_;
 	// 初期座標
-	Vector3 startPos_;
+	MathManager::Vector3 startPos_;
 	// 線形補間用の変数
 	float t_ = 0.0f;
 	// 目標角度
-	Quaternion targetAngle_;
-	Quaternion targetCameraAngle_ = { 0.0f,10.0f,0.0f,1.0f };
+	MathManager::Quaternion targetAngle_;
+	MathManager::Quaternion targetCameraAngle_ = { 0.0f,10.0f,0.0f,1.0f };
 	// 初期角度
-	Quaternion startAngle_;
-	Quaternion startCameraAngle_;
-	Quaternion cameraAngle_;
-	Quaternion initCameraAngle_;
+	MathManager::Quaternion startAngle_;
+	MathManager::Quaternion startCameraAngle_;
+	MathManager::Quaternion cameraAngle_;
+	MathManager::Quaternion initCameraAngle_;
 	// カメラ移動フラグ
 	bool isMoveCamera_ = false;
 	// カメラシェイク時間
 	float cameraShakeTime_ = 0.0f;
 	// カメラ
-	Camera* camera_ = nullptr;
+	TYEngine::Camera* camera_ = nullptr;
 
 	// 現在のフェーズ
 	Phase phase_ = kCameraShake;

@@ -1,62 +1,64 @@
 #include "SceneManager.h"
 #include <cassert>
-
-std::unique_ptr<SceneManager> SceneManager::instance = nullptr;
-
-SceneManager* SceneManager::GetInstance()
+namespace TYEngine
 {
-	if (instance == nullptr)
+	std::unique_ptr<SceneManager> SceneManager::instance = nullptr;
+
+	SceneManager* SceneManager::GetInstance()
 	{
-		instance = std::make_unique<SceneManager>(ConstructorKey());
-	}
-	return instance.get();
-}
-
-void SceneManager::ChangeScene(const std::string& sceneName)
-{
-	assert(sceneFactory_);
-	assert(nextScene_ == nullptr);
-
-	// 次のシーンを生成
-	nextScene_ = sceneFactory_->CreateScene(sceneName);
-}
-
-void SceneManager::Update()
-{
-	// シーン切り替え
-
-	// 次シーンの予約があったら
-	if (nextScene_)
-	{
-		// 旧シーンを終了する
-		if (scene_)
+		if (instance == nullptr)
 		{
-			scene_->Finalize();
-			scene_.reset();
+			instance = std::make_unique<SceneManager>(ConstructorKey());
+		}
+		return instance.get();
+	}
+
+	void SceneManager::ChangeScene(const std::string& sceneName)
+	{
+		assert(sceneFactory_);
+		assert(nextScene_ == nullptr);
+
+		// 次のシーンを生成
+		nextScene_ = sceneFactory_->CreateScene(sceneName);
+	}
+
+	void SceneManager::Update()
+	{
+		// シーン切り替え
+
+		// 次シーンの予約があったら
+		if (nextScene_)
+		{
+			// 旧シーンを終了する
+			if (scene_)
+			{
+				scene_->Finalize();
+				scene_.reset();
+			}
+
+			// シーンを切り替える
+			scene_ = std::move(nextScene_);
+
+			// 次シーンを初期化する
+			scene_->Initialize();
 		}
 
-		// シーンを切り替える
-		scene_ = std::move(nextScene_);
-
-		// 次シーンを初期化する
-		scene_->Initialize();
+		// 実行中シーンを更新する
+		scene_->Update();
 	}
 
-	// 実行中シーンを更新する
-	scene_->Update();
-}
-
-void SceneManager::Draw()
-{
-	// 実行中シーンを描画する
-	scene_->Draw();
-}
+	void SceneManager::Draw()
+	{
+		// 実行中シーンを描画する
+		scene_->Draw();
+	}
 
 
-void SceneManager::Finalize()
-{
-	// 最後のシーンの終了と解放
-	scene_->Finalize();
-	scene_.reset();
-	instance.reset();
+	void SceneManager::Finalize()
+	{
+		// 最後のシーンの終了と解放
+		scene_->Finalize();
+		scene_.reset();
+		instance.reset();
+	}
 }

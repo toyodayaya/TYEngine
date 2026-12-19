@@ -2,6 +2,7 @@
 #include <memory>
 #include "Sprite.h"
 #include "Object3d.h"
+#include "MathManager.h"
 
 class Player;
 
@@ -15,14 +16,14 @@ public:
 	void Update();
 
 	// キーボード用のUIの更新処理
-	void KeyboardUIUpdate(const AABB& aabb);
+	void KeyboardUIUpdate(const MathManager::AABB& aabb);
 	// ゲームパッド用のUIの更新処理
-	void GamepadUIUpdate(const AABB& aabb);
+	void GamepadUIUpdate(const MathManager::AABB& aabb);
 
 	// ビームUIの処理
-	void BeamUIUpdate(Vector2& pos);
+	void BeamUIUpdate(MathManager::Vector2& pos);
 	// HPUIの処理
-	void HPUIUpdate(const AABB& aabb);
+	void HPUIUpdate(const MathManager::AABB& aabb);
 
 	// キーボード用の操作UIの反応処理
 	void OperationKeyboard();
@@ -30,9 +31,9 @@ public:
 	void OperationGamepad();
 
 	// キーボード用のUI透過処理
-	void OverlapKeyboardUI(const AABB& aabb);
+	void OverlapKeyboardUI(const MathManager::AABB& aabb);
 	// ゲームパッド用のUI透過処理
-	void OverlapGamepadUI(const AABB& aabb);
+	void OverlapGamepadUI(const MathManager::AABB& aabb);
 
 	// 描画
 	void Draw();
@@ -50,25 +51,25 @@ public:
 	void SetMaxBeamPoint(int maxPoint) { maxBeamPoint = maxPoint; }
 	void SetCurrentBeamPoint(int beamPoint) { currentBeamPoint_ = beamPoint; }
 	void SetHpSize(float hp);
-	void SetMoveSpritePos(const Vector2& pos);
-	void SetRollingSpritePos(const Vector2& pos);
-	void SetShotSpritePos(const Vector2& pos);
+	void SetMoveSpritePos(const MathManager::Vector2& pos);
+	void SetRollingSpritePos(const MathManager::Vector2& pos);
+	void SetShotSpritePos(const MathManager::Vector2& pos);
 
 private:
 	// UI
-	std::vector<std::unique_ptr<Sprite>> moveSprite_;
-	std::vector<std::unique_ptr<Sprite>> rollingSprite_;
-	std::vector<std::unique_ptr<Sprite>> shotSprite_;
-	std::vector<std::unique_ptr<Sprite>> movePadSprite_;
-	std::vector<std::unique_ptr<Sprite>> rollingPadSprite_;
-	std::vector<std::unique_ptr<Sprite>> shotPadSprite_;
-	std::vector<std::unique_ptr<Sprite>> hpSprite_;
-	std::unique_ptr<Sprite> beamKey_;
-	std::unique_ptr<Sprite> beamPad_;
-	std::unique_ptr<Sprite> beamBar_;
-	std::vector<std::unique_ptr<Sprite>> beamSprite_;
-	std::unique_ptr<Sprite> poseKey_;
-	std::unique_ptr<Sprite> posePad_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> moveSprite_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> rollingSprite_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> shotSprite_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> movePadSprite_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> rollingPadSprite_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> shotPadSprite_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> hpSprite_;
+	std::unique_ptr<TYEngine::Sprite> beamKey_;
+	std::unique_ptr<TYEngine::Sprite> beamPad_;
+	std::unique_ptr<TYEngine::Sprite> beamBar_;
+	std::vector<std::unique_ptr<TYEngine::Sprite>> beamSprite_;
+	std::unique_ptr<TYEngine::Sprite> poseKey_;
+	std::unique_ptr<TYEngine::Sprite> posePad_;
 
 	// ビーム発射可能ポイント
 	int canFireBeamPoint = 0;
@@ -78,18 +79,18 @@ private:
 	float hp_ = 0;
 
 	// 3dオブジェクト
-	Object3d* object3d_;
+	TYEngine::Object3d* object3d_;
 
 	// プレイヤーのポインタ
 	Player* player_;
 
 	// スプライトサイズ
-	Vector2 size;
+	MathManager::Vector2 size;
 
 	// スプライトを点滅させるタイマー
 	int flashTimer_ = 60;
 
 	// スプライトの初期座標
-	Vector2 initPos_ = { 0.0f,500.0f };
+	MathManager::Vector2 initPos_ = { 0.0f,500.0f };
 };
 

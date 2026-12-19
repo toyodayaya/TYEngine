@@ -15,7 +15,7 @@ class SelectSceneEvent : public BaseEvent
 {
 public:
 	// 初期化
-	void Initialize(const QuaternionTransform& transform) override;
+	void Initialize(const MathManager::QuaternionTransform& transform) override;
 	// 終了
 	void Finalize() override;
 	// 更新
@@ -38,15 +38,15 @@ private:
 	std::string stageName_;
 
 	// ステージ名のスプライト
-	std::unique_ptr<Sprite> stageNameSprite_;
+	std::unique_ptr<TYEngine::Sprite> stageNameSprite_;
 	// ステージのミニオブジェクト
-	std::unique_ptr<Object3d> object3d_;
+	std::unique_ptr<TYEngine::Object3d> object3d_;
 	// ミニオブジェクトのファイルパス
 	std::string objectFilePath_;
 
 
 #ifdef _DEBUG
-	std::unique_ptr<DebugDraw> debugDraw;
+	std::unique_ptr<TYEngine::DebugDraw> debugDraw;
 #endif // _DEBUG
 
 };

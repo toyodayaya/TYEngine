@@ -13,6 +13,9 @@
 
 #endif // _DEBUG
 
+using namespace TYEngine;
+using namespace MathManager;
+
 void Gas::Initialize(GameObject* parent, const QuaternionTransform& transform, const Vector3& velocity, bool isRailCamera, const std::string& objectType)
 {
 	parent_ = parent;

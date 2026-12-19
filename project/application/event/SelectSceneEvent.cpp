@@ -11,6 +11,8 @@
 #endif // _DEBUG
 
 #include "MathManager.h"
+
+using namespace TYEngine;
 using namespace MathManager;
 
 void SelectSceneEvent::Initialize(const QuaternionTransform& transform)
@@ -21,7 +23,7 @@ void SelectSceneEvent::Initialize(const QuaternionTransform& transform)
 	// ステージのミニオブジェクトを読み込む
 	ModelManager::GetInstance()->LoadModel("resources/stages/model", objectFilePath_, Model::AnimationType::kNone);
 	// ステージのミニオブジェクトを初期化
-	object3d_ = std::make_unique<Object3d>();
+	object3d_ = std::make_unique<TYEngine::Object3d>();
 	object3d_->Initialize();
 	object3d_->SetTransform(transform_);
 	object3d_->SetModel(objectFilePath_);

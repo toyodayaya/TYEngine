@@ -8,140 +8,149 @@
 #include "ModelManager.h"
 #include "SoundManager.h"
 
-void TitleScene::Initialize()
+
+using namespace MathManager;
+using namespace TYEngine;
+
+namespace TYEngine
 {
-	// ポストエフェクトを指定
-	RenderTexture::GetInstance()->SetPostEffect(RenderTexture::PostEffect::kDoubleVignetting);
-	RenderTexture::GetInstance()->SetMaxRadius(kMaxRadius_);
-	RenderTexture::GetInstance()->SetIsFadeIn(true);
 
-	// テクスチャデータを読み込む
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/title/titleLogo.png");
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/title/pressSpace.png");
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/title/pressB.png");
+	void TitleScene::Initialize()
+	{
+		// ポストエフェクトを指定
+		RenderTexture::GetInstance()->SetPostEffect(RenderTexture::PostEffect::kDoubleVignetting);
+		RenderTexture::GetInstance()->SetMaxRadius(kMaxRadius_);
+		RenderTexture::GetInstance()->SetIsFadeIn(true);
 
-	// objファイルからモデルを読み込む
-	ModelManager::GetInstance()->LoadModel("resources/model", "box.obj", Model::AnimationType::kNone);
-	ModelManager::GetInstance()->LoadModel("resources/skydome", "skydome.obj", Model::AnimationType::kNone);
-	ModelManager::GetInstance()->LoadModel("resources/object", "tall.obj", Model::AnimationType::kNone);
-	ModelManager::GetInstance()->LoadModel("resources/object", "normal.obj", Model::AnimationType::kNone);
-	ModelManager::GetInstance()->LoadModel("resources/object", "floor.obj", Model::AnimationType::kNone);
+		// テクスチャデータを読み込む
+		TextureManager::GetInstance()->LoadTexture("resources/sprite/title/titleLogo.png");
+		TextureManager::GetInstance()->LoadTexture("resources/sprite/title/pressSpace.png");
+		TextureManager::GetInstance()->LoadTexture("resources/sprite/title/pressB.png");
 
-	// タイトルロゴを初期化
-	titleLogo_ = std::make_unique<Sprite>();
-	titleLogo_->Initialize("resources/sprite/title/titleLogo.png");
-	titleLogo_->SetPosition(Vector2{ 430.0f,80.0f });
+		// objファイルからモデルを読み込む
+		ModelManager::GetInstance()->LoadModel("resources/model", "box.obj", Model::AnimationType::kNone);
+		ModelManager::GetInstance()->LoadModel("resources/skydome", "skydome.obj", Model::AnimationType::kNone);
+		ModelManager::GetInstance()->LoadModel("resources/object", "tall.obj", Model::AnimationType::kNone);
+		ModelManager::GetInstance()->LoadModel("resources/object", "normal.obj", Model::AnimationType::kNone);
+		ModelManager::GetInstance()->LoadModel("resources/object", "floor.obj", Model::AnimationType::kNone);
 
-	pressSpace_ = std::make_unique<Sprite>();
-	pressSpace_->Initialize("resources/sprite/title/pressSpace.png");
-	pressSpace_->SetPosition(Vector2{ 250.0f,550.0f });
+		// タイトルロゴを初期化
+		titleLogo_ = std::make_unique<Sprite>();
+		titleLogo_->Initialize("resources/sprite/title/titleLogo.png");
+		titleLogo_->SetPosition(Vector2{ 430.0f,80.0f });
 
-	pressB_ = std::make_unique<Sprite>();
-	pressB_->Initialize("resources/sprite/title/pressB.png");
-	pressB_->SetPosition(Vector2{ 250.0f,550.0f });
+		pressSpace_ = std::make_unique<Sprite>();
+		pressSpace_->Initialize("resources/sprite/title/pressSpace.png");
+		pressSpace_->SetPosition(Vector2{ 250.0f,550.0f });
 
-	// ステージを読み込む
-	StageManager::GetInstance()->LoadJsonData("resources/stages/json", "title.json");
-	// ステージを設定する
-	stageData_ = StageManager::GetInstance()->FindJsonData("title.json");
-	// ステージを作成する
-	stageData_->CreateStage("title.json");
+		pressB_ = std::make_unique<Sprite>();
+		pressB_->Initialize("resources/sprite/title/pressB.png");
+		pressB_->SetPosition(Vector2{ 250.0f,550.0f });
 
-	// 音声再生
-	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kTitleBgm, true);
-}
+		// ステージを読み込む
+		StageManager::GetInstance()->LoadJsonData("resources/stages/json", "title.json");
+		// ステージを設定する
+		stageData_ = StageManager::GetInstance()->FindJsonData("title.json");
+		// ステージを作成する
+		stageData_->CreateStage("title.json");
 
-void TitleScene::Finalize()
-{
-	// BGMを停止
-	SoundManager::GetInstance()->SoundStop(SoundManager::SoundID::kTitleBgm);
+		// 音声再生
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kTitleBgm, true);
+	}
 
-	// ステージデータをリセット
-	stageData_->ClearStage();
-	stageData_ = nullptr;
-}
+	void TitleScene::Finalize()
+	{
+		// BGMを停止
+		SoundManager::GetInstance()->SoundStop(SoundManager::SoundID::kTitleBgm);
 
-void TitleScene::Update()
-{
+		// ステージデータをリセット
+		stageData_->ClearStage();
+		stageData_ = nullptr;
+	}
+
+	void TitleScene::Update()
+	{
 #ifdef USE_IMGUI
 
-	// 開発用UIの処理
-	ImGui::Begin("TitleScene");
-	ImGui::End();
+		// 開発用UIの処理
+		ImGui::Begin("TitleScene");
+		ImGui::End();
 
 #endif // USE_IMGUI
 
-	// ステージを更新
-	stageData_->Update();
+		// ステージを更新
+		stageData_->Update();
 
-	// フェードイン演出
-	RenderTexture::GetInstance()->SceneChangeEffect();
+		// フェードイン演出
+		RenderTexture::GetInstance()->SceneChangeEffect();
 
-	if (RenderTexture::GetInstance()->GetRadiusData() <= 0.0f)
-	{
-		// シーンを切り替える
-		SceneManager::GetInstance()->ChangeScene("SelectScene");
-		return;
-	}
-
-	// PressSpaceを点滅させる
-	if (isVisible_)
-	{
-		if (alpha_ >= 0.0f)
+		if (RenderTexture::GetInstance()->GetRadiusData() <= 0.0f)
 		{
-			alpha_ -= 0.025f;
+			// シーンを切り替える
+			SceneManager::GetInstance()->ChangeScene("SelectScene");
+			return;
+		}
+
+		// PressSpaceを点滅させる
+		if (isVisible_)
+		{
+			if (alpha_ >= 0.0f)
+			{
+				alpha_ -= 0.025f;
+			}
+			else
+			{
+				isVisible_ = false;
+			}
 		}
 		else
 		{
-			isVisible_ = false;
+			if (alpha_ <= 1.0f)
+			{
+				alpha_ += 0.025f;
+			}
+			else
+			{
+				isVisible_ = true;
+			}
+		}
+
+		pressSpace_->SetAlpha(alpha_);
+		pressB_->SetAlpha(alpha_);
+
+		// スプライトを更新
+		titleLogo_->Update();
+		pressSpace_->Update();
+		pressB_->Update();
+
+		if (Input::GetInstance()->TriggerKey(DIK_SPACE) || Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_B))
+		{
+			// フェードアウトフラグ
+			RenderTexture::GetInstance()->SetIsFadeIn(false);
+			// 音声再生
+			SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kEnter, false);
 		}
 	}
-	else
+
+	void TitleScene::Draw()
 	{
-		if (alpha_ <= 1.0f)
+		// ステージを描画
+		stageData_->Draw();
+
+		// スプライトを描画
+		if (Input::GetInstance()->GetConnectController())
 		{
-			alpha_ += 0.025f;
+			// ゲームパッド用の画像を表示
+			pressB_->Draw();
 		}
 		else
 		{
-			isVisible_ = true;
+			// キーボード用の画像を表示
+			pressSpace_->Draw();
 		}
+
+		// タイトルロゴを描画
+		titleLogo_->Draw();
 	}
 
-	pressSpace_->SetAlpha(alpha_);
-	pressB_->SetAlpha(alpha_);
-
-	// スプライトを更新
-	titleLogo_->Update();
-	pressSpace_->Update();
-	pressB_->Update();
-
-	if (Input::GetInstance()->TriggerKey(DIK_SPACE) || Input::GetInstance()->TriggerGamePadButton(XINPUT_GAMEPAD_B))
-	{
-		// フェードアウトフラグ
-		RenderTexture::GetInstance()->SetIsFadeIn(false);
-		// 音声再生
-		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kEnter, false);
-	}
-}
-
-void TitleScene::Draw()
-{
-	// ステージを描画
-	stageData_->Draw();
-
-	// スプライトを描画
-	if (Input::GetInstance()->GetConnectController())
-	{
-		// ゲームパッド用の画像を表示
-		pressB_->Draw();
-	}
-	else
-	{
-		// キーボード用の画像を表示
-		pressSpace_->Draw();
-	}
-
-	// タイトルロゴを描画
-	titleLogo_->Draw();
 }

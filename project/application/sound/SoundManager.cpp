@@ -1,6 +1,8 @@
 #include "SoundManager.h"
 #include "Audio.h"
 
+using namespace TYEngine;
+
 std::unique_ptr<SoundManager> SoundManager::instance = nullptr;
 
 SoundManager* SoundManager::GetInstance()

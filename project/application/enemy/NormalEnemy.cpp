@@ -7,6 +7,8 @@
 
 #endif // _DEBUG
 
+using namespace TYEngine;
+
 void NormalEnemy::Initialize(BaseEnemy* enemy)
 {
 	// 引数で受け取ってメンバ変数に記録

@@ -1,5 +1,8 @@
 #include "CollisionManager.h"
 
+using namespace MathManager;
+using namespace TYEngine;
+
 std::unique_ptr<CollisionManager> CollisionManager::instance = nullptr;
 
 CollisionManager* CollisionManager::GetInstance()

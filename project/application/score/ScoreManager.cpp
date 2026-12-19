@@ -1,6 +1,7 @@
 #include "ScoreManager.h"
 #include "TextureManager.h"
 #include "MathManager.h"
+using namespace TYEngine;
 using namespace MathManager;
 
 std::unique_ptr<ScoreManager> ScoreManager::instance = nullptr;

@@ -3,6 +3,9 @@
 #include "TextureManager.h"
 #include "EnemyManager.h"
 
+using namespace TYEngine;
+using namespace MathManager;
+
 void LockOn::Initialize()
 {
 	// 3Dレティクルスプライトの初期化
@@ -47,7 +50,7 @@ void LockOn::Draw()
 	}
 }
 
-void LockOn::LockOnTarget(Object3d* reticle)
+void LockOn::LockOnTarget(TYEngine::Object3d* reticle)
 {
 	// レティクルの座標をスクリーン座標に変換
 	Vector3 translate = Project(Vector3{ 0.0f,0.0f,0.0f }, 0.0f, 0.0f, 1280.0f, 720.0f, reticle->GetWorldViewProjection());

@@ -2,6 +2,9 @@
 #include <cassert>
 #include "NormalPlayer.h"
 
+using namespace TYEngine;
+using namespace MathManager;
+
 std::unique_ptr<PlayerManager> PlayerManager::instance = nullptr;
 
 PlayerManager* PlayerManager::GetInstance()

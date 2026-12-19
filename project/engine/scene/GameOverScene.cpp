@@ -6,74 +6,81 @@
 #include "StageManager.h"
 #include "SoundManager.h"
 
-void GameOverScene::Initialize()
+using namespace MathManager;
+
+namespace TYEngine
 {
-	// フェードインフラグを立てる
-	RenderTexture::GetInstance()->SetIsFadeIn(true);
 
-	// テクスチャデータを読み込む
-	TextureManager::GetInstance()->LoadTexture("resources/human/white.png");
-	TextureManager::GetInstance()->LoadTexture("resources/sprite/gameover/gameover.png");
+	void GameOverScene::Initialize()
+	{
+		// フェードインフラグを立てる
+		RenderTexture::GetInstance()->SetIsFadeIn(true);
 
-	// ゲームオーバー時ロゴを初期化
-	gameOver_ = std::make_unique<Sprite>();
-	gameOver_->Initialize("resources/sprite/gameover/gameover.png");
-	gameOver_->SetPosition(Vector2{ 230.0f,80.0f });
+		// テクスチャデータを読み込む
+		TextureManager::GetInstance()->LoadTexture("resources/human/white.png");
+		TextureManager::GetInstance()->LoadTexture("resources/sprite/gameover/gameover.png");
 
-	// ステージを読み込む
-	StageManager::GetInstance()->LoadJsonData("resources/stages/json", "gameover.json");
-	// ステージを設定する
-	stageData_ = StageManager::GetInstance()->FindJsonData("gameover.json");
-	// ステージを作成する
-	stageData_->CreateStage("gameover.json");
+		// ゲームオーバー時ロゴを初期化
+		gameOver_ = std::make_unique<Sprite>();
+		gameOver_->Initialize("resources/sprite/gameover/gameover.png");
+		gameOver_->SetPosition(Vector2{ 230.0f,80.0f });
 
-	// 次のステージを設定
-	SelectSceneUI::GetInstance()->SetNextScene();
+		// ステージを読み込む
+		StageManager::GetInstance()->LoadJsonData("resources/stages/json", "gameover.json");
+		// ステージを設定する
+		stageData_ = StageManager::GetInstance()->FindJsonData("gameover.json");
+		// ステージを作成する
+		stageData_->CreateStage("gameover.json");
 
-	// 音声再生
-	SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kGameoverBgm, true);
-}
+		// 次のステージを設定
+		SelectSceneUI::GetInstance()->SetNextScene();
 
-void GameOverScene::Finalize()
-{
-	// BGMを停止する
-	SoundManager::GetInstance()->SoundStop(SoundManager::SoundID::kGameoverBgm);
+		// 音声再生
+		SoundManager::GetInstance()->SoundPlay(SoundManager::SoundID::kGameoverBgm, true);
+	}
 
-	// ステージデータをリセット
-	stageData_->ClearStage();
-	stageData_ = nullptr;
+	void GameOverScene::Finalize()
+	{
+		// BGMを停止する
+		SoundManager::GetInstance()->SoundStop(SoundManager::SoundID::kGameoverBgm);
 
-}
+		// ステージデータをリセット
+		stageData_->ClearStage();
+		stageData_ = nullptr;
 
-void GameOverScene::Update()
-{
+	}
+
+	void GameOverScene::Update()
+	{
 #ifdef USE_IMGUI
 
-	// 開発用UIの処理
-	ImGui::Begin("GameOverScene");
-	ImGui::End();
+		// 開発用UIの処理
+		ImGui::Begin("GameOverScene");
+		ImGui::End();
 
 #endif // USE_IMGUI
 
-	// ステージを更新
-	stageData_->Update();
+		// ステージを更新
+		stageData_->Update();
 
-	// スプライトの更新
-	gameOver_->Update();
+		// スプライトの更新
+		gameOver_->Update();
 
-	// ステージ選択用のUIを更新する
-	SelectSceneUI::GetInstance()->Update();
-}
+		// ステージ選択用のUIを更新する
+		SelectSceneUI::GetInstance()->Update();
+	}
 
-void GameOverScene::Draw()
-{
-	// ステージを描画
-	stageData_->Draw();
+	void GameOverScene::Draw()
+	{
+		// ステージを描画
+		stageData_->Draw();
 
-	// スプライトの描画
-	gameOver_->Draw();
+		// スプライトの描画
+		gameOver_->Draw();
 
-	// ステージ選択用のUIを描画する
-	SelectSceneUI::GetInstance()->Draw();
+		// ステージ選択用のUIを描画する
+		SelectSceneUI::GetInstance()->Draw();
+
+	}
 
 }

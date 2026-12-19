@@ -2,7 +2,6 @@
 #include <memory>
 #include "StageData.h"
 #include "MathManager.h"
-using namespace MathManager;
 
 class CollisionManager
 {
@@ -32,19 +31,19 @@ private:
 	static std::unique_ptr<CollisionManager> instance;
 
 	// 全てのコライダーを記録する変数
-	std::vector<StageData::ColliderSpawnData> colliders_;
+	std::vector<TYEngine::StageData::ColliderSpawnData> colliders_;
 
 public:
 	// 当たり判定の関数
-	bool IsCollision(const AABB& aabb, const AABB& aabbHit);
+	bool IsCollision(const MathManager::AABB& aabb, const MathManager::AABB& aabbHit);
 	// 矩形の当たり判定の関数
-	bool IsCollision2D(const AABB& aabb, const AABB& aabbHit);
+	bool IsCollision2D(const MathManager::AABB& aabb, const MathManager::AABB& aabbHit);
 	// getter
-	AABB MakeAABB(const Vector3& translate,const Vector3& size);
-	AABB MakeAABB2D(const Vector2& translate, const Vector2& size);
-	const std::vector<StageData::ColliderSpawnData>& GetColliders() const { return colliders_; }
+	MathManager::AABB MakeAABB(const MathManager::Vector3& translate,const MathManager::Vector3& size);
+	MathManager::AABB MakeAABB2D(const MathManager::Vector2& translate, const MathManager::Vector2& size);
+	const std::vector<TYEngine::StageData::ColliderSpawnData>& GetColliders() const { return colliders_; }
 	// setter
-	void SetColliders(const StageData::ColliderSpawnData& collider) { colliders_.push_back(collider); }
+	void SetColliders(const TYEngine::StageData::ColliderSpawnData& collider) { colliders_.push_back(collider); }
 	// インスタンス
 	static CollisionManager* GetInstance();
 	// 終了

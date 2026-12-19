@@ -26,7 +26,7 @@ public:
 	void Rush();
 	
 	// getter
-	Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
+	MathManager::Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
 
 private:
 	// 敵の状態フェーズ
@@ -42,24 +42,24 @@ private:
 	// 敵のポインタ
 	BaseEnemy* enemy_ = nullptr;
 	// ワールドトランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// ワールド行列
-	Matrix4x4 worldMatrix;
+	MathManager::Matrix4x4 worldMatrix;
 
 	// 3dオブジェクト
-	Object3d* object3d_;
+	TYEngine::Object3d* object3d_;
 
 	// 待機時間
 	float waitTime_ = 0.8f;
 
 	// 移動速度
-	Vector3 velocity_ = { 0.0f,0.0f,0.0f };
+	MathManager::Vector3 velocity_ = { 0.0f,0.0f,0.0f };
 	const float kRushSpeed_ = 0.5f;
 
 	// パーティクルエミッターのポインタ
-	std::unique_ptr <ParticleEmitter> traceEmitter;
+	std::unique_ptr <TYEngine::ParticleEmitter> traceEmitter;
 	// エミッター初期値
-	ParticleManager::EmitterSphere traceEmitterSphere;
+	TYEngine::ParticleManager::EmitterSphere traceEmitterSphere;
 
 	// パーティクルid
 	uint32_t particleId_;

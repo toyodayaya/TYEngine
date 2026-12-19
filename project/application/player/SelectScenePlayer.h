@@ -20,7 +20,7 @@ public:
 	// 衝突応答
 	void OnCollision(const std::string& hitObjectType) override;
 	// getter
-	Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
+	MathManager::Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
 
 private:
 	// プレイヤーの向きを管理する状態
@@ -38,18 +38,18 @@ private:
 	// プレイヤーのポインタ
 	Player* player_ = nullptr;
 	// ワールドトランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// ワールド行列
-	Matrix4x4 worldMatrix;
+	MathManager::Matrix4x4 worldMatrix;
 
 	// カメラから自機へのオフセット
-	Vector3 playerOffset_ = { 0.0f,0.0f,15.0f };
+	MathManager::Vector3 playerOffset_ = { 0.0f,0.0f,15.0f };
 
 	// カメラ
-	Camera* camera_ = nullptr;
+	TYEngine::Camera* camera_ = nullptr;
 
 	// 3dオブジェクト
-	Object3d* object3d_;
+	TYEngine::Object3d* object3d_;
 
 	// 当たり判定フラグ
 	bool isHit_;
@@ -59,7 +59,7 @@ private:
 	// tの増加量
 	float increaseT_ = 0.0f;
 	// 角度
-	Quaternion targetAngle_;
-	Quaternion startAngle_;
-	Quaternion angle_;
+	MathManager::Quaternion targetAngle_;
+	MathManager::Quaternion startAngle_;
+	MathManager::Quaternion angle_;
 };

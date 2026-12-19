@@ -1,6 +1,7 @@
 #include "ClearStartPlayer.h"
 #include "PlayerManager.h"
 #include "MathManager.h"
+using namespace TYEngine;
 using namespace MathManager;
 
 void ClearStartPlayer::Initialize(Player* player)

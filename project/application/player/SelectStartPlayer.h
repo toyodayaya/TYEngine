@@ -23,18 +23,18 @@ private:
 	// プレイヤーのポインタ
 	Player* player_ = nullptr;
 	// ワールドトランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// 3dオブジェクト
-	Object3d* object3d_;
+	TYEngine::Object3d* object3d_;
 	// 目標座標
-	Vector3 targetPos_ = { 0.0f,0.0f,0.0f };
+	MathManager::Vector3 targetPos_ = { 0.0f,0.0f,0.0f };
 	// 初期座標
-	Vector3 startPos_;
+	MathManager::Vector3 startPos_;
 	// 線形補間用の変数
 	float t_ = 0.0f;
 	// 目標角度
-	Quaternion targetAngle_ = { 0.0f,0.7f,0.0f,0.7f };
+	MathManager::Quaternion targetAngle_ = { 0.0f,0.7f,0.0f,0.7f };
 	// 初期角度
-	Quaternion startAngle_;
+	MathManager::Quaternion startAngle_;
 };
 

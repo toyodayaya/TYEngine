@@ -8,104 +8,107 @@
 #include <unordered_map>
 #include <memory>
 
-class Audio final
+namespace TYEngine
 {
-public:
-	// コンストラクタに渡すための鍵
-	class ConstructorKey
+	class Audio final
 	{
+	public:
+		// コンストラクタに渡すための鍵
+		class ConstructorKey
+		{
+		private:
+			ConstructorKey() = default;
+			friend class Audio;
+		};
+
+		// PassKeyを受け取るコンストラクタ
+		explicit Audio(ConstructorKey) {}
+
 	private:
-		ConstructorKey() = default;
-		friend class Audio;
+		// デストラクタ
+		~Audio() = default;
+		// コピーコンストラクタを無効化
+		Audio(const Audio&) = delete;
+		// コピー代入演算子を無効化
+		Audio& operator=(const Audio&) = delete;
+
+	public:
+		struct SoundData
+		{
+			// 波形フォーマット
+			WAVEFORMATEX wfex;
+			// バッファ
+			std::vector<BYTE> buffer;
+		};
+
+	private:
+		// チャンクヘッダ
+		struct ChunkHeader
+		{
+			char id[4];
+			int32_t size;
+		};
+
+		// RIFFヘッダチャンク
+		struct RiffHeader
+		{
+			ChunkHeader chunk;
+			char type[4];
+		};
+
+		// FMTチャンク
+		struct FormatChunk
+		{
+			ChunkHeader chunk;
+			WAVEFORMATEX fmt;
+		};
+
+
+
+	public:
+		// 初期化
+		void Initialize();
+
+		// 終了
+		void Finalize();
+
+		// 音声データ読み込み関数
+		SoundData SoundLoadFile(const std::string& filename);
+
+		// 音声データの解放関数
+		void SoundUnload(SoundData* soundData);
+
+		// 音声データの再生関数
+		void SoundPlayWave(SoundData& soundData, bool isLoop);
+
+		// 音声データの停止関数
+		void SoundStopWave(SoundData& soundData);
+		// 全ての音声データの停止関数
+		void SoundStopAll();
+
+		// getter
+		Microsoft::WRL::ComPtr<IXAudio2> GetXAudio2() const { return xAudio2; }
+
+
+		// インスタンス
+		static Audio* GetInstance();
+
+	private:
+
+		//　音声データ用の変数宣言
+		Microsoft::WRL::ComPtr<IXAudio2> xAudio2;
+		IXAudio2MasteringVoice* masterVoice;
+		std::unordered_map<IXAudio2SourceVoice*, SoundData*> activeVoices;
+
+		// シングルトンインスタンス
+		friend std::default_delete<Audio>;
+		static std::unique_ptr<Audio> instance;
+
+		// 再生サウンドの無効ハンドル
+		const uint32_t kInvaildSoundHandle = 0;
+
+		// 再生サウンドを識別するID
+		uint32_t currentSoundHandle = kInvaildSoundHandle;
 	};
 
-	// PassKeyを受け取るコンストラクタ
-	explicit Audio(ConstructorKey) {}
-
-private:
-	// デストラクタ
-	~Audio() = default;
-	// コピーコンストラクタを無効化
-	Audio(const Audio&) = delete;
-	// コピー代入演算子を無効化
-	Audio& operator=(const Audio&) = delete;
-	
-public:
-	struct SoundData
-	{
-		// 波形フォーマット
-		WAVEFORMATEX wfex;
-		// バッファ
-		std::vector<BYTE> buffer;
-	};
-
-private:
-	// チャンクヘッダ
-	struct ChunkHeader
-	{
-		char id[4];
-		int32_t size;
-	};
-
-	// RIFFヘッダチャンク
-	struct RiffHeader
-	{
-		ChunkHeader chunk;
-		char type[4];
-	};
-
-	// FMTチャンク
-	struct FormatChunk
-	{
-		ChunkHeader chunk;
-		WAVEFORMATEX fmt;
-	};
-
-
-	
-public:
-	// 初期化
-	void Initialize();
-
-	// 終了
-	void Finalize();
-
-	// 音声データ読み込み関数
-	SoundData SoundLoadFile(const std::string& filename);
-
-	// 音声データの解放関数
-	void SoundUnload(SoundData* soundData);
-
-	// 音声データの再生関数
-	void SoundPlayWave(SoundData& soundData, bool isLoop);
-
-	// 音声データの停止関数
-	void SoundStopWave(SoundData& soundData);
-	// 全ての音声データの停止関数
-	void SoundStopAll();
-
-	// getter
-	Microsoft::WRL::ComPtr<IXAudio2> GetXAudio2() const { return xAudio2; }
-
-
-	// インスタンス
-	static Audio* GetInstance();
-
-private:
-	
-	//　音声データ用の変数宣言
-	Microsoft::WRL::ComPtr<IXAudio2> xAudio2;
-	IXAudio2MasteringVoice* masterVoice;
-	std::unordered_map<IXAudio2SourceVoice*,SoundData*> activeVoices;
-
-	// シングルトンインスタンス
-	friend std::default_delete<Audio>;
-	static std::unique_ptr<Audio> instance;
-
-	// 再生サウンドの無効ハンドル
-	const uint32_t kInvaildSoundHandle = 0;
-
-	// 再生サウンドを識別するID
-	uint32_t currentSoundHandle = kInvaildSoundHandle;
-};
-
+}

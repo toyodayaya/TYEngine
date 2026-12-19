@@ -5,31 +5,36 @@
 #include "GameOverScene.h"
 #include "SelectScene.h"
 
-std::unique_ptr<BaseScene> SceneFactory::CreateScene(const std::string& sceneName)
+namespace TYEngine
 {
-    // 次のシーンを生成
-	std::unique_ptr<BaseScene> nextScene;
 
-	if(sceneName == "TitleScene")
+	std::unique_ptr<BaseScene> SceneFactory::CreateScene(const std::string& sceneName)
 	{
-		nextScene = std::make_unique<TitleScene>();
-	}
-	else if(sceneName == "GamePlayScene")
-	{
-		nextScene = std::make_unique<GamePlayScene>();
-	}
-	else if (sceneName == "ResultScene")
-	{
-		nextScene = std::make_unique<ResultScene>();
-	}
-	else if (sceneName == "GameOverScene")
-	{
-		nextScene = std::make_unique<GameOverScene>();
-	}
-	else if (sceneName == "SelectScene")
-	{
-		nextScene = std::make_unique<SelectScene>();
+		// 次のシーンを生成
+		std::unique_ptr<BaseScene> nextScene;
+
+		if (sceneName == "TitleScene")
+		{
+			nextScene = std::make_unique<TitleScene>();
+		}
+		else if (sceneName == "GamePlayScene")
+		{
+			nextScene = std::make_unique<GamePlayScene>();
+		}
+		else if (sceneName == "ResultScene")
+		{
+			nextScene = std::make_unique<ResultScene>();
+		}
+		else if (sceneName == "GameOverScene")
+		{
+			nextScene = std::make_unique<GameOverScene>();
+		}
+		else if (sceneName == "SelectScene")
+		{
+			nextScene = std::make_unique<SelectScene>();
+		}
+
+		return nextScene;
 	}
 
-	return nextScene;
 }

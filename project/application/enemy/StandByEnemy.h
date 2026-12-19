@@ -29,27 +29,27 @@ public:
 	void EmitParticle();
 
 	// getter
-	Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
+	MathManager::Vector3 GetWorldTranslate() { return { worldMatrix.m[3][0], worldMatrix.m[3][1], worldMatrix.m[3][2] }; }
 	
 private:
 	// 敵のポインタ
 	BaseEnemy* enemy_ = nullptr;
 	// ワールドトランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// ワールド行列
-	Matrix4x4 worldMatrix;
+	MathManager::Matrix4x4 worldMatrix;
 
 	// アルファ値加算タイマー
 	float alphaTimer_ = 0.0f;
 
 	
 	// 3dオブジェクト
-	Object3d* object3d_;
+	TYEngine::Object3d* object3d_;
 
 	// パーティクルエミッターのポインタ
-	std::unique_ptr <ParticleEmitter> emitter;
+	std::unique_ptr <TYEngine::ParticleEmitter> emitter;
 	// エミッター初期値
-	ParticleManager::EmitterSphere emitterSphere;
+	TYEngine::ParticleManager::EmitterSphere emitterSphere;
 	// パーティクルid
 	uint32_t particleId_;
 	std::string emitterName;

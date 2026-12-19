@@ -490,7 +490,7 @@ namespace MathManager
 
 	}
 
-	Vector3 CatmullRomPosition(const std::vector<Vector3>& points, float t,bool isLoop)
+	Vector3 CatmullRomPosition(const std::vector<Vector3>& points, float t, bool isLoop)
 	{
 		// 制御点が足りない場合は停止
 		assert(points.size() >= 4 && "制御点は4点以上必要です");
@@ -520,7 +520,7 @@ namespace MathManager
 				// 最後の区間の終点にする
 				t_2 = 1.0f;
 			}
-			
+
 		}
 
 		// 範囲内に収める
@@ -594,7 +594,7 @@ namespace MathManager
 		return Vector3(result.x, result.y, result.z);
 	}
 
-	Vector3 Project(const Vector3& worldPos, float viewportX, float viewportY, 
+	Vector3 Project(const Vector3& worldPos, float viewportX, float viewportY,
 		float viewportWidth, float viewportHeight, const Matrix4x4& viewProjection)
 	{
 		Vector3 ret;
@@ -615,7 +615,7 @@ namespace MathManager
 	float Distance(const Vector2& v1, const Vector2& v2)
 	{
 		float ret;
-		
+
 		float targetX = v1.x - v2.x;
 		float targetY = v1.y - v2.y;
 		ret = sqrtf(targetX * targetX + targetY * targetY);

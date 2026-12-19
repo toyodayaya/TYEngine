@@ -2,6 +2,8 @@
 #include "ClearPlayer.h"
 #include <cmath>
 
+using namespace TYEngine;
+
 void ClearPlayer::Initialize(Player* player)
 {
 	// 引数で受け取ってメンバ変数に記録

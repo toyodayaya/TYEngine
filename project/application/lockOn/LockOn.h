@@ -17,7 +17,7 @@ public:
 	void Finalize();
 
 	// ターゲット算出
-	void LockOnTarget(Object3d* reticle);
+	void LockOnTarget(TYEngine::Object3d* reticle);
 
 	// getter
 	BaseEnemy* GetTarget() const { return target_; }
@@ -29,10 +29,10 @@ private:
 	std::string spriteFilePath_ = "resources/UI/inGame/lockOn.png";
 	// 弾の速度
 	// 3Dレティクル用のスプライト
-	std::unique_ptr<Sprite> reticleSprite_;
-	std::unique_ptr<Sprite> notLockOnSprite_;
+	std::unique_ptr<TYEngine::Sprite> reticleSprite_;
+	std::unique_ptr<TYEngine::Sprite> notLockOnSprite_;
 	// スプライトの座標
-	Vector2 spriteTranslate_;
+	MathManager::Vector2 spriteTranslate_;
 	// ロックオン距離の限界値
 	const float kDistanceLockOn = 50.0f;
 	// ロックオン対象リスト

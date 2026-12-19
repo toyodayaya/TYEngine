@@ -2,13 +2,12 @@
 #include <memory>
 #include "Object3d.h"
 #include "MathManager.h"
-using namespace MathManager;
 
 class Skydome
 {
 public:
 	// 初期化
-	void Initialize(const QuaternionTransform& transform, const std::string& textureFilePath);
+	void Initialize(const MathManager::QuaternionTransform& transform, const std::string& textureFilePath);
 	// 更新
 	void Update();
 	// 描画
@@ -18,8 +17,8 @@ public:
 
 private:
 	// 3Dオブジェクト
-	std::unique_ptr<Object3d> object3d_;
+	std::unique_ptr<TYEngine::Object3d> object3d_;
 	// トランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 };
 

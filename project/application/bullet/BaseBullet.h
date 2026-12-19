@@ -9,7 +9,8 @@ class BaseBullet : public GameObject
 {
 public:
 	// 初期化
-	virtual void Initialize(GameObject* parent, const QuaternionTransform& transform, const Vector3& velocity, bool isRailCamera, const std::string& objectType) = 0;
+	virtual void Initialize(GameObject* parent, const MathManager::QuaternionTransform& transform, const MathManager::Vector3& velocity, 
+		bool isRailCamera, const std::string& objectType) = 0;
 	// getter
  	uint32_t GetID() const { return id_; }
 	bool IsParentDead() { return parent_->IsDead(); }
@@ -20,7 +21,7 @@ public:
 protected:
 	
 	// 移動速度
-	Vector3 velocity_;
+	MathManager::Vector3 velocity_;
 	// 生存時間
 	float currentTime_ = 0;
 	const float kLifeTime_ = 1;
@@ -35,7 +36,7 @@ protected:
 	GameObject* parent_ = nullptr;
 	
 #ifdef _DEBUG
-	std::unique_ptr<DebugDraw> debugDraw;
+	std::unique_ptr<TYEngine::DebugDraw> debugDraw;
 #endif // _DEBUG
 
 };

@@ -6,6 +6,7 @@
 #include "DebugDrawCommon.h"
 #endif // _DEBUG
 #include "MathManager.h"
+using namespace TYEngine;
 using namespace MathManager;
 
 void RailCameraController::Initialize(const QuaternionTransform& transform,bool isLoop)

@@ -3,61 +3,60 @@
 #include <vector>
 #include <random>
 
-// 構造体の宣言
-struct Vector2
-{
-	float x, y;
-};
-
-struct Vector3
-{
-	float x, y, z;
-};
-
-struct Vector4
-{
-	float x, y, z, w;
-};
-
-struct Matrix3x3
-{
-	float m[3][3];
-};
-
-struct Matrix4x4
-{
-	float m[4][4];
-};
-
-struct Quaternion
-{
-	float x, y, z, w;
-};
-
-struct EulerTransform
-{
-	Vector3 scale;
-	Vector3 rotate;
-	Vector3 translate;
-};
-
-struct QuaternionTransform
-{
-	Vector3 scale;
-	Quaternion rotate;
-	Vector3 translate;
-};
-
-struct AABB
-{
-	Vector3 min;
-	Vector3 max;
-};
-
-
-
 namespace MathManager
 {
+
+	// 構造体の宣言
+	struct Vector2
+	{
+		float x, y;
+	};
+
+	struct Vector3
+	{
+		float x, y, z;
+	};
+
+	struct Vector4
+	{
+		float x, y, z, w;
+	};
+
+	struct Matrix3x3
+	{
+		float m[3][3];
+	};
+
+	struct Matrix4x4
+	{
+		float m[4][4];
+	};
+
+	struct Quaternion
+	{
+		float x, y, z, w;
+	};
+
+	struct EulerTransform
+	{
+		Vector3 scale;
+		Vector3 rotate;
+		Vector3 translate;
+	};
+
+	struct QuaternionTransform
+	{
+		Vector3 scale;
+		Quaternion rotate;
+		Vector3 translate;
+	};
+
+	struct AABB
+	{
+		Vector3 min;
+		Vector3 max;
+	};
+
 	// 単位行列の作成
 	Matrix4x4 MakeIdentity4x4();
 
@@ -105,7 +104,7 @@ namespace MathManager
 
 	// Quaternionの掛け算
 	Quaternion QuaternionMultiply(const Quaternion& q1, const Quaternion& q2);
-	
+
 	// Vector3の足し算
 	Vector3 Vector3Add(const Vector3& v1, const Vector3& v2);
 
@@ -145,7 +144,7 @@ namespace MathManager
 	// catmull-rom補間関数
 	Vector3 CatmullRomInterpolation(const Vector3& p0, const Vector3& p1, const Vector3& p2, const Vector3& p3, float t);
 	// catmull-rom曲線での座標計算
-	Vector3 CatmullRomPosition(const std::vector<Vector3>& points, float t,bool isLoop);
+	Vector3 CatmullRomPosition(const std::vector<Vector3>& points, float t, bool isLoop);
 
 	// ベクトル変換
 	Vector3 TransformNormal(const Vector3& v, const Matrix4x4& m);
@@ -155,11 +154,11 @@ namespace MathManager
 	Vector3 RotateVector(const Vector3& v, const Quaternion& q);
 
 	// ワールドスクリーン変換関数
-	Vector3 Project(const Vector3& worldPos, float viewportX, float viewportY, 
+	Vector3 Project(const Vector3& worldPos, float viewportX, float viewportY,
 		float viewportWidth, float viewportHeight, const Matrix4x4& viewProjection);
 
 	// スクリーン座標同士の距離を算出
-	float Distance(const Vector2& v1,const Vector2& v2);
+	float Distance(const Vector2& v1, const Vector2& v2);
 
 	// 任意軸回転を表すQuatenionの生成関数
 	Quaternion MakeRotateAxisAngleQuaternion(const Vector3& axis, float angle);
@@ -169,3 +168,4 @@ namespace MathManager
 	// 乱数生成器の初期化
 	extern std::mt19937 randomEngine;
 }
+

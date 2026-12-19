@@ -6,6 +6,9 @@
 #include "Input.h"
 #include "SoundManager.h"
 
+using namespace TYEngine;
+using namespace MathManager;
+
 std::unique_ptr<SelectSceneUI> SelectSceneUI::instance = nullptr;
 
 SelectSceneUI* SelectSceneUI::GetInstance()

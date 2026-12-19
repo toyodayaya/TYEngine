@@ -6,7 +6,6 @@
 #include "Object3d.h"
 #include "Player.h"
 #include "MathManager.h"
-using namespace MathManager;
 
 class PlayerManager
 {
@@ -35,7 +34,8 @@ private:
 
 public:
 	// 初期化
-	void Initialize(const QuaternionTransform& transform, const std::string& filePath, Camera* camera);
+	void Initialize(const MathManager::QuaternionTransform& transform, const std::string& filePath, 
+		TYEngine::Camera* camera);
 	// 次状態予約
 	void ChangePlayerStateRequest(const std::string& playerState);
 	// 更新
@@ -54,11 +54,11 @@ public:
 	// getter
 	const std::unique_ptr<Player>& GetPlayer()  { return player_; }
 	const std::string& GetPlayerState() { return playerStateName_; }
-	Vector3 GetPlayerTranslate() { return player_->GetWorldTranslate(); }
+	MathManager::Vector3 GetPlayerTranslate() { return player_->GetWorldTranslate(); }
 	bool IsHit() { return player_->IsHit(); }
 	// setter
 	void SetBeamPoint(int point);
-	void SetParticlePoint(const Vector3& pos);
+	void SetParticlePoint(const MathManager::Vector3& pos);
 	void SetPlayerHP(float damage);
 	void SetIsHit(bool isHit) { player_->SetIsHit(isHit); }
 

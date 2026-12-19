@@ -9,6 +9,9 @@
 
 #endif // _DEBUG
 
+using namespace TYEngine;
+using namespace MathManager;
+
 void ExplosionEnemy::Initialize(BaseEnemy* enemy)
 {
 	// 引数で受け取ってメンバ変数に記録

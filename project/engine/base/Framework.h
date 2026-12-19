@@ -43,46 +43,48 @@
 #include "AnimationCommon.h"
 #include "StageManager.h"
 #include "EventManager.h"
-
-class Framework
+namespace TYEngine
 {
-public:
-	// 初期化
-	virtual void Initialize();
-	// 更新
-	virtual void Update();
-	// 描画
-	virtual void Draw() = 0;
-	// 終了
-	virtual void Finalize();
-	// 終了リクエストの確認
-	virtual bool IsEndRequest() const { return isEndRequest; }
-	// 仮想デストラクタ
-	virtual ~Framework() = default;
-	// 実行
-	void Run();
-	// CrashHandlerの登録
-	static LONG WINAPI ExportDump(EXCEPTION_POINTERS* exception);
+	class Framework
+	{
+	public:
+		// 初期化
+		virtual void Initialize();
+		// 更新
+		virtual void Update();
+		// 描画
+		virtual void Draw() = 0;
+		// 終了
+		virtual void Finalize();
+		// 終了リクエストの確認
+		virtual bool IsEndRequest() const { return isEndRequest; }
+		// 仮想デストラクタ
+		virtual ~Framework() = default;
+		// 実行
+		void Run();
+		// CrashHandlerの登録
+		static LONG WINAPI ExportDump(EXCEPTION_POINTERS* exception);
 
-protected:
-	// リークチェック用のインスタンス
-	D3DResourceLeakChecker leakCheck;
-	// WinAPIのポインタ
-	std::unique_ptr<WinAPIManager> winAPIManager;
-	// DirectX基盤のポインタ
-	std::unique_ptr <DirectXBasis> dxBasis;
-	// SRVマネージャーのポインタ
-	SrvManager* srvManager = nullptr;
-	// カメラのポインタ
-	std::unique_ptr <Camera> camera = nullptr;
-	
-	// Fenceのsignalを待つためのイベント
-	HANDLE fenceEvent = nullptr;
+	protected:
+		// リークチェック用のインスタンス
+		D3DResourceLeakChecker leakCheck;
+		// WinAPIのポインタ
+		std::unique_ptr<WinAPIManager> winAPIManager;
+		// DirectX基盤のポインタ
+		std::unique_ptr <DirectXBasis> dxBasis;
+		// SRVマネージャーのポインタ
+		SrvManager* srvManager = nullptr;
+		// カメラのポインタ
+		std::unique_ptr <Camera> camera = nullptr;
 
-	// 終了リクエストフラグ
-	bool isEndRequest = false;
+		// Fenceのsignalを待つためのイベント
+		HANDLE fenceEvent = nullptr;
 
-	// シーンファクトリー
-	AbstractSceneFactory* sceneFactory = nullptr;
-};
+		// 終了リクエストフラグ
+		bool isEndRequest = false;
 
+		// シーンファクトリー
+		AbstractSceneFactory* sceneFactory = nullptr;
+	};
+
+}

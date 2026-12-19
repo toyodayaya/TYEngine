@@ -11,7 +11,8 @@ class Explosion : public BaseBullet
 {
 public:
 	// 初期化
-	void Initialize(GameObject* parent, const QuaternionTransform& transform, const Vector3& velocity, bool isRailCamera, const std::string& objectType) override;
+	void Initialize(GameObject* parent, const MathManager::QuaternionTransform& transform,
+		const MathManager::Vector3& velocity, bool isRailCamera, const std::string& objectType) override;
 	// 終了
 	void Finalize() override;
 	// 更新
@@ -27,9 +28,9 @@ public:
 
 private:
 	// パーティクルエミッターのポインタ
-	std::unique_ptr <ParticleEmitter> emitter;
+	std::unique_ptr <TYEngine::ParticleEmitter> emitter;
 	// エミッター初期値
-	ParticleManager::EmitterSphere emitterSphere;
+	TYEngine::ParticleManager::EmitterSphere emitterSphere;
 	// パーティクル識別ID
 	uint32_t id_;
 

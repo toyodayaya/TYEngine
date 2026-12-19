@@ -3,6 +3,7 @@
 #include "ImGuiManager.h"
 #include "RenderTexture.h"
 #include "MathManager.h"
+using namespace TYEngine;
 using namespace MathManager;
 
 void DeadPlayer::Initialize(Player* player)

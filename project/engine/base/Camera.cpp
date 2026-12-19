@@ -2,41 +2,45 @@
 #include "WinAPIManager.h"
 #include "ImguiManager.h"
 
-using namespace MathManager;
 
-void Camera::Update()
+
+namespace TYEngine
 {
-	// ビュー行列の計算処理
-	worldMatrix = MakeAffineMatrixQuat(transform.scale, transform.rotate, transform.translate);
-	viewMatrix = Inverse(worldMatrix);
+	using namespace MathManager;
+	void Camera::Update()
+	{
+		// ビュー行列の計算処理
+		worldMatrix = MakeAffineMatrixQuat(transform.scale, transform.rotate, transform.translate);
+		viewMatrix = Inverse(worldMatrix);
 
-	// プロジェクション行列の計算処理
-	projectionMatrix = MakePerspectiveFovMatrix(fovY, aspectRatio, nearClip, farClip);
+		// プロジェクション行列の計算処理
+		projectionMatrix = MakePerspectiveFovMatrix(fovY, aspectRatio, nearClip, farClip);
 
-	// 合成行列の計算処理
-	viewProjectionMatrix = Multiply(viewMatrix,projectionMatrix);
+		// 合成行列の計算処理
+		viewProjectionMatrix = Multiply(viewMatrix, projectionMatrix);
 
 #ifdef USE_IMGUI
 
-	// 開発用UIの処理
-	ImGui::Begin("Camera");
-	ImGui::DragFloat4("Rotate", &transform.rotate.x, 0.01f);
-	ImGui::DragFloat3("Translate", &transform.translate.x, 1.0f);
-	ImGui::End();
+		// 開発用UIの処理
+		ImGui::Begin("Camera");
+		ImGui::DragFloat4("Rotate", &transform.rotate.x, 0.01f);
+		ImGui::DragFloat3("Translate", &transform.translate.x, 1.0f);
+		ImGui::End();
 
 #endif // USE_IMGUI
 
 
-}
+	}
 
-Camera::Camera()
-	: transform({{1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,0.0f}})
-	, fovY(0.785f)
-	, aspectRatio(float(WinAPIManager::kClientWidth) / float(WinAPIManager::kClientHeight))
-	, nearClip(0.1f)
-	, farClip(200.0f)
-	, worldMatrix(MakeAffineMatrixQuat(transform.scale, transform.rotate, transform.translate))
-	, viewMatrix(Inverse(worldMatrix))
-	, projectionMatrix(MakePerspectiveFovMatrix(fovY, aspectRatio, nearClip, farClip))
-	, viewProjectionMatrix(Multiply(viewMatrix, projectionMatrix))
-{ }
+	Camera::Camera()
+		: transform({ { 1.0f,1.0f,1.0f },{ 0.0f,0.0f,0.0f },{ 0.0f,0.0f,0.0f } })
+		, fovY(0.785f)
+		, aspectRatio(float(WinAPIManager::kClientWidth) / float(WinAPIManager::kClientHeight))
+		, nearClip(0.1f)
+		, farClip(200.0f)
+		, worldMatrix(MakeAffineMatrixQuat(transform.scale, transform.rotate, transform.translate))
+		, viewMatrix(Inverse(worldMatrix))
+		, projectionMatrix(MakePerspectiveFovMatrix(fovY, aspectRatio, nearClip, farClip))
+		, viewProjectionMatrix(Multiply(viewMatrix, projectionMatrix))
+	{}
+}

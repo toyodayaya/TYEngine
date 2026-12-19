@@ -7,13 +7,12 @@
 #endif // _DEBUG
 
 #include "MathManager.h"
-using namespace MathManager;
 
 class RailCameraController
 {
 public:
 	// 初期化
-	void Initialize(const QuaternionTransform& transform,bool isLoop);
+	void Initialize(const MathManager::QuaternionTransform& transform,bool isLoop);
 	// 更新
 	void Update();
 	// 描画
@@ -24,23 +23,23 @@ public:
 	void ManualMove();
 
 	// setter
-	void SetCamera(Camera* camera) { this->camera_ = camera; }
-	void SetRailPoint(const std::vector<Vector3>& railPoint) { railPoints_ = railPoint; }
+	void SetCamera(TYEngine::Camera* camera) { this->camera_ = camera; }
+	void SetRailPoint(const std::vector<MathManager::Vector3>& railPoint) { railPoints_ = railPoint; }
 
 private:
 	// ワールド座標
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// カメラ
-	Camera* camera_ = nullptr;
+	TYEngine::Camera* camera_ = nullptr;
 
 	// カメラの制御点
-	std::vector<Vector3> railPoints_;
+	std::vector<MathManager::Vector3> railPoints_;
 	// 前の制御点
-	Vector3 prePoint_;
+	MathManager::Vector3 prePoint_;
 	// 今の制御点
-	Vector3 nowPoint_;
+	MathManager::Vector3 nowPoint_;
 	// 次の制御点
-	Vector3 nextPoint_;
+	MathManager::Vector3 nextPoint_;
 	// 制御点の数
 	int currentRailPointNum_ = 0;
 	// 移動フラグ
@@ -55,8 +54,8 @@ private:
 
 #ifdef _DEBUG
 	// デバッグ描画
-	std::vector<std::unique_ptr<DebugDraw>> debugPoint_;
-	std::unique_ptr<DebugDraw> debugLine_;
+	std::vector<std::unique_ptr<TYEngine::DebugDraw>> debugPoint_;
+	std::unique_ptr<TYEngine::DebugDraw> debugLine_;
 #endif // _DEBUG
 };
 

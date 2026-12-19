@@ -23,8 +23,8 @@ private:
 	// プレイヤーのポインタ
 	Player* player_ = nullptr;
 	// ワールドトランスフォーム
-	QuaternionTransform transform_;
+	MathManager::QuaternionTransform transform_;
 	// 3dオブジェクト
-	Object3d* object3d_;
+	TYEngine::Object3d* object3d_;
 };
 
